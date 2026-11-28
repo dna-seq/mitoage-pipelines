@@ -19,7 +19,7 @@ from pathlib import Path
 
 SY = Path("src/mitoage_pipelines/mitoport/synthetases.py")
 SE = Path("src/mitoage_pipelines/mitoport/select.py")
-TESTS = ["tests/test_synthetases.py", "tests/test_select_anchor.py"]
+TESTS = ["tests/test_synthetases.py", "tests/test_select_anchor.py", "tests/test_select_ortholog_group.py"]
 MUTATIONS = [
     (SY, "the amino acid is read from the GO process terms, not from the description",
      "        aa = amino_acid(description)",
@@ -57,6 +57,18 @@ MUTATIONS = [
     (SE, "an ortholog set with no human RefSeq protein is not refused",
      '    if not human:\n        raise ValueError("no human RefSeq protein in the ortholog set")',
      "    if not human:\n        return 0"),
+    (SE, "the other gene in the ortholog folder is read too",
+     "        kept = [p for p in prots if group.get(p[2]) == mine]", "        kept = list(prots)"),
+    (SE, "the largest ortholog group wins even when a human gene carries the folder's symbol",
+     "    if len(named) == 1:\n        return named[0], f\"the human gene named {gene}\"",
+     "    if False:\n        return named[0], f\"the human gene named {gene}\""),
+    (SE, "a fallback between two equally large groups is guessed instead of refused",
+     '    if len(ranked) > 1 and len(ranked[0][1]) == len(ranked[1][1]):', "    if False:"),
+    (SE, "a folder where no gene is grouped at all is not refused",
+     '    if not group:\n        raise ValueError(f"{report}: no gene is in an NCBI ortholog group, so {gene}\'s own group cannot be told")',
+     "    if False:\n        raise ValueError(\"unreachable\")"),
+    (SE, "a gene NCBI puts in no ortholog group is given one anyway",
+     "        if gg:\n            group[gid] = gg[0][\"id\"]", '        group[gid] = gg[0]["id"] if gg else "none"'),
     (SE, "the default anchor moves off the published rule",
      'classes: tuple[str, ...] = ("Mammalia",), anchor: str = "first"',
      'classes: tuple[str, ...] = ("Mammalia",), anchor: str = "longest"'),

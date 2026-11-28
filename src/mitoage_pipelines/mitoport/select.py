@@ -1,9 +1,21 @@
 """One protein and its coding sequence per species for each nuclear gene, from NCBI's ortholog sets.
 Per species: the isoform whose length is nearest the human reference's; ties to the first listed.
-A species with two gene ids in one set is counted, and the gene nearer the human length kept.
+
+**An NCBI ortholog folder can hold more than one gene**, and five of the 80 downloaded for H37 part C do:
+`FH` also holds complement factor H, `CYC1` also holds cyclin I, `TXN` also holds thioredoxin 2, `RBP4` also
+holds POLR2D, `PGAM1` also holds PGAM4. Until 2026-11-28 nothing here looked at which gene a protein belonged
+to: the human anchor could be the wrong gene's (`first` anchored RBP4 on POLR2D and TXN on TXN2; `longest`
+anchored CYC1 on cyclin I and FH on complement factor H), and every species then contributed whichever of its
+proteins was nearest that length, so the column was a mixture of two genes with nothing to show for it.
+
+So the folder's own ortholog group is resolved first, from NCBI's `data_report.jsonl` (`geneGroups`, whose id
+is the human gene's id), and only that group's proteins are read. The group is the one whose human gene carries
+the folder's symbol; where no human gene does — `NDUFA4`'s folder holds `COXFA4`, the symbol it was renamed to —
+the largest group is taken and the substitution is printed, never passed over in silence.
 
 Writes <GENE>.faa and <GENE>.fna, headers `<species slug> <protein accession>`.
 """
+import json
 import re
 from pathlib import Path
 
@@ -24,6 +36,55 @@ def fasta(p: Path):
     """(whole header, sequence) of each record, in file order."""
     for name, description, seq in read_records(p):
         yield f"{name} {description}".strip(), seq
+
+
+def gene_groups(report: Path) -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
+    """({gene id: its NCBI ortholog group}, {gene id: symbol}, {gene id: species}) from a `data_report.jsonl`.
+
+    A gene in no ortholog group (a pseudogene NCBI did not group: `COXFA4P1` in `NDUFA4`'s folder) is left out
+    of the first map, so it belongs to no group and is never read.
+    """
+    group, symbol, species = {}, {}, {}
+    for line in report.read_text().splitlines():
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        gid = r["geneId"]
+        symbol[gid], species[gid] = r.get("symbol", ""), r.get("taxname", "")
+        gg = r.get("geneGroups") or []
+        if gg:
+            group[gid] = gg[0]["id"]
+    return group, symbol, species
+
+
+def own_group(report: Path, gene: str) -> tuple[str, str]:
+    """(the ortholog group of `gene`'s own folder, how it was chosen).
+
+    The group whose *human* gene carries the folder's symbol. Where no human gene does, the largest group is
+    taken and the reason says so with the symbol found instead, because a silent substitution here swaps one
+    gene's whole column for another's and nothing downstream can see it. Refused when the folder holds no
+    grouped gene at all, or when the fallback is ambiguous.
+    """
+    group, symbol, species = gene_groups(report)
+    if not group:
+        raise ValueError(f"{report}: no gene is in an NCBI ortholog group, so {gene}'s own group cannot be told")
+    named = sorted({group[gid] for gid, s in species.items()
+                    if s == "Homo sapiens" and gid in group and symbol[gid].upper() == gene.upper()})
+    if len(named) == 1:
+        return named[0], f"the human gene named {gene}"
+    if len(named) > 1:
+        raise ValueError(f"{report}: {len(named)} ortholog groups hold a human gene named {gene}: {named}")
+    sizes: dict[str, set[str]] = {}
+    for gid, g in group.items():
+        sizes.setdefault(g, set()).add(species.get(gid, gid))
+    ranked = sorted(sizes.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    if len(ranked) > 1 and len(ranked[0][1]) == len(ranked[1][1]):
+        raise ValueError(f"{report}: no human gene is named {gene} and the two largest ortholog groups are the "
+                         f"same size ({ranked[0][0]}, {ranked[1][0]}), so the folder's gene cannot be told")
+    biggest = ranked[0][0]
+    human = sorted({symbol[gid] for gid, s in species.items() if s == "Homo sapiens" and group.get(gid) == biggest})
+    return biggest, (f"no human gene is named {gene}; the largest group ({len(ranked[0][1])} species) is taken "
+                     f"instead, whose human gene is {'/'.join(human) or 'unnamed'}")
 
 
 def human_length(prots: list[tuple[str, str, str, str]], anchor: str) -> int:
@@ -70,6 +131,19 @@ def main(data: Path, ncbi: Path, out: Path, classes: tuple[str, ...] = ("Mammali
             for c in bygene.get(gid, []):
                 if tr(c).replace("U", "*") == s or tr(c) == s: cds[h.split()[0]] = c; break
         prots = [(h.split()[0], re.search(r"\[organism=([^\]]+)\]", h).group(1), re.search(r"GeneID=(\d+)", h).group(1), s) for h, s in proteins]
+        # the folder's own gene, before anything is anchored or chosen: an ortholog folder can hold a second gene
+        group, _, _ = gene_groups(d / "data_report.jsonl")
+        mine, why = own_group(d / "data_report.jsonl", g)
+        other = sorted({gid for _, _, gid, _ in prots if group.get(gid) not in (mine, None)} |
+                       {gid for _, _, gid, _ in prots if gid not in group})
+        kept = [p for p in prots if group.get(p[2]) == mine]
+        if not kept:
+            raise ValueError(f"{g}: no protein belongs to the folder's own ortholog group {mine} ({why})")
+        if other:
+            dropped_sp = len({o for _, o, _, _ in prots} - {o for _, o, _, _ in kept})
+            print(f"{g}\tortholog group {mine} ({why})\t{len(other)} gene ids of another gene left out, "
+                  f"{len(prots) - len(kept)} proteins, {dropped_sp} species lost entirely")
+        prots = kept
         hlen = human_length(prots, anchor)
         best, genes = {}, {}
         for a, o, gid, s in prots:
