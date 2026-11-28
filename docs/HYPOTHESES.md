@@ -359,8 +359,25 @@ no group median. The `esm_` columns read the per-residue ESM-2 embeddings (`mito
 tree; NCBI's ortholog sets for CYC1, SDHC and SDHD held 21 to 48 sequences of another gene or a broken
 model, filtered by identity to human; a test of nuclear rate against overall mitochondrial rate with one
 shared denominator is invalid and is not reported.
+**Measured again after the ortholog-folder fix of 2026-11-28** (`slurm/h5-ortholog-group-check.sbatch`, job
+6671678, 13 min; the published anchor `first` and nothing changed but the fix, so the fix is the only variable).
+Five of the 62 folders held a second gene, two of them under this anchor: RBP4 was anchored on POLR2D and TXN on
+TXN2, both cytosolic controls. **The reading holds and the per-protein numbers move.** Complex IV's eleven
+nuclear subunits against the COX genes: median +0.110 against −0.021 for the cytosolic controls, where the
+published run gave +0.14 against +0.01 — the same direction and very nearly the same gap. Complex III against
+cytochrome b stays null (−0.060 against −0.077 for the controls; published −0.073 against −0.032), so the fix
+neither rescues nor destroys it. But 108 of the 162 per-protein values differ, the largest being TXN's complex
+III correlation, +0.026 to **−0.249**, with RBP4 and PGAM1 also among the largest: **any statement about an
+individual protein's correlation in H5 or H14 is taken from the rerun, not from the published table.**
+The matrix moved too, and every part of the move is downstream of the fix: 62 species to 56, the eight lost
+being exactly the eight that clean TXN does not cover (TXN's own folder loses 44 species to the fix), the two
+gained being species whose isoform choice changed in a cleaned folder. The 54 proteins are the same on both
+sides. The published alignments' identity filter had already removed much of the contamination — the entry's own
+"traps met" records 21 to 48 foreign sequences dropped from CYC1, SDHC and SDHD — which is why the group medians
+move so much less than the individual proteins.
 **Open.** Contact maps for complexes I, III and V; the pairing against lifespan beyond complex IV's contact
-residues.
+residues; whether H5's published table is replaced by this rerun's, which is the maintainer's call (the residue
+level and H6's embeddings are not recomputed here).
 
 ## H6. Partners' protein-language-model embeddings move together across species (mitoport)
 
@@ -3753,7 +3770,8 @@ if the mispaired nulls here behave unlike H5's, the machinery is wrong before th
   50 hold no such pair. The rerun after the fix gives **84 genes over 59 species**; `align` dropped B2M, CA2,
   CD59, GPX1, GSTP1, HARS2, LDHA, LYZ and NME1 by its own completeness rule, so **HARS2 fell out unaided and the
   17 pairs hold**, and FH re-entered the matrix once it was no longer a mixture. Whether the fix moves H5's and
-  H14's published numbers is being measured, not assumed (`slurm/h5-ortholog-group-check.sbatch`).
+  H14's published numbers was measured rather than argued (`slurm/h5-ortholog-group-check.sbatch`, job 6671678):
+  the group reading holds, the per-protein correlations move, and the result is recorded under H5.
 
 **Order and cost.** Part A first, on the build we already hold, CPU only. Part C after it, and only if Part A's
 alignments and rates reproduce H7's protein-gene numbers on the protein genes as a positive control: a rate

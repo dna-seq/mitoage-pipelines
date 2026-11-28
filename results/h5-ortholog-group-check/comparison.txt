@@ -1,0 +1,57 @@
+H5's published rate-covariation table against a rerun with the ortholog-folder fix of 2026-11-28.
+Job 6671678, pipelines 7ddeb5c, published anchor 'first', nothing changed but the fix.
+Produced by slurm/h5-ortholog-group-check.sbatch; read in docs/HYPOTHESES.md, H5.
+
+== H5's published table against this one
+species: published 62, rerun 56, shared 54
+  only published: ['apodemus-sylvaticus', 'enhydra-lutris', 'martes-martes', 'micromys-minutus', 'neovison-vison', 'nycticebus-coucang', 'pteropus-vampyrus', 'rousettus-aegyptiacus']
+  only rerun:     ['canis-aureus', 'mustela-nivalis']
+  the two runs are not on the same matrix, so every difference below mixes that in
+proteins: published 54, rerun 54, shared 54
+
+108 of 162 values differ at all; largest first:
+  TXN        B_complex_III  +0.026 -> -0.249  (-0.275)   <- anchored on TXN2 before the fix
+  HSPD1      B_complex_III  +0.041 -> -0.179  (-0.220)
+  IDH2       B_complex_III  -0.172 -> -0.370  (-0.198)
+  COX6A1     B_complex_III  +0.017 -> -0.165  (-0.182)
+  TXN        B_complex_IV   -0.164 -> +0.011  (+0.175)   <- anchored on TXN2 before the fix
+  UQCRC2     B_complex_IV   +0.117 -> -0.035  (-0.152)
+  CYCS       B_complex_IV   +0.233 -> +0.083  (-0.150)
+  COX5A      B_complex_IV   +0.033 -> -0.114  (-0.147)
+  RBP4       B_complex_III  +0.065 -> -0.080  (-0.145)   <- anchored on POLR2D before the fix
+  PGK1       B_complex_IV   +0.110 -> -0.021  (-0.131)
+  PGAM1      B_complex_IV   +0.098 -> -0.027  (-0.125)   <- folder also holds PGAM4
+  UQCRC1     B_complex_IV   +0.103 -> -0.021  (-0.124)
+  COX6B1     B_complex_IV   +0.227 -> +0.110  (-0.117)
+  CRYAB      B_complex_IV   -0.024 -> -0.141  (-0.117)
+  PRDX1      B_complex_IV   -0.047 -> +0.068  (+0.115)
+  FH         B_complex_IV   +0.160 -> +0.054  (-0.106)   <- folder also holds complement factor H
+  CSTB       B_complex_III  -0.179 -> -0.077  (+0.102)
+  COX8A      B_complex_IV   +0.209 -> +0.110  (-0.099)
+  PFN1       B_complex_IV   +0.134 -> +0.036  (-0.098)
+  PRDX2      B_complex_IV   +0.116 -> +0.021  (-0.095)
+  SOD2       B_complex_III  -0.104 -> -0.198  (-0.094)
+  IDH2       B_complex_IV   +0.065 -> -0.028  (-0.093)
+  SDHD       B_complex_III  -0.060 -> -0.152  (-0.092)
+  COX6C      B_complex_IV   +0.055 -> -0.037  (-0.092)
+  GAPDH      B_complex_IV   +0.067 -> -0.024  (-0.091)
+  ... and 83 more, all smaller
+
+group medians, which is what the reading rests on:
+  group                           n column          published    rerun
+  complex II (no mt subunit)      3 B_complex_IV       -0.106   -0.053
+  complex II (no mt subunit)      3 B_complex_III      -0.097   -0.152
+  complex III nuclear             9 B_complex_IV       +0.017   -0.021
+  complex III nuclear             9 B_complex_III      -0.073   -0.060
+  complex IV nuclear             11 B_complex_IV       +0.141   +0.110
+  complex IV nuclear             11 B_complex_III      -0.129   -0.136
+  cytochrome c                    1 B_complex_IV       +0.233   +0.083
+  cytochrome c                    1 B_complex_III      +0.008   -0.007
+  cytosolic control              23 B_complex_IV       -0.024   -0.021
+  cytosolic control              23 B_complex_III      -0.032   -0.077
+  matrix, not respiratory         7 B_complex_IV       +0.082   +0.041
+  matrix, not respiratory         7 B_complex_III      -0.094   -0.132
+8b9923202e29a82cc2dc6bd68a60279336dff6d4e1cf83c0f5cea4f5401dd4d1	data/interim/mitoport/h5check/erc.tsv
+a55c2a53fe189bf7fce838a6a251e8e03eb6a2df4eb0cc36c8ee4691e0f03159	data/interim/mitoport/h5check/genes.txt
+43cd3b5a23528d17494e0e1ee7fc817e25eb346b8b4d4ca2b86d7b7f0e517adb	data/interim/mitoport/h5check/species.txt
+nuclear genes 62; species with >=90% of them 134; genes kept 67 (dropped: ['B2M', 'CD59', 'GPX1', 'GSTP1', 'LDHA', 'LYZ', 'NME1', 'SDHC']); species in every kept gene 56
