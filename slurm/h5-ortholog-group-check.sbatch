@@ -32,7 +32,9 @@
 set -eo pipefail
 cd "$SLURM_SUBMIT_DIR"
 : "${H37_TOOLS:?set H37_TOOLS to the folder that holds mafft and iqtree}"
-: "${H5_ERC:?set H5_ERC to H5's run folder, which holds its erc.tsv, genes.txt and species.txt}"
+# no apostrophe in the message below: bash reads a single quote inside ${...} as opening a quoted region, even
+# within double quotes, and the whole script then fails to parse (seen here, job 6671677, FAILED in one second)
+: "${H5_ERC:?set H5_ERC to the published H5 run folder, which holds erc.tsv, genes.txt and species.txt}"
 export PATH="$H37_TOOLS:$PATH" UV_NO_SYNC=1
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK MKL_NUM_THREADS=$SLURM_CPUS_PER_TASK OPENBLAS_NUM_THREADS=$SLURM_CPUS_PER_TASK POLARS_MAX_THREADS=$SLURM_CPUS_PER_TASK
 UV=${UV:-uv}
