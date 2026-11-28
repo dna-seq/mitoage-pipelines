@@ -98,9 +98,14 @@ So **histidine is not assessed for want of orthologs**, and it is recorded here 
 to fall out of a later step. Dropping YARS2 as well would give 59 instead of 57, which is not worth an amino acid,
 so it stays.
 
-**Part C therefore tests 17 pairs over 57 mammals**: 20 amino acids, less glutamine (charged by GatCAB, not by a
+**Part C therefore tests 17 pairs**: 20 amino acids, less glutamine (charged by GatCAB, not by a
 synthetase), lysine (KARS1's annotation cannot be told from a cytosolic synthetase's) and histidine (orthologs).
 Each of the three is a different reason, and none of them is a result about rates.
+
+The species count above is hand arithmetic over the ortholog counts, and the run did not reproduce it: **the run
+gives 59 mammals, not 57** (see "What the run gave"). `mitoport align` computes its own set of sufficiently
+complete species before intersecting, which both drops genes this arithmetic kept and admits species H5's run
+lacked. The 17 pairs held; the species count did not, and the run's number is the one part C uses.
 
 ## The alignments and the branch lengths (`slurm/h37-partC-align.sbatch`, 2026-11-28)
 
@@ -128,8 +133,42 @@ were fixed before it was submitted, and are written here rather than after the f
 
 MAFFT runs on one thread, which is slower but repeatable: with more than one, its iterative refinement differs
 between runs, and a pre-registered pairing has to be reproducible from this commit. Each guard of the gene set
-and of the anchor is broken in turn inside the job (`slurm/h37-partC-mutations.py`, 15 mutations, every one of
-them checked against the tests before the job was written: all 15 are caught).
+and of the anchor is broken in turn inside the job (`slurm/h37-partC-mutations.py`, 20 mutations, every one of
+them checked against the tests before the job was written: all 20 are caught).
+
+## What the run gave, and the defect it found (2026-11-28)
+
+The job ran twice. **The first run (pipelines `c214467`) found a defect in `mitoport select` that no test and no
+reading had caught**: an NCBI ortholog folder can hold more than one gene, and `select` read every protein in the
+folder whichever gene it belonged to. Five of the 80 folders hold a second gene — `CYC1` also holds cyclin I,
+`FH` complement factor H, `PGAM1` the retro-copy PGAM4, `RBP4` the unrelated POLR2D, `TXN` the paralogue TXN2 —
+so the human anchor could be the wrong gene's, and every species then contributed whichever of its proteins was
+nearest that length. Under `first`, the anchor every published run used, RBP4 anchored on POLR2D and TXN on TXN2;
+under `longest`, part C's, CYC1 anchored on cyclin I and FH on complement factor H. **TXN is wrong under both
+anchors**, so the defect was never the anchor's. The fix (`54b2cae`) resolves each folder's own ortholog group
+from NCBI's `geneGroups` and reads only that group; it is covered by `tests/test_select_ortholog_group.py` and by
+five of the job's 20 breaks. H19's 129 vertebrate folders and H12's 50 hold no such pair, so neither is affected.
+
+**The second run (`54b2cae`, 2026-11-28, 33 min) is the one part C stands on.** The gene-set and folder guards
+both passed, the 20 breaks were all caught, and:
+
+- **84 genes over 59 species.** The nine genes `align` dropped by its own 12 % completeness rule were B2M, CA2,
+  CD59, GPX1, GSTP1, **HARS2**, LDHA, LYZ and NME1. HARS2 fell out unaided, which is what the hand arithmetic
+  above predicted, so **the 17 pairs hold**.
+- **FH re-entered the matrix** after the fix: in the first run it was a mixture of two genes and failed the
+  coverage filter; cleaned, it is one of the 84. That is the whole difference in gene count (84 against 83).
+- The fix costs almost no species: CYC1 and FH keep 267 of 269, RBP4 and PGAM1 all of theirs, TXN 225 of 268.
+
+Digests of this run's inputs and outputs, so it can be told from any other:
+
+| file | SHA-256 (first 16) |
+| --- | --- |
+| `synthetases.tsv` | `1a7962da4a8ae40c` |
+| `topology.nwk` | `347bbebe21f0f9db` |
+| `genes.txt` | `9d957a0d1edc4912` |
+| `species.txt` | `b5478ca98bb174fd` |
+| all alignments | `db301fadb83608b0` |
+| all branch-length trees | `6d33b9587e744607` |
 
 ## What this does not yet decide, and must be fixed before the test is run
 

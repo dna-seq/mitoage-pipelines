@@ -3590,7 +3590,7 @@ donors, which is the mitochondrial side. "I want to reevaluate." The rule below 
     *Collection:* two bugs of the collection, in how the tables of tasks without a row are joined, were found when the human host was first collected and
     fixed in 98a9d8f, with a test and two breaks; the task tables are unchanged. *Tests and breaks:* 116 passed (this step's 39 and the swap's); breaks: 83 of 83 caught (the first break run let 13 survive on the tests as first written; their tests were added in 7ce19d2 and 98a9d8f; one change, the nuclear chain's substitutions put on every copy, is equivalent on these structures, no gene having copies that differ in sequence, and is not run); the swap's own breaks were not run again.
 
-## H37. The tRNA and rRNA genes: is anything outside the protein genes tied to lifespan, and does a mitochondrial tRNA covary with its own nuclear synthetase? (proposed 2026-11-26, on the maintainer's go; part A run 2026-11-26: it does not count. tRNA-Thr of ray-finned fishes passes the bar under the entry's own correction, within its test, and does not survive the correction over all 768 cells, under which every cell is null; part B not run; part C's gene set and species set resolved 2026-11-28, 17 pairs over 57 mammals; its alignments and branch lengths submitted 2026-11-28, nothing tested yet)
+## H37. The tRNA and rRNA genes: is anything outside the protein genes tied to lifespan, and does a mitochondrial tRNA covary with its own nuclear synthetase? (proposed 2026-11-26, on the maintainer's go; part A run 2026-11-26: it does not count. tRNA-Thr of ray-finned fishes passes the bar under the entry's own correction, within its test, and does not survive the correction over all 768 cells, under which every cell is null; part B not run; part C's gene set resolved 2026-11-28, 17 pairs; its alignments and branch lengths run 2026-11-28 on 84 genes over 59 mammals, after a defect in `mitoport select` found by the first run and fixed; no rate computed and nothing tested yet)
 
 **Why this, and why now.** Every entry above works on the 13 protein-coding genes, on their amino acids, their
 codons, their contacts with nuclear subunits, or on the control region. The 22 tRNA genes are used only as a
@@ -3727,8 +3727,9 @@ if the mispaired nulls here behave unlike H5's, the machinery is wrong before th
   compares against is measured on the same branches, and the alignment wants a complete matrix, but HARS2's
   ortholog set reaches only 38 of those 62 where every other synthetase reaches 60 to 62. Keeping it would set the
   matrix at 35 species and dropping it gives 57, so **histidine is not assessed for want of orthologs**. **Part C
-  tests 17 pairs over 57 mammals**, with glutamine, lysine and histidine each out for a different reason, and none
-  of the three a result about rates.
+  tests 17 pairs**, with glutamine, lysine and histidine each out for a different reason, and none
+  of the three a result about rates. The 57 is hand arithmetic and the run did not reproduce it: `align` computes
+  its own complete-species set before intersecting, and gave **59 mammals**, which is the number part C uses.
 
 - **Part C's first run, which computes no rate** (`slurm/h37-partC-align.sbatch`, 2026-11-28): one alignment and
   one set of branch lengths per protein on one fixed topology, for the synthetases together with the 62 nuclear
@@ -3738,8 +3739,21 @@ if the mispaired nulls here behave unlike H5's, the machinery is wrong before th
   or a missing download would change the matrix invisibly. HARS2 is left in on purpose, because `align`'s own
   completeness rule should drop it and that is a check on the arithmetic above. H5's proteins are aligned again
   here under the new anchor rather than copied, so the background is measured on this run's species set; H5's
-  published numbers are untouched. MAFFT runs on one thread for repeatability. The 15 breaks of the gene-set and
-  anchor guards were each checked against the tests before the job was written, and all 15 are caught.
+  published numbers are untouched. MAFFT runs on one thread for repeatability. The 20 breaks of the gene-set,
+  anchor and ortholog-group guards were each checked against the tests before the job was written, and all 20 are
+  caught.
+
+- **What that run gave, and the defect it found** (2026-11-28): the first run uncovered a defect in `mitoport
+  select` that no test had caught. An NCBI ortholog folder can hold a second gene, and `select` read every protein
+  in the folder whichever gene it belonged to; five of the 80 folders are affected (CYC1/cyclin I, FH/complement
+  factor H, PGAM1/PGAM4, RBP4/POLR2D, TXN/TXN2). Under the published anchor `first` this made RBP4 anchor on
+  POLR2D and TXN on TXN2; under part C's `longest`, CYC1 on cyclin I and FH on complement factor H. TXN is wrong
+  under both, so it was never the anchor's defect. Fixed by resolving each folder's own ortholog group from NCBI's
+  `geneGroups` and reading only that group, with tests and five mutations. H19's 129 vertebrate folders and H12's
+  50 hold no such pair. The rerun after the fix gives **84 genes over 59 species**; `align` dropped B2M, CA2,
+  CD59, GPX1, GSTP1, HARS2, LDHA, LYZ and NME1 by its own completeness rule, so **HARS2 fell out unaided and the
+  17 pairs hold**, and FH re-entered the matrix once it was no longer a mixture. Whether the fix moves H5's and
+  H14's published numbers is being measured, not assumed (`slurm/h5-ortholog-group-check.sbatch`).
 
 **Order and cost.** Part A first, on the build we already hold, CPU only. Part C after it, and only if Part A's
 alignments and rates reproduce H7's protein-gene numbers on the protein genes as a positive control: a rate
