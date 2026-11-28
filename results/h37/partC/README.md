@@ -102,6 +102,35 @@ so it stays.
 synthetase), lysine (KARS1's annotation cannot be told from a cytosolic synthetase's) and histidine (orthologs).
 Each of the three is a different reason, and none of them is a result about rates.
 
+## The alignments and the branch lengths (`slurm/h37-partC-align.sbatch`, 2026-11-28)
+
+The first step that runs anything is one job: one alignment and one set of branch lengths per protein, on one
+fixed topology, for the synthetases together with the 62 nuclear ortholog sets of H5's run (its complex subunits,
+its matrix enzymes and its cytosolic controls). **It computes no rate and no pairing.** Three things about it
+were fixed before it was submitted, and are written here rather than after the fact.
+
+- **The gene set is not written into the job.** The job reads it again from the NCBI answer part C recorded, and
+  compares the table it gets with `synthetases.tsv` above. If NCBI's records have moved, the job says so and
+  fails rather than quietly testing a different set. A second guard (`slurm/h37-partC-genes.py`) compares the
+  ortholog folders with that table: a folder left over from another run would enter the matrix as if the rule had
+  chosen it, and a chosen gene nobody downloaded would leave it as if the rule had rejected it, and neither is
+  visible in a correlation afterwards.
+- **HARS2 is left in the folder on purpose.** `mitoport align` already drops a gene that misses more than 12% of
+  the species most genes have, and HARS2 reaches 38 of H5's 62 mammals, so that rule should drop it unaided. The
+  decision above was taken by hand from the ortholog counts; letting the code's own rule reach it is a check on
+  that arithmetic, and the job prints which genes were dropped. If the rule keeps HARS2, the hand decision is
+  what is wrong and will be looked at again, not overridden.
+- **H5's nuclear proteins are aligned again here under the new anchor**, not copied from H5's run. They have to
+  be: part C's branch lengths and theirs must come off one topology and one species set, and H5's run used the
+  old `first` anchor. So the background the bar is read against is recomputed inside this run, and H5's own
+  published numbers are untouched by it. The two therefore agree on method and may differ in the third decimal;
+  where part C quotes H5's coupling it will quote the number measured here, and say so.
+
+MAFFT runs on one thread, which is slower but repeatable: with more than one, its iterative refinement differs
+between runs, and a pre-registered pairing has to be reproducible from this commit. Each guard of the gene set
+and of the anchor is broken in turn inside the job (`slurm/h37-partC-mutations.py`, 15 mutations, every one of
+them checked against the tests before the job was written: all 15 are caught).
+
 ## What this does not yet decide, and must be fixed before the test is run
 
 Written here as open, so that none of it is settled after a number is seen.
