@@ -170,16 +170,44 @@ Digests of this run's inputs and outputs, so it can be told from any other:
 | all alignments | `db301fadb83608b0` |
 | all branch-length trees | `6d33b9587e744607` |
 
-## What this does not yet decide, and must be fixed before the test is run
+## The four choices the test rests on, settled 2026-11-29, before any rate exists
 
-Written here as open, so that none of it is settled after a number is seen.
+These were listed here as open on 2026-11-28 and are now decided. **No rate, correlation or null has been
+computed at the time of writing** — the branch-length run of 2026-11-28 produced trees and nothing else — so none
+of this could have been chosen to suit a number. Each says what was rejected and why.
 
-- The tRNA side: part A's RNA rates are per sister pair, and part C needs a per-branch rate on the mitoport
-  topology. Which of the two is used, and how a tRNA with too few informative columns on a branch is treated.
-- The isoacceptors: Leu and Ser each have two tRNA genes and one synthetase. Whether the pair is the synthetase
-  against each tRNA separately or against the two together.
-- The null: H5's mispairing, drawn over the other 16 synthetases, and how many draws.
-- The controls' set: the cytosolic proteins H5 uses as the nuclear background, for these genes too.
+- **The tRNA side is per branch, on this run's topology, by the same step as the proteins.** Part A's RNA rates
+  are per sister pair and cannot be used: the whole test lives on branches, and a pair-level rate has nowhere to
+  go in a correlation over branches. A tRNA's relative rate is its scaled branch length over **the mean of the 22
+  mitochondrial tRNAs**, which is the analogue of what `erc` already does with the mitochondrial proteins. It is
+  deliberately not the nuclear background: the synthetase side divides by that, and `erc`'s own docstring records
+  that a test whose two sides share a denominator correlates for that reason alone.
+- **A tRNA too weak to carry a rate is named, not tested.** A mitochondrial tRNA is about 70 bases; over 59
+  mammals, one with few variable columns gives mostly zero-length branches, and a correlation over them is noise
+  wearing a number. The rule, fixed now: **fewer than 20 variable alignment columns and the gene is "not
+  assessed"**, alongside Gln, Lys and His. 20 is a round number and nothing makes it the right one — what makes
+  it honest is that it is written down before the counts are known, and the run prints every tRNA's count so a
+  reader can see which genes sat near the line.
+- **Leu and Ser are tested against the mean of their two isoacceptors, not against each separately.** One
+  synthetase charges both, so the pair the hypothesis names is synthetase-to-amino-acid, and splitting it would
+  buy two tests of the same claim and the multiplicity that comes with them. The two are still reported
+  separately as description, never as a test.
+- **The null is exhaustive, not drawn.** Each synthetase is correlated with all 16 other amino acids' tRNA sets,
+  which is every mispairing available, so there is no sampling and no seed. Note what the bar then means: the
+  95th percentile of 16 values sits at the top of them, so **the real pair must beat every mispairing but at most
+  one** — a rank-based p of about 0.06, which is the strictest reading of the entry's bar and the one taken. The
+  mirror null, each tRNA against the other 16 synthetases, is computed as a symmetry check on the machinery and
+  is not a second test.
+- **The background is H5's cytosolic controls, unchanged**, as `erc` already defines them (the genes of H5's set
+  in no named group), with a control's own length left out of its own background. A synthetase-specific
+  background, say the cytosolic synthetases, was rejected twice over: those are the very genes whose annotation
+  could not be told apart from the mitochondrial ones (KARS1 is why lysine is not assessed), and reusing H5's
+  background is what makes the entry's "at least as strong as H5's protein coupling" a comparison rather than a
+  figure of speech.
+
+**"More than half the classes tested" is read as more than half the pairs.** Part A ran over taxonomic classes;
+part C is mammals only, so the only thing that can be counted is the 17 pairs, and the bar is **at least 9 of
+17**.
 
 The bar itself is already fixed in the entry and is not restated here: the real pair must beat the 95th percentile
 of its mispaired nulls, in more than half the classes tested, and the coupling must be at least as strong as the
