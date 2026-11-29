@@ -913,11 +913,26 @@ def mitoport_branch_lengths(
     genes: GenesFile = paths.MITOPORT_GENES, bl_dir: BlDir = paths.MITOPORT_BL,
     threads: Annotated[int, typer.Option(help="IQ-TREE -T")] = 2,
     seed: Annotated[Optional[int], typer.Option(help="IQ-TREE --seed; a random one when omitted, as in the published run")] = None,
+    suffix: Annotated[str, typer.Option("--suffix", help="the alignments' extension: .faa for the proteins, .fna for the tRNA alignments")] = ".faa",
 ) -> None:
-    """Branch lengths per protein on the fixed topology (IQ-TREE from PATH: -te, LG+G4 or mtMAM+G4, --keep-ident)."""
+    """Branch lengths per gene on the fixed topology (IQ-TREE from PATH: -te, LG+G4, mtMAM+G4 or GTR+G4, --keep-ident)."""
     from .mitoport import branch_lengths
-    if branch_lengths.main(aln_dir, topology, genes, bl_dir, threads, seed):
+    if branch_lengths.main(aln_dir, topology, genes, bl_dir, threads, seed, suffix):
         raise typer.Exit(1)
+
+
+@mitoport_app.command("trna-alignments")
+def mitoport_trna_alignments(
+    rna_dir: Annotated[Path, typer.Option("--rna-dir", help="H37 part A's tRNA alignments, <GENE>.nt.fasta")],
+    table: Annotated[Path, typer.Option("--table", help="part A's alignments.tsv, whose SHA-256 each file is checked against")],
+    species: Annotated[Path, typer.Option("--species", help="the matrix's species, from `mitoport align`")] = paths.MITOPORT_SPECIES,
+    out: Annotated[Path, typer.Option("--out", help="folder for <GENE>.fna")] = paths.MITOPORT_OUT / "trna-aln",
+    genes: Annotated[Path, typer.Option("--genes", help="the tRNA genes kept, one per line, for `branch-lengths`")] = paths.MITOPORT_OUT / "trna-genes.txt",
+    floor: Annotated[int, typer.Option("--floor", help="variable columns below which a gene is not assessed (H37 part C fixed 20 on 2026-11-29, before any count existed)")] = 20,
+) -> None:
+    """H37 part C: part A's tRNA alignments cut to the matrix's species and its filled columns."""
+    from .mitoport import trna
+    trna.main(rna_dir, table, species, out, genes, floor)
 
 
 @mitoport_app.command("synthetases")

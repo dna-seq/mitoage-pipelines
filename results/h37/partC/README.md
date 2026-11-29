@@ -229,3 +229,27 @@ recorded.** Over the 59 species the variable-column counts run from 22 to 78.
 The floor of 20 was fixed the same day without these counts in hand, so it neither saved nor condemned a gene by
 being set where it is — but Met's rate rests on the least evidence of the 17 and its result is read in that
 light, whichever way it falls.
+
+### The floor was ambiguous, and the ambiguity costs methionine (2026-11-29)
+
+Writing the step exposed a hole in my own rule of this morning. "Fewer than 20 variable alignment columns" did
+not say **which** columns, and there are two readings: every column of part A's alignment that varies among the
+59 mammals, or only the columns that survive the occupancy filter and are actually given to IQ-TREE. For 21 of
+the 22 genes the two agree. For **tRNA-Met they do not: 22 columns under the first reading, 19 under the second**
+— one gene, sitting astride the line, decided by a wording I left loose.
+
+I knew that count before I resolved it, which is exactly why the reason has to carry the decision rather than the
+outcome. **The count that decides is the one the analysis uses: the filtered columns.** A column no branch length
+is estimated from cannot be evidence about a rate, so counting it would be counting something the test never
+sees. On that reading **tRNA-Met is not assessed**, beside Gln, Lys and His, and part C tests **16 pairs**, with
+the bar at more than half of them — at least 9 of 16.
+
+Two consequences, both stated rather than left to be noticed:
+
+- The weak measurement is the **tRNA**, not the synthetase, so MARS2 stays in the pool of mispaired synthetases
+  for the other genes' nulls. Only the Met tRNA leaves, from the test and from every null.
+- Met is still **computed and reported** as a declared sensitivity, so a reader can see what the excluded gene
+  did. It is not a test and does not count toward the 9 of 16, whichever way it falls.
+
+The remaining 21 genes carry 34 to 60 variable columns over 59 species in 59 to 75 filtered columns, so nothing
+else is near the floor.

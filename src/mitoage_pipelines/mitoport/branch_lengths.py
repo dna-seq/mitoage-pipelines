@@ -10,20 +10,25 @@ from .. import external
 
 
 def model(gene: str) -> str:
+    """One model per kind of gene, never a model search: letting IQ-TREE choose per gene would put part of the
+    tRNA pairing (H37 part C) on that choice, and the 22 tRNAs would not be measured the same way."""
+    if gene.startswith("tRNA-"):
+        return "GTR+G4"
     return "mtMAM+G4" if gene.startswith("MT-") else "LG+G4"
 
 
 def main(aln_dir: Path, topology: Path, genes_file: Path, bl_dir: Path, threads: int = 2,
-         seed: int | None = None) -> list[str]:
-    """Runs `iqtree -s aln/<G>.faa -te topology.nwk -m <model> -T <threads> --keep-ident --prefix bl/<G>`
+         seed: int | None = None, suffix: str = ".faa") -> list[str]:
+    """Runs `iqtree -s aln/<G><suffix> -te topology.nwk -m <model> -T <threads> --keep-ident --prefix bl/<G>`
     for each gene of genes.txt; returns the genes IQ-TREE failed on (reported, not hidden).
+    `suffix` is `.faa` for the proteins, as in every published run, and `.fna` for the tRNA alignments.
     IQ-TREE draws a random seed unless `seed` is given: repeated runs differ in late digits of some lengths."""
     iqtree = external.find("iqtree")
     bl_dir.mkdir(parents=True, exist_ok=True)
     failed = []
     for g in genes_file.read_text().split():
         try:
-            cmd = [iqtree, "-s", aln_dir / f"{g}.faa", "-te", topology, "-m", model(g), "-T", str(threads),
+            cmd = [iqtree, "-s", aln_dir / f"{g}{suffix}", "-te", topology, "-m", model(g), "-T", str(threads),
                    "--keep-ident", "--prefix", bl_dir / g, "-redo", "-quiet"]
             if seed is not None: cmd += ["--seed", str(seed)]
             external.run(cmd)
