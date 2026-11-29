@@ -205,6 +205,12 @@ of this could have been chosen to suit a number. Each says what was rejected and
   background is what makes the entry's "at least as strong as H5's protein coupling" a comparison rather than a
   figure of speech.
 
+- **The tRNA alignments are part A's, not new ones**, restricted to the 59 species and then stripped to the
+  columns at least half of them fill. That is exactly what `align` already does to the proteins: it aligns every
+  species the ortholog set has and chooses columns over the kept ones. Re-aligning the 59 mammals alone would
+  give a tidier alignment and a different one, and part A's and part C's tRNA numbers would then no longer be
+  the same measurement. Each file's SHA-256 is re-checked against the table part A recorded before it is read.
+
 **"More than half the classes tested" is read as more than half the pairs.** Part A ran over taxonomic classes;
 part C is mammals only, so the only thing that can be counted is the 17 pairs, and the bar is **at least 9 of
 17**.
@@ -212,3 +218,14 @@ part C is mammals only, so the only thing that can be counted is the 17 pairs, a
 The bar itself is already fixed in the entry and is not restated here: the real pair must beat the 95th percentile
 of its mispaired nulls, in more than half the classes tested, and the coupling must be at least as strong as the
 protein-gene coupling H5 and H14 found on the same mammals. Below any of these it does not count.
+
+### The tRNA side is in hand (2026-11-29, `trna_census.py`, `trna_census.txt`)
+
+Part A's 22 tRNA alignments were checked against part C's species before any rate was asked of them. **All 22
+carry all 59 mammals, no gene is missing a species, and every file's SHA-256 still matches the table part A
+recorded.** Over the 59 species the variable-column counts run from 22 to 78.
+
+**Nothing falls below the floor, and one gene nearly does: tRNA-Met, at 22 variable columns and 19 informative.**
+The floor of 20 was fixed the same day without these counts in hand, so it neither saved nor condemned a gene by
+being set where it is — but Met's rate rests on the least evidence of the 17 and its result is read in that
+light, whichever way it falls.

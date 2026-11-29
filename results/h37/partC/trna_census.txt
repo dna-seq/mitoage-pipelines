@@ -1,0 +1,30 @@
+# H37 part C: do part A's tRNA alignments carry part C's 59 mammals, and does each gene clear the
+# pre-registered floor of 20 variable columns (results/h37/partC/README.md, 2026-11-29)?
+# Alignments: part A's run (results/h37/partA/alignments.tsv), each file's SHA-256 re-checked here.
+# 'variable' and 'informative' are counted over the 59 species only, not over part A's 2,322.
+part C species: 59
+gene             digest   present missing  cols variable informative  verdict
+tRNA-Ala         ok            59       0   105       56          55  tested
+tRNA-Arg         ok            59       0   160       47          43  tested
+tRNA-Asn         ok            59       0   156       55          50  tested
+tRNA-Asp         ok            59       0   436       67          58  tested
+tRNA-Cys         ok            59       0   134       57          51  tested
+tRNA-Gln         ok            59       0   667       68          58  tested
+tRNA-Glu         ok            59       0   199       61          52  tested
+tRNA-Gly         ok            59       0   417       55          51  tested
+tRNA-His         ok            59       0   164       59          55  tested
+tRNA-Ile         ok            59       0  3601       37          34  tested
+tRNA-Leu(CUN)    ok            59       0   155       36          35  tested
+tRNA-Leu(UUR)    ok            59       0   165       45          43  tested
+tRNA-Lys         ok            59       0   171       56          47  tested
+tRNA-Met         ok            59       0   114       22          19  tested
+tRNA-Phe         ok            59       0   158       52          45  tested
+tRNA-Pro         ok            59       0   250       78          60  tested
+tRNA-Ser(AGY)    ok            59       0   197       57          46  tested
+tRNA-Ser(UCN)    ok            59       0   131       63          55  tested
+tRNA-Thr         ok            59       0   158       61          50  tested
+tRNA-Trp         ok            59       0   177       44          39  tested
+tRNA-Tyr         ok            59       0   135       55          47  tested
+tRNA-Val         ok            59       0   120       50          44  tested
+
+genes under the pre-registered floor: none
