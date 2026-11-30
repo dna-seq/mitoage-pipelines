@@ -65,8 +65,10 @@ one read**, as in H15.
 **Window null — the new criterion, and the old one beside it.** Windows of n codons in the same gene, on the
 same strand and, in a protein gene, in the same frame, not overlapping the candidate in its own frame, with:
 
-- criterion `open` (new, H4's): the window is merely stop-free in human. This is what gives enough windows —
-  61 to 345 per peptide in H15's run against 0 to 21 under the ORF criterion.
+- criterion `open` (new, H4's): the window is merely stop-free in human, and carries no codon with a base
+  other than ACGT (an unknown codon disqualifies a window exactly as a stop does, since it cannot be read).
+  This is what gives enough windows — 61 to 345 per peptide in H15's run against 0 to 21 under the ORF
+  criterion.
 - criterion `orf` (H15's): the window is an ORF in human under the same reading. Kept so the positive control
   below can be exact; expected to be not assessed for most candidates, and that is not a failure.
 

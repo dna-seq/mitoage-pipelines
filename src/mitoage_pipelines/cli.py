@@ -838,6 +838,21 @@ def peptides_nulls(
     nulls.main(data, out, replicates, seed, jobs, peptide)
 
 
+@peptides_app.command("scan")
+def peptides_scan(
+    data: Build = paths.BUILD, out: Out = paths.PEPTIDES_OUT,
+    replicates: Annotated[int, typer.Option(help="shuffles per species")] = 1000,
+    seed: Annotated[int, typer.Option(help="the base seed of every shuffle")] = 20261130,
+    jobs: Annotated[int, typer.Option(help="genes scanned in parallel")] = 1,
+    min_codons: Annotated[int, typer.Option(help="the shortest frame that is a candidate")] = 20,
+    gene: Annotated[Optional[list[str]], typer.Option("--gene", help="only this alignment; repeat for several")] = None,
+) -> None:
+    """H39 (RM16, question 4): the blind scan of every reading frame of 20 codons or more, six frames, all
+    species, against the window and shuffle nulls of its own host gene. Writes candidates.tsv and scan.tsv."""
+    from .peptides import scan
+    scan.main(data, out, replicates, seed, jobs, min_codons, gene)
+
+
 @peptides_app.command("tree")
 def peptides_tree(
     out: Out = paths.PEPTIDES_OUT,
