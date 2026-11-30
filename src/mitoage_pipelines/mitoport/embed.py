@@ -12,10 +12,12 @@ Three files per set, named `<set>-esm2_650m.<kind>`, exactly as the published on
   (`GENE|slug`), `length` (residues embedded), `offset` (its first row in residues.npy) and
   `truncated`.
 - `residues.npy`: float16, (sum of lengths, 1280). Sequence i is rows [offset, offset + length).
-- `mean.npy`: float32, (sequences, 1280), the mean over the sequence's residues.
+- `mean.npy`: float16, (sequences, 1280), the mean over the sequence's residues, taken in float32.
 
 The order is fixed and never that of a set or a dictionary, because the offsets and both arrays are
-read back by position. float16 for the per-residue array is the published dtype and halves 12 GB to 6.
+read back by position. Both arrays are float16 because the published ones are, which halves 12 GB to 6
+and, more to the point, keeps a rebuilt number comparable with a published one; the mean itself is
+accumulated in float32 and only then rounded.
 
 **Restartable**, which is what the requeue partition's allowance requires: each gene's residues are
 written to `work/<set>/<GENE>.npy` with its ids beside them as they are computed, and a rerun skips
@@ -109,7 +111,7 @@ def assemble(rows: list[tuple[str, str, str, bool]], work: Path, name: str, out:
     total = int(index.length.sum())
     residues = np.lib.format.open_memmap(out / f"{name}-esm2_650m.residues.npy", mode="w+",
                                          dtype=np.float16, shape=(total, WIDTH))
-    means = np.zeros((len(rows), WIDTH), dtype=np.float32)
+    means = np.zeros((len(rows), WIDTH), dtype=np.float32)      # accumulated here, written as float16 below
     at, row = 0, 0
     for gene in dict.fromkeys(g for g, _, _, _ in rows):      # the order of `rows` itself, never a set's
         block = np.load(gene_file(work, name, gene), mmap_mode="r")
@@ -122,7 +124,7 @@ def assemble(rows: list[tuple[str, str, str, bool]], work: Path, name: str, out:
             means[row] = np.asarray(residues[at:at + len(seq)], dtype=np.float32).mean(axis=0)
             at += len(seq); row += 1
     residues.flush()
-    np.save(out / f"{name}-esm2_650m.mean.npy", means)
+    np.save(out / f"{name}-esm2_650m.mean.npy", means.astype(np.float16))
     index.to_parquet(out / f"{name}-esm2_650m.index.parquet", index=False)
     return index
 

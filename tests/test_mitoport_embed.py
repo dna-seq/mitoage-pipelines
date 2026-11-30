@@ -56,7 +56,15 @@ def test_every_sequence_reads_back_at_its_own_offset(tiny, tmp_path):
         block = X[r.offset:r.offset + r.length]
         assert block.shape == (len(seq), embed.WIDTH)
         assert [int(v) for v in block[:, 0]] == [ord(c) for c in seq]
-        assert means[i][0] == pytest.approx(np.mean([ord(c) for c in seq]))
+        # the mean is stored as float16, which holds about three decimal digits
+        assert float(means[i][0]) == pytest.approx(np.mean([ord(c) for c in seq]), rel=1e-3)
+
+
+def test_both_arrays_are_written_in_the_dtype_the_published_ones_use(tiny, tmp_path):
+    """float16 for both, so a rebuilt number is comparable with a published one."""
+    run(tiny, tmp_path)
+    for kind in ("residues", "mean"):
+        assert np.load(tmp_path / "out" / f"nuclear-esm2_650m.{kind}.npy").dtype == np.float16
 
 
 def test_a_gene_already_done_is_not_embedded_again_and_the_tables_are_the_same(tiny, tmp_path):
