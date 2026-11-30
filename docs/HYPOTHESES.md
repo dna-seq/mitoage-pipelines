@@ -3949,3 +3949,77 @@ none counting) before the tests and breaks of the code were finished; no definit
     so that clause went) and a missing boundary case (a change of exactly a quarter), now tested. Like H37's, the first break run let breaks through. The rest of the repository's tests give 636 passed, 218 skipped, 2 failed,
     `tests/test_audit.py` and `tests/test_cybrid_swap.py`, the two failures H37 reported on this kind of checkout; not looked into again here.
 
+
+## H39. A blind scan of every mitochondrial reading frame of 20 codons or more (RM16's fourth question)
+
+**Question.** H15 asked whether eleven published mtDNA-encoded peptides are kept beyond their host genes.
+RM16's step 4 asks the same without a catalogue: every frame of 20 codons or more, six frames, all species,
+ranked by how widely it is kept beyond the null. Is anything out there the literature has not named? H15 left
+this open, and with it a second thing: "the window null with a criterion that has enough windows (it would be
+a new test, fixed before it is run)". The scan needs that test, so both were fixed in one document.
+**Fixed before any candidate was scored** (`results/h39/registration.md`, committed at 3a6adc5 before the code
+existed; two amendments before the run, each dated and each saying nothing had been scored, and one after the
+first run, marked as post-hoc — see below):
+- *Candidates.* In the human row of each of the 15 nucleotide alignments, on both strands and all three frame
+  offsets, every position where the human codon is a start codon of the reading and the ORF to the first stop,
+  the first unknown codon or the gene's end reaches 20 codons. Three readings: the species' own NCBI table
+  (`own`), that table with AGA and AGG as arginine (`own_agr_r`), and the standard code. **2,414 candidates**
+  (786, 1,435, 193). The third reading was added before the run because two catalogued peptides are published
+  under the AGR convention and without it the recovery control was unsatisfiable by construction.
+- *The frame in each species.* H15's `frames.state_at`, unchanged: kept, lost, or not assessed, over the
+  build's 2,325 species that are not retired; a class read with at least 20 assessed species.
+- *The window null, with the new criterion.* Windows of the same length in the same gene, strand and (in a
+  protein gene) frame, not overlapping the candidate in its own frame, either merely stop-free and known in
+  human (criterion `open`, which is what gives enough windows) or an ORF in human (criterion `orf`, H15's,
+  kept so the control could be exact). Both statistics on both criteria. **A bias named in advance**: a
+  candidate has a human start codon and an `open` window need not, which favours the candidate on the `kept`
+  statistic, so that cell is not the primary.
+- *The shuffle null.* Synonymous for a protein gene, dinucleotide for an rRNA gene, 1,000 draws, made **once
+  per gene and species** so every candidate of a gene reads the same draws. The rRNA null is therefore of the
+  whole gene where H15 shuffled the candidate's own window: a different, more permissive null, stated as such.
+- *The reading.* Primary: the shuffle null, statistic kept, family level, q < 0.05, BH within null, criterion,
+  statistic, level, class and reading. Host frames and catalogued peptides scored but excluded from the count.
+- *Four positive controls*, each with the numbers it had to reproduce named in advance.
+**Test.** `mitoage peptides scan` (`peptides/scan.py`), `slurm/h39-scan.sbatch`, which runs the tests and a
+check that each test can fail before the scan and the four controls after it, the controls deciding the exit.
+**Run.** Job 6680844 on the cluster, 2026-11-30, from 5301f5c, build 0f4e970; 31 minutes on 16 cores. 32 tests pass
+and 26 of 26 deliberate breaks make a test fail. Tables and log in `results/h39/`.
+**The first run was stopped by its own controls.** Job 6680835 passed 1 of 4 and none of its primary was read.
+Three faults were in the checking (the reading map ran backwards; a peptide keyed by position alone put
+MENTSH's name on the 29-codon frame own_agr_r reads at its start, where MENTSH as published is 18 and stops;
+and H15 bundles its window criterion into its statistic, so only the diagonal is its test). **One was in the
+scan**: a window entered a class's null even where that class could assess it in fewer than 20 species, which
+H15 does not do, and which would have moved every window-null number. It was found not by the data-level
+control but by a new test comparing H15's `nulls.window_null` and the scan's `window_rows` **as code**, on the
+same placed peptides. Control 4 was wrong in the registration, not in the code: it asked the host frame to
+rank top in every reading, including the standard code, under which TGA is a stop where the mitochondrion
+reads tryptophan, so the gene's own frame is broken by construction; it now decides on the two readings these
+genes are translated under, which it already passed in all 13 genes. That relaxation is recorded as post-hoc.
+**Controls.** Nine of eleven catalogued peptides recovered at their published starts (MOTS-c at 16 codons and
+MENTSH at 18 are under the 20-codon floor). 144 window-null cells equal to H15's to the last digit. The
+synonymous null within 0.045 of H15 against an allowed 0.05. The host frame at rank 1 in all 13 protein genes
+under both translated readings (COX1 0.963 against the rest's 0.192).
+**Result.** **Nothing is kept beyond the other frames of its own gene.** The window null, which compares a
+candidate with other frames of the same gene, gives **0 cells at q < 0.05 out of 6,981** on criterion `open`
+(smallest q 0.254) and **0 out of 1,800** on H15's own criterion `orf` (smallest q 0.286). The nine catalogued
+peptides in the scan do not pass it either, which is H15's result reached without its catalogue.
+**The registered primary turned out to be the wrong instrument, and the run is what shows it.** The shuffle
+null calls 287 distinct candidates, spread over all 15 genes, both strands and every frame (80 in the 16S, 73
+in the 12S, 29 in COX1, down to 1 in ND6); 489 of its 566 discovery cells sit at the p floor; and the window
+null contradicts them, median p 0.329 over the same cells with 161 of 493 above 0.5. The two nulls ask
+different questions: the shuffle null asks whether the gene's real codon arrangement favours a frame more than
+a synonymous rearrangement would, which is a fact about the gene and true in many places, while the window
+null asks whether a frame is kept more than the other frames of that same gene, which is RM16's question. H15
+said exactly this of its dinucleotide null ("the rRNA's own constraint does that too"); this run shows it of
+the synonymous null once the catalogue is dropped. The reversal of primary and secondary is post-hoc and is
+labelled so; both were specified and computed before either was read, and they agree on the only claim made,
+which is a negative.
+**One explanation tried and refuted by the data.** The shuffle null's behaviour was first put down to
+ascertainment, every candidate being an ORF in human and inherited by human's relatives while the shuffle
+destroys inheritance. That predicts nearly every candidate above its null; in fact **36.1 %** are, with median
+p 0.88, so the typical candidate sits below it. The window null is well calibrated beside it, 50.3 % above and
+median p 0.52.
+**Not done.** The D-loop, where MASL sits (the build aligns no control region). The scan ranks by keptness and
+does not ask lifespan of its 2,414 candidates. Whether RM16 closes on this is the maintainer's call: the
+registered stop rule was written for a primary that came out empty, and this one came out uninformative, which
+is not the same thing.

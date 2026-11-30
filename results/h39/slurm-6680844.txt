@@ -1,0 +1,280 @@
+commit 5301f5c2f4026245bfdf8f35233f072b0b849c00
+build: 267a16311cca species.parquet
+alignments: 28 files
+................................                                         [100%]
+32 passed in 63.07s (0:01:03)
+caught: a frame shorter than MIN_CODONS taken as a candidate: tests/test_peptides_scan.py::test_every_candidate_really_is_an_orf_of_its_length
+caught: the ORF run past its first stop: tests/test_peptides_scan.py::test_every_candidate_really_is_an_orf_of_its_length
+caught: the ORF run past an unknown codon: tests/test_peptides_scan.py::test_every_candidate_really_is_an_orf_of_its_length
+caught: the host's own frame not marked as the host's: tests/test_peptides_scan.py::test_the_host_frame_is_marked_only_in_a_protein_gene_on_its_own_strand
+caught: a peptide on the light strand placed from the wrong end: tests/test_peptides_scan.py::test_catalogued_maps_each_peptide_to_the_index_the_scan_uses
+caught: the next stop accumulated forwards, so a stop behind the frame counts: tests/test_peptides_scan.py::test_next_in_frame_is_frames_next
+caught: the nearest stop taken as the farthest: tests/test_peptides_scan.py::test_next_in_frame_is_frames_next
+caught: the window's coverage measured over the wrong span: tests/test_peptides_scan.py::test_state_is_state_at_on_the_real_alignment[ATP8.codon-+]
+caught: the coverage counted from the gene's start, not the window's: tests/test_peptides_scan.py::test_state_is_state_at_on_the_real_alignment[ATP8.codon-+]
+caught: a frame that runs off the end of a species' gene assessed anyway: tests/test_peptides_scan.py::test_state_is_state_at_on_the_real_alignment[ATP8.codon-+]
+caught: an unknown codon before the stop ignored when calling the frame lost: tests/test_peptides_scan.py::test_state_is_state_at_on_the_real_alignment[ATP8.codon-+]
+caught: a frame with no start codon and no early stop left unassessed instead of lost: tests/test_peptides_scan.py::test_state_is_state_at_on_the_real_alignment[ATP8.codon-+]
+caught: the candidate's own window left in its null: tests/test_peptides_scan.py::test_the_window_null_is_h15s_window_null
+caught: null windows taken from any frame of a protein gene: tests/test_peptides_scan.py::test_in_a_protein_gene_the_windows_stay_in_the_candidates_frame
+caught: a window with a stop in human used as a null draw: tests/test_peptides_scan.py::test_the_window_null_is_h15s_window_null
+caught: a window counted into a class's null although that class can hardly assess it: tests/test_peptides_scan.py::test_the_window_null_is_h15s_window_null
+caught: a published peptide keyed without its reading, so another frame at its start wears its name: tests/test_peptides_scan.py::test_catalogued_maps_each_peptide_to_the_index_the_scan_uses
+caught: criterion orf not requiring a start codon, so it is criterion open twice: tests/test_peptides_scan.py::test_the_window_null_is_h15s_window_null
+caught: a gene whose length is not a multiple of three shuffled as codons anyway: tests/test_peptides_scan.py::test_a_gene_that_cannot_be_shuffled_says_why
+caught: an unknown base in a protein gene ignored before shuffling: tests/test_peptides_scan.py::test_a_gene_that_cannot_be_shuffled_says_why
+caught: an unknown base in an rRNA gene ignored before shuffling: tests/test_peptides_scan.py::test_the_human_16s_cannot_be_shuffled_because_the_rcrs_holds_a_placeholder
+caught: the light strand not complemented, only reversed: tests/test_peptides_scan.py::test_oriented_is_the_strand_frames_builds
+caught: the codon index built from the bases in reverse: tests/test_peptides_scan.py::test_flags_of_agrees_with_translating_the_sequence
+caught: the family level keeping every species, not one per family: tests/test_peptides_scan.py::test_the_family_level_never_counts_more_than_the_species_level
+caught: p without the observation counted among the draws: tests/test_peptides_scan.py::test_every_null_row_either_has_a_p_or_says_why
+caught: q corrected across the three readings together, not within each: tests/test_peptides_scan.py::test_bh_corrects_within_a_reading_not_across_them
+26 of 26 mutations caught; source restored: True
+ATP6.codon: 161 candidates; shuffle skipped species: unknown base in the host codons: 19
+ATP8.codon: 40 candidates; shuffle skipped species: unknown base in the host codons: 3
+COX1.codon: 316 candidates; shuffle skipped species: unknown base in the host codons: 47
+COX2.codon: 116 candidates; shuffle skipped species: unknown base in the host codons: 27
+COX3.codon: 144 candidates; shuffle skipped species: unknown base in the host codons: 27
+CYTB.codon: 225 candidates; shuffle skipped species: unknown base in the host codons: 38
+ND1.codon: 175 candidates; shuffle skipped species: unknown base in the host codons: 32
+ND2.codon: 244 candidates; shuffle skipped species: unknown base in the host codons: 23
+ND3.codon: 53 candidates; shuffle skipped species: unknown base in the host codons: 14
+ND4.codon: 249 candidates; shuffle skipped species: unknown base in the host codons: 40
+ND4L.codon: 64 candidates; shuffle skipped species: unknown base in the host codons: 10
+ND5.codon: 321 candidates; shuffle skipped species: unknown base in the host codons: 51
+ND6.codon: 99 candidates; shuffle skipped species: unknown base in the host codons: 38
+rRNA-12S.nt: 81 candidates; shuffle skipped species: unknown base in the gene: 32
+rRNA-16S.nt: 126 candidates; shuffle skipped species: unknown base in the gene: 47
+
+real	23m54.015s
+user	0m2.115s
+sys	0m0.480s
+d9de69a01518650442c803926fa8954a85bfed5164a34f6ab93731171367f70a  data/output/peptides-scan/candidates.tsv
+15507a284a5b4f76e0e51e3b84193212a92ec296c81acaddaa4e4d2f64f6f364  data/output/peptides-scan/scan.tsv
+    2415 data/output/peptides-scan/candidates.tsv
+  154177 data/output/peptides-scan/scan.tsv
+  156592 total
+
+1. the catalogued peptides are recovered: PASSED
+  humanin    found, 24 codons, kept in 1298 of 2316 assessed
+  SHLP1      found, 24 codons, kept in 55 of 2316 assessed
+  SHLP2      found, 26 codons, kept in 95 of 2304 assessed
+  SHLP3      found, 38 codons, kept in 20 of 2272 assessed
+  SHLP4      found, 26 codons, kept in 124 of 2318 assessed
+  SHLP5      found, 24 codons, kept in 37 of 2273 assessed
+  SHLP6      found, 20 codons, kept in 2071 of 2314 assessed
+  MOTS-c     not a candidate: its ORF is 16 codons, under 20
+  MTALTND4   found, 99 codons, kept in 390 of 2317 assessed
+  MTALTCO1   found, 259 codons, kept in 18 of 2317 assessed
+  MENTSH     not a candidate: its ORF is 18 codons, under 20
+
+2. the window null reproduces H15 exactly: PASSED
+  144 window-null cells compared with H15, all equal
+
+3. the synonymous null agrees within Monte Carlo error: PASSED
+  10 synonymous cells compared with H15, largest gap 0.0450 (allowed 0.05)
+
+4. the host gene's own frame ranks at the top: PASSED
+  ATP6.codon   own        host frames median 0.452 against the rest 0.039, best host frame at rank 1 of 51
+  ATP6.codon   own_agr_r  host frames median 0.452 against the rest 0.242, best host frame at rank 1 of 99
+  ATP6.codon   standard   host frames median 0.189 against the rest 0.059, best host frame at rank 1 of 11
+  ATP8.codon   own        host frames median 0.605 against the rest 0.034, best host frame at rank 1 of 13
+  ATP8.codon   own_agr_r  host frames median 0.605 against the rest 0.069, best host frame at rank 1 of 22
+  ATP8.codon   standard   host frames median 0.045 against the rest 0.072, best host frame at rank 3 of 5   not above (expected: not a reading of this gene)
+  COX1.codon   own        host frames median 0.963 against the rest 0.192, best host frame at rank 1 of 100
+  COX1.codon   own_agr_r  host frames median 0.963 against the rest 0.220, best host frame at rank 1 of 190
+  COX2.codon   own        host frames median 0.695 against the rest 0.101, best host frame at rank 1 of 37
+  COX2.codon   own_agr_r  host frames median 0.695 against the rest 0.197, best host frame at rank 1 of 72
+  COX2.codon   standard   host frames median 0.484 against the rest 0.165, best host frame at rank 1 of 7
+  COX3.codon   own        host frames median 0.801 against the rest 0.028, best host frame at rank 1 of 46
+  COX3.codon   own_agr_r  host frames median 0.801 against the rest 0.241, best host frame at rank 1 of 90
+  CYTB.codon   own        host frames median 0.634 against the rest 0.055, best host frame at rank 1 of 74
+  CYTB.codon   own_agr_r  host frames median 0.634 against the rest 0.156, best host frame at rank 1 of 134
+  CYTB.codon   standard   host frames median 0.143 against the rest 0.157, best host frame at rank 1 of 17   not above (expected: not a reading of this gene)
+  ND1.codon    own        host frames median 0.481 against the rest 0.134, best host frame at rank 1 of 49
+  ND1.codon    own_agr_r  host frames median 0.481 against the rest 0.192, best host frame at rank 1 of 106
+  ND1.codon    standard   host frames median 0.004 against the rest 0.144, best host frame at rank 18 of 20   not above (expected: not a reading of this gene)
+  ND2.codon    own        host frames median 0.332 against the rest 0.072, best host frame at rank 1 of 79
+  ND2.codon    own_agr_r  host frames median 0.332 against the rest 0.204, best host frame at rank 1 of 142
+  ND2.codon    standard   host frames median 0.043 against the rest 0.040, best host frame at rank 12 of 23
+  ND3.codon    own        host frames median 0.373 against the rest 0.040, best host frame at rank 1 of 20
+  ND3.codon    own_agr_r  host frames median 0.373 against the rest 0.259, best host frame at rank 1 of 31
+  ND4.codon    own        host frames median 0.539 against the rest 0.050, best host frame at rank 1 of 87
+  ND4.codon    own_agr_r  host frames median 0.539 against the rest 0.161, best host frame at rank 1 of 140
+  ND4.codon    standard   host frames median 0.057 against the rest 0.068, best host frame at rank 10 of 22   not above (expected: not a reading of this gene)
+  ND4L.codon   own        host frames median 0.267 against the rest 0.061, best host frame at rank 1 of 19
+  ND4L.codon   own_agr_r  host frames median 0.267 against the rest 0.253, best host frame at rank 1 of 38
+  ND4L.codon   standard   host frames median 0.412 against the rest 0.076, best host frame at rank 1 of 7
+  ND5.codon    own        host frames median 0.673 against the rest 0.121, best host frame at rank 1 of 107
+  ND5.codon    own_agr_r  host frames median 0.673 against the rest 0.175, best host frame at rank 1 of 189
+  ND5.codon    standard   host frames median 0.052 against the rest 0.137, best host frame at rank 18 of 25   not above (expected: not a reading of this gene)
+  ND6.codon    own        host frames median 0.256 against the rest 0.036, best host frame at rank 1 of 40
+  ND6.codon    own_agr_r  host frames median 0.256 against the rest 0.086, best host frame at rank 1 of 51
+
+4 of 4 controls passed
+
+2414 candidates over 15 genes
+  reading  len
+      own  786
+own_agr_r 1435
+ standard  193
+
+rows by null and status:
+        null criterion statistic status   len
+  synonymous   shuffle      kept tested 28302
+  synonymous   shuffle      open tested 28302
+      window      open      kept tested 10413
+      window      open      open tested 10413
+      window       orf      kept tested  3562
+      window       orf      open tested  3562
+dinucleotide   shuffle      open tested  2617
+dinucleotide   shuffle      kept tested  2617
+
+the primary: 11990 tested cells, 621 at q < 0.05
+
+host frames (not discoveries): 39
+                     candidate          class   n  observed  null_mean        p        q catalogued
+    ATP6.codon|+|standard|0+47       Mammalia 107  0.887850   0.214243 0.000999 0.011301           
+    ATP8.codon|+|standard|0+50       Mammalia 107  0.093458   0.014411 0.000999 0.011301           
+    COX2.codon|+|standard|0+64       Mammalia 107  0.990654   0.217953 0.000999 0.011301           
+    CYTB.codon|+|standard|0+29       Mammalia 107  1.000000   0.178533 0.000999 0.011301           
+   ND2.codon|+|standard|108+47       Mammalia 107  0.177570   0.073477 0.000999 0.011301           
+    ND4L.codon|+|standard|0+98       Mammalia 107  0.822430   0.174336 0.000999 0.011301           
+    ATP6.codon|+|standard|0+47           Aves 100  0.120000   0.017730 0.000999 0.012055           
+    COX2.codon|+|standard|0+64           Aves 102  0.872549   0.211402 0.000999 0.012055           
+    ND4L.codon|+|standard|0+98           Aves 102  0.078431   0.022696 0.000999 0.012055           
+ ATP6.codon|+|own_agr_r|609+23           Aves 100  0.220000   0.140380 0.000999 0.023939           
+  COX1.codon|+|own_agr_r|0+513           Aves 100  1.000000   0.263790 0.000999 0.023939           
+  COX2.codon|+|own_agr_r|0+227           Aves 102  1.000000   0.883657 0.000999 0.023939           
+   ND2.codon|+|own_agr_r|0+347           Aves 102  1.000000   0.967637 0.000999 0.023939           
+   ND5.codon|+|own_agr_r|0+603           Aves 101  0.990099   0.865347 0.000999 0.023939           
+ ND6.codon|+|own_agr_r|150+124           Aves  98  0.642857   0.507673 0.000999 0.023939           
+ ND6.codon|+|own_agr_r|159+121           Aves  98  0.591837   0.374806 0.000999 0.023939           
+    ATP6.codon|+|standard|0+47       Reptilia  40  0.625000   0.102250 0.000999 0.025831           
+    COX2.codon|+|standard|0+64       Reptilia  39  0.846154   0.147256 0.000999 0.025831           
+    CYTB.codon|+|standard|0+29       Reptilia  40  0.200000   0.037850 0.000999 0.025831           
+    ND4L.codon|+|standard|0+98       Reptilia  40  0.600000   0.127925 0.000999 0.025831           
+     ND5.codon|+|standard|6+63       Reptilia  39  0.153846   0.022410 0.000999 0.025831           
+       ATP6.codon|+|own|609+23           Aves 100  0.220000   0.140380 0.000999 0.032331           
+        COX1.codon|+|own|0+513           Aves 100  1.000000   0.263790 0.000999 0.032331           
+        COX2.codon|+|own|0+227           Aves 102  1.000000   0.883657 0.000999 0.032331           
+         ND2.codon|+|own|0+347           Aves 102  1.000000   0.967637 0.000999 0.032331           
+         ND5.codon|+|own|0+603           Aves 101  0.990099   0.865347 0.000999 0.032331           
+       ND6.codon|+|own|150+124           Aves  98  0.642857   0.507673 0.000999 0.032331           
+       ND6.codon|+|own|159+121           Aves  98  0.591837   0.374806 0.000999 0.032331           
+    COX2.codon|+|standard|0+64 Actinopterygii 189  1.000000   0.329328 0.000999 0.036164           
+    CYTB.codon|+|standard|0+29 Actinopterygii 189  0.994709   0.378794 0.000999 0.036164           
+    ND4L.codon|+|standard|0+98 Actinopterygii 189  0.280423   0.115714 0.000999 0.036164           
+   ND1.codon|+|own_agr_r|0+318       Mammalia 107  0.990654   0.917234 0.000999 0.039476           
+   ND4L.codon|+|own_agr_r|0+98       Mammalia 107  1.000000   0.896000 0.000999 0.039476           
+  ND6.codon|+|own_agr_r|48+158       Mammalia 107  0.579439   0.405776 0.000999 0.039476           
+COX1.codon|+|own_agr_r|1404+45           Aves 100  0.740000   0.673740 0.001998 0.041038           
+         ND1.codon|+|own|0+318       Mammalia 107  0.990654   0.917234 0.000999 0.048085           
+         ND4L.codon|+|own|0+98       Mammalia 107  1.000000   0.896000 0.000999 0.048085           
+        ND6.codon|+|own|48+158       Mammalia 107  0.579439   0.405776 0.000999 0.048085           
+  ND5.codon|+|standard|1020+66       Mammalia 107  0.112150   0.055234 0.006993 0.048682           
+
+catalogued peptides (not discoveries): 16
+                     candidate          class   n  observed  null_mean        p        q catalogued
+rRNA-16S.nt|+|standard|1319+20       Mammalia 107  0.859813   0.003346 0.000999 0.001332      SHLP6
+ rRNA-16S.nt|+|standard|962+24       Mammalia 107  0.579439   0.003009 0.000999 0.001332    humanin
+rRNA-16S.nt|-|standard|1061+26       Mammalia 107  0.224299   0.003290 0.000999 0.001332      SHLP2
+ rRNA-16S.nt|-|standard|670+24       Mammalia 107  0.084112   0.004019 0.000999 0.001332      SHLP1
+ rRNA-16S.nt|-|standard|707+26       Mammalia 107  0.177570   0.003290 0.000999 0.001332      SHLP4
+rRNA-16S.nt|+|standard|1319+20       Reptilia  39  0.846154   0.003974 0.000999 0.002398      SHLP6
+ rRNA-16S.nt|+|standard|962+24       Reptilia  39  0.179487   0.002872 0.000999 0.002398    humanin
+rRNA-16S.nt|+|standard|1319+20 Actinopterygii 186  0.967742   0.004290 0.000999 0.002997      SHLP6
+ rRNA-16S.nt|+|standard|962+24 Actinopterygii 186  0.521505   0.003269 0.000999 0.002997    humanin
+rRNA-16S.nt|+|standard|1319+20           Aves 102  0.990196   0.004245 0.000999 0.002997      SHLP6
+ rRNA-16S.nt|+|standard|962+24           Aves 102  0.852941   0.003775 0.000999 0.002997    humanin
+rRNA-16S.nt|+|standard|1319+20 Chondrichthyes  26  0.807692   0.002962 0.000999 0.005994      SHLP6
+ rRNA-16S.nt|-|standard|707+26 Chondrichthyes  26  0.076923   0.002577 0.003996 0.015984      SHLP4
+rRNA-16S.nt|-|standard|1410+38       Mammalia 107  0.018692   0.001776 0.015984 0.019181      SHLP3
+rRNA-16S.nt|-|standard|1410+38 Actinopterygii 186  0.016129   0.001941 0.010989 0.026374      SHLP3
+ rRNA-16S.nt|-|standard|670+24           Aves 102  0.029412   0.004657 0.010989 0.026374      SHLP1
+
+DISCOVERIES: 566
+                      candidate    class   n  observed  null_mean        p        q catalogued
+  rRNA-12S.nt|+|standard|124+20 Mammalia 106  0.047170   0.003472 0.000999 0.001332           
+  rRNA-12S.nt|+|standard|442+35 Mammalia 106  0.141509   0.001217 0.000999 0.001332           
+  rRNA-12S.nt|-|standard|843+37 Mammalia 106  0.113208   0.001774 0.000999 0.001332           
+  rRNA-16S.nt|-|standard|719+22 Mammalia 107  0.177570   0.004514 0.000999 0.001332           
+   rRNA-12S.nt|+|own_agr_r|1+61 Mammalia 106  0.075472   0.003764 0.000999 0.001678           
+ rRNA-12S.nt|+|own_agr_r|109+25 Mammalia 106  0.452830   0.020792 0.000999 0.001678           
+ rRNA-12S.nt|+|own_agr_r|239+27 Mammalia 106  0.254717   0.019745 0.000999 0.001678           
+ rRNA-12S.nt|+|own_agr_r|276+37 Mammalia 106  0.056604   0.010679 0.000999 0.001678           
+ rRNA-12S.nt|+|own_agr_r|367+60 Mammalia 106  0.066038   0.003472 0.000999 0.001678           
+  rRNA-12S.nt|+|own_agr_r|40+48 Mammalia 106  0.188679   0.006613 0.000999 0.001678           
+ rRNA-12S.nt|+|own_agr_r|406+47 Mammalia 106  0.103774   0.006557 0.000999 0.001678           
+ rRNA-12S.nt|+|own_agr_r|427+40 Mammalia 106  0.150943   0.009868 0.000999 0.001678           
+ rRNA-12S.nt|+|own_agr_r|442+35 Mammalia 106  0.150943   0.012406 0.000999 0.001678           
+  rRNA-12S.nt|+|own_agr_r|47+33 Mammalia 106  0.367925   0.014057 0.000999 0.001678           
+  rRNA-12S.nt|+|own_agr_r|55+43 Mammalia 106  0.226415   0.008066 0.000999 0.001678           
+ rRNA-12S.nt|+|own_agr_r|566+28 Mammalia 106  0.235849   0.017830 0.000999 0.001678           
+ rRNA-12S.nt|+|own_agr_r|570+63 Mammalia 106  0.188679   0.002962 0.000999 0.001678           
+ rRNA-12S.nt|+|own_agr_r|580+66 Mammalia 106  0.037736   0.002547 0.000999 0.001678           
+ rRNA-12S.nt|+|own_agr_r|618+47 Mammalia 106  0.160377   0.006566 0.000999 0.001678           
+  rRNA-12S.nt|+|own_agr_r|67+39 Mammalia 106  0.320755   0.009594 0.000999 0.001678           
+ rRNA-12S.nt|+|own_agr_r|700+26 Mammalia 106  0.264151   0.019991 0.000999 0.001678           
+ rRNA-12S.nt|+|own_agr_r|799+25 Mammalia 105  0.209524   0.020457 0.000999 0.001678           
+ rRNA-12S.nt|-|own_agr_r|108+22 Mammalia 106  0.990566   0.033245 0.000999 0.001678           
+ rRNA-12S.nt|-|own_agr_r|177+44 Mammalia 106  0.103774   0.012557 0.000999 0.001678           
+ rRNA-12S.nt|-|own_agr_r|201+36 Mammalia 106  0.235849   0.018000 0.000999 0.001678           
+ rRNA-12S.nt|-|own_agr_r|334+36 Mammalia 106  0.094340   0.017943 0.000999 0.001678           
+ rRNA-12S.nt|-|own_agr_r|344+47 Mammalia 106  0.103774   0.010755 0.000999 0.001678           
+ rRNA-12S.nt|-|own_agr_r|382+20 Mammalia 106  0.320755   0.036764 0.000999 0.001678           
+ rRNA-12S.nt|-|own_agr_r|386+33 Mammalia 106  0.669811   0.020425 0.000999 0.001678           
+ rRNA-12S.nt|-|own_agr_r|510+23 Mammalia 106  0.490566   0.032736 0.000999 0.001678           
+ rRNA-12S.nt|-|own_agr_r|513+22 Mammalia 106  0.490566   0.034085 0.000999 0.001678           
+ rRNA-12S.nt|-|own_agr_r|551+25 Mammalia 106  0.188679   0.028179 0.000999 0.001678           
+ rRNA-12S.nt|-|own_agr_r|585+22 Mammalia 106  0.103774   0.033519 0.000999 0.001678           
+ rRNA-12S.nt|-|own_agr_r|777+59 Mammalia 106  0.075472   0.005726 0.000999 0.001678           
+ rRNA-12S.nt|-|own_agr_r|801+51 Mammalia 106  0.113208   0.009179 0.000999 0.001678           
+ rRNA-12S.nt|-|own_agr_r|836+30 Mammalia 106  0.320755   0.023585 0.000999 0.001678           
+ rRNA-12S.nt|-|own_agr_r|843+37 Mammalia 106  0.283019   0.016689 0.000999 0.001678           
+rRNA-16S.nt|+|own_agr_r|1002+22 Mammalia 107  0.869159   0.029402 0.000999 0.001678           
+rRNA-16S.nt|+|own_agr_r|1134+50 Mammalia 107  0.205607   0.006533 0.000999 0.001678           
+rRNA-16S.nt|+|own_agr_r|1215+23 Mammalia 107  0.448598   0.026710 0.000999 0.001678           
+
+the window null (criterion open, statistic open) beside each discovery:
+                      candidate    class  observed  null_mean  null_size        p                                  status
+  rRNA-12S.nt|+|standard|124+20 Mammalia  0.162119   0.509796        254 0.874510                                  tested
+  rRNA-12S.nt|+|standard|442+35 Mammalia  0.107890   0.328403        105 0.877358                                  tested
+  rRNA-12S.nt|-|standard|843+37 Mammalia  0.256039   0.482353         43 0.613636                                  tested
+  rRNA-16S.nt|-|standard|719+22 Mammalia  0.163724   0.415925        305 0.852941                                  tested
+   rRNA-12S.nt|+|own_agr_r|1+61 Mammalia  0.328502   0.056742         33 0.029412                                  tested
+ rRNA-12S.nt|+|own_agr_r|109+25 Mammalia  0.509646   0.424666        271 0.389706                                  tested
+ rRNA-12S.nt|+|own_agr_r|239+27 Mammalia  0.234727   0.412991        262 0.684411                                  tested
+ rRNA-12S.nt|+|own_agr_r|276+37 Mammalia  0.051530   0.292653        166 0.928144                                  tested
+ rRNA-12S.nt|+|own_agr_r|367+60 Mammalia  0.085072   0.149289         17      NaN not assessed: 17 null windows, under 20
+  rRNA-12S.nt|+|own_agr_r|40+48 Mammalia  0.347826   0.150167         85 0.011628                                  tested
+ rRNA-12S.nt|+|own_agr_r|406+47 Mammalia  0.124194   0.249134         69 0.757143                                  tested
+ rRNA-12S.nt|+|own_agr_r|427+40 Mammalia  0.124194   0.317235        105 0.886792                                  tested
+ rRNA-12S.nt|+|own_agr_r|442+35 Mammalia  0.123994   0.340689        155 0.839744                                  tested
+  rRNA-12S.nt|+|own_agr_r|47+33 Mammalia  0.347826   0.333822        203 0.431373                                  tested
+  rRNA-12S.nt|+|own_agr_r|55+43 Mammalia  0.347826   0.192516        107 0.092593                                  tested
+ rRNA-12S.nt|+|own_agr_r|566+28 Mammalia  0.359677   0.377630        234 0.485106                                  tested
+ rRNA-12S.nt|+|own_agr_r|570+63 Mammalia  0.168285   0.032438         25 0.038462                                  tested
+ rRNA-12S.nt|+|own_agr_r|580+66 Mammalia  0.080775   0.013464         16      NaN not assessed: 16 null windows, under 20
+ rRNA-12S.nt|+|own_agr_r|618+47 Mammalia  0.176090   0.185945         86 0.356322                                  tested
+  rRNA-12S.nt|+|own_agr_r|67+39 Mammalia  0.344051   0.226999        130 0.251908                                  tested
+ rRNA-12S.nt|+|own_agr_r|700+26 Mammalia  0.361290   0.407637        258 0.521236                                  tested
+ rRNA-12S.nt|+|own_agr_r|799+25 Mammalia  0.463768   0.431180        291 0.448630                                  tested
+ rRNA-12S.nt|-|own_agr_r|108+22 Mammalia  0.998390   0.560650        331 0.003012                                  tested
+ rRNA-12S.nt|-|own_agr_r|177+44 Mammalia  0.111290   0.251604         92 0.881720                                  tested
+ rRNA-12S.nt|-|own_agr_r|201+36 Mammalia  0.285945   0.371855        158 0.591195                                  tested
+ rRNA-12S.nt|-|own_agr_r|334+36 Mammalia  0.138264   0.370828        131 0.886364                                  tested
+ rRNA-12S.nt|-|own_agr_r|344+47 Mammalia  0.091787   0.209305         51 1.000000                                  tested
+ rRNA-12S.nt|-|own_agr_r|382+20 Mammalia  0.272873   0.625775        351 0.875000                                  tested
+ rRNA-12S.nt|-|own_agr_r|386+33 Mammalia  0.865169   0.384563        167 0.017857                                  tested
+ rRNA-12S.nt|-|own_agr_r|510+23 Mammalia  0.460548   0.557864        309 0.609677                                  tested
+ rRNA-12S.nt|-|own_agr_r|513+22 Mammalia  0.460548   0.573516        322 0.637771                                  tested
+ rRNA-12S.nt|-|own_agr_r|551+25 Mammalia  0.642055   0.501985        278 0.329749                                  tested
+ rRNA-12S.nt|-|own_agr_r|585+22 Mammalia  0.129032   0.572055        339 0.982353                                  tested
+ rRNA-12S.nt|-|own_agr_r|777+59 Mammalia  0.149518   0.093905         28 0.034483                                  tested
+ rRNA-12S.nt|-|own_agr_r|801+51 Mammalia  0.154341   0.122431         44 0.111111                                  tested
+ rRNA-12S.nt|-|own_agr_r|836+30 Mammalia  0.374598   0.446864        225 0.570796                                  tested
+ rRNA-12S.nt|-|own_agr_r|843+37 Mammalia  0.264516   0.346484        131 0.522727                                  tested
+rRNA-16S.nt|+|own_agr_r|1002+22 Mammalia  0.909823   0.479885        460 0.127983                                  tested
+rRNA-16S.nt|+|own_agr_r|1134+50 Mammalia  0.132258   0.249545         93 0.489362                                  tested
+rRNA-16S.nt|+|own_agr_r|1215+23 Mammalia  0.698387   0.458731        414 0.267470                                  tested
