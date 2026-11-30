@@ -106,14 +106,20 @@ be stop-free in human.
    not appear is explained before anything else is read.
 2. **The window null is the same code.** For a catalogued peptide, the window null under criterion `orf` must
    reproduce H15's `nulls.tsv` **exactly** — same machinery, same build, same windows. Named now, from
-   `results/job4-peptides/nulls.tsv`, mammals, reading "own", statistic `kept`: MOTS-c observed 0.237097, null
-   mean 0.241756, 21 windows, p = 0.363636; and statistic `open`: humanin observed 0.016051, null mean
-   0.346428, 172 windows, p = 0.971098; SHLP6 observed 0.598387, null mean 0.420537, 233 windows, p = 0.303419.
-   A mismatch stops the run and is explained before any candidate is read.
+   `results/job4-peptides/0f4e970/nulls.tsv` (the rerun on the build this scan uses, not the c525adb run),
+   mammals, reading "own", statistic `kept`: MOTS-c observed 0.237097, null mean 0.241604, 21 windows,
+   p = 0.363636; and statistic `open`: humanin observed 0.016051, null mean 0.345825, 172 windows,
+   p = 0.971098; SHLP6 observed 0.598387, null mean 0.420334, 233 windows, p = 0.303419. A mismatch stops the
+   run and is explained before any candidate is read.
 3. **The shuffle null agrees within Monte Carlo error.** For a catalogued peptide in a protein gene, the
    synonymous null at the family level must agree with H15's p within 0.05 (about three standard errors of
-   1,000 draws). Named now, mammals, reading "own": MENTSH p = 0.964036, MTALTCO1 p = 0.337662, MTALTND4
-   p = 0.844156.
+   1,000 draws). Named now, mammals: MENTSH p = 0.964036, MTALTCO1 p = 0.337662, MTALTND4 p = 0.844156.
+
+   **How H15's readings map onto the scan's.** H15 names two readings per peptide, "own" and "standard", where
+   "own" means the reading that peptide was published under: for MTALTND4 and MTALTCO1 that is the
+   mitochondrial table with AGA and AGG as arginine. So H15's "own" is the scan's `own_agr_r` for those two and
+   the scan's `own` for the rest, and H15's "standard" is the scan's `standard`. The control check applies that
+   map; it is not a choice made after seeing anything.
 4. **The host frame ranks at the top.** In each protein gene, the candidate that is the host's own frame must
    be among the highest kept shares of that gene's candidates. If a gene's own protein does not rank at the top
    of that gene, the scan is measuring something other than conservation and nothing else is read.
@@ -142,6 +148,12 @@ to scan a third reading, "own_agr_r", which is applied blindly to every candidat
 other two are — not a per-peptide convention. The candidate count rises from 982 to 2,421 (789 own, 1,439
 own_agr_r, 193 standard); the larger count under own_agr_r is expected, since two fewer stop codons make ORFs
 longer and more numerous. Nothing else changes, and no candidate had been scored when this was written.
+
+## The build
+
+longevity-genie/mitoage at **0f4e970**, the build H15's rerun used and the one round v0.3 of the manuscript
+cites: 2,325 species that are not retired, 15 nucleotide alignments (13 protein codon alignments, 12S and 16S).
+The control values above are taken from the run on that same build, so an exact match is a fair demand.
 
 ## Seeds
 
