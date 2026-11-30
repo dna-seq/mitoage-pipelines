@@ -951,6 +951,25 @@ def mitoport_pairing(
     pairing.main(genes, bl_dir, trna_genes, trna_measured, trna_bl_dir, table, out)
 
 
+@mitoport_app.command("embed")
+def mitoport_embed(
+    faa_dir: Annotated[Path, typer.Option("--faa-dir", help="a folder of <GENE>.faa, headers `<species slug> ...`, as `mitoport select` writes")] = paths.MITOPORT_OUT / "sel",
+    name: Annotated[str, typer.Option("--set", help="the set's name, which names the three files written: nuclear or mt13")] = "nuclear",
+    out: Annotated[Path, typer.Option("--out", help="where the three files go; `iface` and `coembed` read this folder")] = paths.EMBEDDINGS,
+    work: Annotated[Path, typer.Option("--work", help="the per-gene checkpoints, so a preempted job resumes")] = paths.MITOPORT_OUT / "embed-work",
+    model: Annotated[str, typer.Option("--model", help="the ESM-2 checkpoint")] = "facebook/esm2_t33_650M_UR50D",
+    batch: Annotated[int, typer.Option("--batch", help="sequences per forward pass")] = 8,
+) -> None:
+    """H6: ESM-2 650M per-residue embeddings of a protein set (a CUDA GPU and `uv sync --group fold`).
+
+    Rebuilds what `download prepared --topic residues` fetches. The published copy predates the
+    ortholog-folder fix of 2026-11-28 and holds TXN2 for TXN and POLR2D for RBP4, so the `esm_` side of
+    `mitoport iface` is run on a rebuild, not on it (`results/h6/embeddings-gene-check.txt`).
+    """
+    from .mitoport import embed
+    embed.main(faa_dir, name, out, work, model, batch)
+
+
 @mitoport_app.command("synthetases")
 def mitoport_synthetases(
     out: Annotated[Path, typer.Option("--out", help="the table to write")] = paths.MITOPORT_OUT / "synthetases.tsv",
