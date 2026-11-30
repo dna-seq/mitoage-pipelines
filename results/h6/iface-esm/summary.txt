@@ -1,0 +1,44 @@
+
+=== complex IV: 61 proteins
+                            seq_excess_mt  esm_excess_mt  seq_excess_nuc  esm_excess_nuc
+group                                                                                   
+complex II (no mt subunit)         0.0240        -0.0013         -0.0534         -0.0058
+complex III nuclear                0.0644         0.0001         -0.0575          0.0206
+complex IV partner                 0.0486         0.0015         -0.0214          0.0514
+cytochrome c                      -0.0853        -0.0095         -0.3329         -0.0079
+cytosolic control                  0.0136        -0.0011          0.0295          0.0076
+matrix, not respiratory            0.0711         0.0044         -0.1576          0.0072
+                            with an esm value
+group                                        
+complex II (no mt subunit)                  4
+complex III nuclear                         9
+complex IV partner                         11
+cytochrome c                                1
+cytosolic control                          29
+matrix, not respiratory                     7
+  seq_excess_mt: partner median +0.0486 (n=11) against controls +0.0136 (n=29), Mann-Whitney p = 0.363
+  esm_excess_mt: partner median +0.0015 (n=11) against controls -0.0011 (n=29), Mann-Whitney p = 0.303
+  seq_excess_nuc: partner median -0.0214 (n=11) against controls +0.0295 (n=29), Mann-Whitney p = 0.716
+  esm_excess_nuc: partner median +0.0514 (n=11) against controls +0.0076 (n=29), Mann-Whitney p = 0.0119
+
+=== complex III: 61 proteins
+                            seq_excess_mt  esm_excess_mt  seq_excess_nuc  esm_excess_nuc
+group                                                                                   
+complex II (no mt subunit)         0.0458         0.0018         -0.0698          0.0038
+complex III partner                0.0476         0.0174         -0.1487          0.0878
+complex IV nuclear                 0.0111         0.0158         -0.1638          0.0239
+cytochrome c                       0.0502         0.0050          0.0431          0.0740
+cytosolic control                  0.0241         0.0095         -0.0353         -0.0037
+matrix, not respiratory            0.0218         0.0074         -0.2458          0.0107
+                            with an esm value
+group                                        
+complex II (no mt subunit)                  4
+complex III partner                         5
+complex IV nuclear                         11
+cytochrome c                                1
+cytosolic control                          29
+matrix, not respiratory                     7
+  seq_excess_mt: partner median +0.0476 (n=5) against controls +0.0241 (n=29), Mann-Whitney p = 0.408
+  esm_excess_mt: partner median +0.0174 (n=5) against controls +0.0095 (n=29), Mann-Whitney p = 0.274
+  seq_excess_nuc: partner median -0.1487 (n=5) against controls -0.0353 (n=29), Mann-Whitney p = 0.342
+  esm_excess_nuc: partner median +0.0878 (n=5) against controls -0.0037 (n=29), Mann-Whitney p = 0.000812

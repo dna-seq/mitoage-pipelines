@@ -407,13 +407,30 @@ anchor. Agreement in length is weaker than being right: it catches a swapped gen
 three further folders of these 62 hold a second gene the anchor did not land on. The numbers above are not
 withdrawn — the comparison is of tested genes against controls, and the two wrong genes sit in the control
 group's +0.03 — but no per-protein number of H6 is quoted until the embeddings are rebuilt.
-**Open.** The coupling against lifespan. Per-residue embeddings at contact and non-contact positions, which is
-the `esm_` side of `mitoport iface`: it has never been run for any complex (`--skip-esm` in H14's job, every
-`esm_` column empty in all four of its `coupling.tsv`), and it is not run on the dataset as it stands, because
-its null would be two-62nds wrong by construction. It waits on the embeddings being recomputed from the fixed
-sequences, which needs a GPU; the sequence side of the same test did run, and found no excess at the interface
-(H5 for complex IV, H14 for I, III and V). The dataset covers H5's 62 genes only, so the `esm_` side can reach
-complexes IV and III and not I or V.
+**Per-residue embeddings at contact and non-contact positions: the interface is not special on this measure
+either** (2026-11-30, jobs 6680785 and 6680787, pipelines 2bf2058; registered in
+`results/h6/iface-esm-registration.md` before the run, result in `results/h6/iface-esm/`). This is the `esm_`
+side of `mitoport iface`, which had never been run for any complex: H14's job passed `--skip-esm` and every
+`esm_` column is empty in all four of its `coupling.tsv`, so the published "contacts do not couple more than
+their controls" rested on the sequence measure alone. It was run on embeddings rebuilt the same day
+(`mitoport embed`, 2.30M residues, 9 min on one RTX 2080 Ti) from the sequences the fixed `mitoport select`
+writes, with the published anchor kept, so the gene-group fix is the only difference from the published set.
+Registered primary, the median `esm_excess_mt` of a complex's nuclear subunits against the cytosolic
+controls': complex IV **+0.0015 against −0.0011** (11 against 29 proteins, Mann-Whitney p = 0.30), where the
+sequence measure of the same run gives +0.0486 against +0.0136 (p = 0.36). **Two independent measures agree**,
+so H5's stop rule for the contact-residue branch stands on two rather than one. The positive control is exact:
+all 61 proteins have the same species count and the same `seq_excess_mt` as the published table, to the last
+digit. The registered secondary, a subunit's interface against its own other columns, is positive on the
+embedding measure (+0.0514 against +0.0076, p = 0.012) and shows nothing on the sequence measure of the same
+contrast (−0.0214 against +0.0295, p = 0.72); it is reported and claimed as nothing, since a within-protein
+contrast is where an embedding, which carries each residue's neighbourhood, differs from a column count for
+structural reasons, four columns were read without correction, and the primary does not show it. **Complex III
+is not read**: four of its nine nuclear subunits lost every species to the length guard, because its
+alignments and the embedding set were not built from the same sequences, so which five were measured was an
+artefact of the inputs. Complexes I and V cannot be asked at all: the set covers H5's 62 genes, which hold no
+subunit of either.
+**Open.** The coupling against lifespan. Complex III, if it is wanted, needs embeddings built from the same
+sequences `iface-align` writes, and complexes I and V need embeddings of their subunits, which do not exist.
 
 ## H7. Lifespan predicts the substitution rate of the mitochondrial proteins
 
