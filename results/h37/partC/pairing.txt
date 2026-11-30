@@ -1,0 +1,30 @@
+# H37 part C, the pairing: job 6677495, pipelines ee58d53, 2026-11-30.
+# Proteins from the step-1 run (genes.txt 9d957a0d1edc4912, topology.nwk 347bbebe21f0f9db), tRNAs from the
+# step-2 run (trna-measured.txt 56f9bb0dc80e0a47). 103 of 115 branches used.
+
+proteins 84 (mt 13, cytosolic controls 39); tRNAs 22 measured, 21 assessed; branches 115, used 103
+
+pairs tested 16; over the 95th percentile of their own mispairings: 1, bar 9 of 16 — NOT MET
+median rho of the tested pairs +0.026; H5's protein coupling recomputed on these same 103 branches (complex IV nuclear, median) +0.170 — weaker
+not a test, declared sensitivity: Met MARS2 rho -0.052, rank 14 of 17
+
+amino_acid synthetase                      trna  tested    rho  nulls  bar_p95  over_bar  rank  mirror_rank
+       Ala      AARS2                  tRNA-Ala    True +0.037     15   +0.164     False     4            8
+       Arg      RARS2                  tRNA-Arg    True +0.176     15   +0.171      True     2            3
+       Asn      NARS2                  tRNA-Asn    True -0.055     15   +0.122     False    12            8
+       Asp      DARS2                  tRNA-Asp    True -0.051     15   +0.173     False    10           12
+       Cys      CARS2                  tRNA-Cys    True +0.004     15   +0.140     False     8            9
+       Glu      EARS2                  tRNA-Glu    True +0.124     15   +0.130     False     2            1
+       Gly      GARS1                  tRNA-Gly    True +0.000     15   +0.106     False    10           12
+       Ile      IARS2                  tRNA-Ile    True -0.040     15   +0.161     False    10           15
+       Leu      LARS2 tRNA-Leu_CUN,tRNA-Leu_UUR    True -0.248     15   +0.173     False    16           16
+       Phe      FARS2                  tRNA-Phe    True +0.067     15   +0.177     False     4            1
+       Pro      PARS2                  tRNA-Pro    True +0.205     15   +0.206     False     2            8
+       Ser      SARS2 tRNA-Ser_AGY,tRNA-Ser_UCN    True +0.091     15   +0.278     False     7            4
+       Thr      TARS2                  tRNA-Thr    True +0.015     15   +0.234     False    10            6
+       Trp      WARS2                  tRNA-Trp    True +0.103     15   +0.146     False     4            9
+       Tyr      YARS2                  tRNA-Tyr    True -0.107     15   +0.271     False    14           10
+       Val      VARS2                  tRNA-Val    True +0.084     15   +0.193     False     6            4
+       Met      MARS2                  tRNA-Met   False -0.052     16   +0.128     False    14           10
+4b46562054540e0f1b7515cbc12c27b59864292ec4ce16ab1ecea3dabd73608a	data/interim/mitoport/partC/pairing.tsv
+e79585789d7f5c4e445dd1c2ffcfc94bfd101fdd7093777a9a9531435edbe56d	data/interim/mitoport/partC/nulls.tsv

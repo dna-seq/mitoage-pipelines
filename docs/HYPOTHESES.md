@@ -3607,7 +3607,7 @@ donors, which is the mitochondrial side. "I want to reevaluate." The rule below 
     *Collection:* two bugs of the collection, in how the tables of tasks without a row are joined, were found when the human host was first collected and
     fixed in 98a9d8f, with a test and two breaks; the task tables are unchanged. *Tests and breaks:* 116 passed (this step's 39 and the swap's); breaks: 83 of 83 caught (the first break run let 13 survive on the tests as first written; their tests were added in 7ce19d2 and 98a9d8f; one change, the nuclear chain's substitutions put on every copy, is equivalent on these structures, no gene having copies that differ in sequence, and is not run); the swap's own breaks were not run again.
 
-## H37. The tRNA and rRNA genes: is anything outside the protein genes tied to lifespan, and does a mitochondrial tRNA covary with its own nuclear synthetase? (proposed 2026-11-26, on the maintainer's go; part A run 2026-11-26: it does not count. tRNA-Thr of ray-finned fishes passes the bar under the entry's own correction, within its test, and does not survive the correction over all 768 cells, under which every cell is null; part B not run; part C's gene set resolved 2026-11-28, 17 pairs, then 16 once tRNA-Met fell under the variable-column floor; its protein alignments and branch lengths run 2026-11-28 on 84 genes over 59 mammals, after a defect in `mitoport select` found by the first run and fixed; its 22 tRNAs measured on that same topology 2026-11-30, and the pairing written with its planted-fixture tests; no rate computed and nothing tested yet)
+## H37. The tRNA and rRNA genes: is anything outside the protein genes tied to lifespan, and does a mitochondrial tRNA covary with its own nuclear synthetase? (proposed 2026-11-26, on the maintainer's go; part A run 2026-11-26: it does not count. tRNA-Thr of ray-finned fishes passes the bar under the entry's own correction, within its test, and does not survive the correction over all 768 cells, under which every cell is null; part B not run; part C's gene set resolved 2026-11-28, 17 pairs, then 16 once tRNA-Met fell under the variable-column floor; its protein alignments and branch lengths run 2026-11-28 on 84 genes over 59 mammals, after a defect in `mitoport select` found by the first run and fixed; its 22 tRNAs measured on that same topology 2026-11-30, and the pairing run the same day: **part C does not count either**, 1 of 16 pairs over its own bar where 9 were needed and about 1 is what chance gives, median rho +0.026 against H5's +0.170 recomputed on the same branches)
 
 **Why this, and why now.** Every entry above works on the 13 protein-coding genes, on their amino acids, their
 codons, their contacts with nuclear subunits, or on the control region. The 22 tRNA genes are used only as a
@@ -3772,6 +3772,30 @@ if the mispaired nulls here behave unlike H5's, the machinery is wrong before th
   17 pairs hold**, and FH re-entered the matrix once it was no longer a mixture. Whether the fix moves H5's and
   H14's published numbers was measured rather than argued (`slurm/h5-ortholog-group-check.sbatch`, job 6671678):
   the group reading holds, the per-protein correlations move, and the result is recorded under H5.
+
+- **The tRNA side, and a hole the run showed in the registration** (2026-11-30, jobs 6677456 and 6677457,
+  pipelines `ee04153`): part A's 22 tRNA alignments, cut to part C's 59 species and to the columns at least half
+  of them fill, then branch lengths on part C's own topology under one fixed model. Every file's SHA-256 is
+  checked against part A's table first, and the species and topology are copied from the step-1 run and printed,
+  so the two sides cannot drift onto different matrices. The first run obeyed the floor too widely: it measured
+  only the 21 genes above it, which would have scaled the rates by a mean over 21 where the registration says the
+  mean of 22. Measured and assessed are now two lists — a gene with all 59 species is measured and enters the
+  mean, a gene above the floor is assessed and is tested — so tRNA-Met is measured, not assessed, and the
+  denominator is the registered one.
+
+- **The result: part C does not count** (2026-11-30, job 6677495, pipelines `ee58d53`;
+  `results/h37/partC/pairing.tsv`, `nulls.tsv`, `pairing.txt`). Per branch, each synthetase's relative rate on
+  `erc`'s nuclear background against its own tRNA's on the mean of the 22, Spearman over the 103 branches `erc`
+  keeps of 115, with the exhaustive null of all 15 mispairings and a mirror null as a symmetry check. **1 of 16
+  pairs beats the 95th percentile of its own mispairings where 9 were needed** — and the bar is "beat every
+  mispairing but at most one", which a null pair clears about one time in sixteen, so one pass is what no effect
+  produces. The median rho of the tested pairs is **+0.026** against H5's protein coupling **+0.170**, recomputed
+  on this same matrix and these same branches rather than quoted from a run on another species set. The one pass
+  is arginine (RARS2, +0.176 against +0.171) and is claimed as nothing. tRNA-Met, the declared sensitivity, gives
+  −0.052 at rank 14 of 17, so its exclusion cost nothing; leucine is last of sixteen, which with sixteen pairs
+  one of them has to be. The positive control works where the test fails, which is the whole content of the
+  result: the coupling H5 and H14 found belongs to proteins that touch each other, and an enzyme and its
+  substrate do not carry it.
 
 **Order and cost.** Part A first, on the build we already hold, CPU only. Part C after it, and only if Part A's
 alignments and rates reproduce H7's protein-gene numbers on the protein genes as a positive control: a rate

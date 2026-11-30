@@ -306,3 +306,38 @@ Two things in it are worth naming because they could have been done lazily:
 
 **No rate was computed at the time this was written.** The job that runs it is `slurm/h37-partC-pairing.sbatch`,
 which refuses to start if the two runs do not share a topology byte for byte.
+
+## The answer: part C does not count (2026-11-30, job 6677495, pipelines `ee58d53`)
+
+**A mitochondrial tRNA does not change rate with its own synthetase more than with the others'.** All three of
+the entry's conditions fail, and not narrowly.
+
+84 proteins (13 mitochondrial, 39 cytosolic controls) and 22 tRNAs over 59 mammals; 103 of 115 branches used.
+Full output in `pairing.txt`, the per-pair table in `pairing.tsv`, the whole 17-by-17 rho table in `nulls.tsv`.
+
+| what the entry asks | what the run gives |
+| --- | --- |
+| the real pair beats the 95th percentile of its mispairings, in more than half the pairs | **1 of 16**, bar 9 of 16 |
+| the coupling at least as strong as H5's protein coupling on the same mammals | median rho **+0.026** against **+0.170** |
+| (the mirror null, as a symmetry check) | agrees: no pair is first in both directions |
+
+The one pair over its bar is **arginine**, RARS2 with tRNA-Arg, at rho +0.176 against a 95th percentile of
++0.171 — second of sixteen, over the line by 0.005. It is what chance produces: the bar is "beat every
+mispairing but at most one", which a null pair clears about one time in sixteen, so **the expected number of
+passes under no effect is about one, and one is what came out**. Arginine is reported here and claimed as
+nothing; it is not a hit, and part C names no amino acid.
+
+Two further readings, neither of them a result:
+
+- **The exclusion of methionine cost nothing.** tRNA-Met, measured but under the floor, gives rho −0.052 and rank
+  14 of 17 — the same side of nothing as the rest. The declared sensitivity was worth declaring and changed no
+  conclusion.
+- **Leucine is last of sixteen** (rho −0.248, rank 16, mirror rank 16), its synthetase covarying with its own
+  tRNA *less* than with any of the other fifteen. With 16 pairs one of them has to be last, and nothing in the
+  pre-registration predicted which, so this is description. It is written down because the number is striking
+  and a later reader should see it was already seen and already discounted.
+
+What this does **not** say is that nuclear-mitochondrial rate coupling is absent. The same matrix, on the same
+branches, reproduces H5's protein coupling at +0.170 — the positive control works where the test fails. The
+coupling that H5 and H14 found belongs to the proteins that touch each other, and the synthetase-tRNA pair,
+which is an enzyme and its substrate rather than two subunits of one complex, does not carry it.
