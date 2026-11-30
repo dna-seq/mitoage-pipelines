@@ -936,6 +936,21 @@ def mitoport_trna_alignments(
     trna.main(rna_dir, table, species, out, genes, measured, floor)
 
 
+@mitoport_app.command("pairing")
+def mitoport_pairing(
+    genes: Annotated[Path, typer.Option("--genes", help="the proteins of the matrix, from `mitoport align`")] = paths.MITOPORT_OUT / "genes.txt",
+    bl_dir: Annotated[Path, typer.Option("--bl-dir", help="the proteins' branch-length trees")] = paths.MITOPORT_OUT / "bl",
+    trna_genes: Annotated[Path, typer.Option("--trna-genes", help="the tRNA genes the pairing tests")] = paths.MITOPORT_OUT / "trna-genes.txt",
+    trna_measured: Annotated[Path, typer.Option("--trna-measured", help="every tRNA whose branch lengths exist, which is the mean the tRNA rates are scaled by")] = paths.MITOPORT_OUT / "trna-measured.txt",
+    trna_bl_dir: Annotated[Path, typer.Option("--trna-bl-dir", help="the tRNAs' branch-length trees")] = paths.MITOPORT_OUT / "trna-bl",
+    table: Annotated[Path, typer.Option("--table", help="the synthetase table, which names each amino acid's gene")] = paths.MITOPORT_OUT / "synthetases.tsv",
+    out: Annotated[Path, typer.Option("--out", help="the table to write; nulls.tsv is written beside it")] = paths.MITOPORT_OUT / "pairing.tsv",
+) -> None:
+    """H37 part C: each synthetase's per-branch rate against its own tRNA's, with the exhaustive mispairing null."""
+    from .mitoport import pairing
+    pairing.main(genes, bl_dir, trna_genes, trna_measured, trna_bl_dir, table, out)
+
+
 @mitoport_app.command("synthetases")
 def mitoport_synthetases(
     out: Annotated[Path, typer.Option("--out", help="the table to write")] = paths.MITOPORT_OUT / "synthetases.tsv",

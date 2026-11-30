@@ -270,3 +270,39 @@ the denominator is the registered one, and part C still tests 16 pairs.
 
 The lists are two files, `trna-measured.txt` (22) and `trna-genes.txt` (21), and `branch-lengths` runs over the
 first. Their difference is exactly the genes under the floor, which a test asserts rather than a comment.
+
+### Both sides are measured (2026-11-30, job 6677457, pipelines `ee04153`)
+
+The tRNA job ran in 21 seconds on part C's own species and topology, copied from the step-1 run and printed by
+their bytes: `species.txt b5478ca98bb174fd` and `topology.nwk 347bbebe21f0f9db`, the digests step 1 recorded. All
+22 genes carry all 59 mammals; 59 to 75 columns survive the occupancy filter, carrying 19 to 60 variable columns;
+22 branch-length trees, none failed. What the pairing reads: `trna-genes.txt d21b384c1e45c1f1`,
+`trna-measured.txt 56f9bb0dc80e0a47`, alignments `629c5d480e9e513005`, trees `271411c205edc7ea`.
+
+### The pairing, written before it was run (2026-11-30, `mitoport/pairing.py`)
+
+The module is written to the choices above and chooses nothing of its own. Per branch: a synthetase's relative
+rate is `erc`'s — its scaled branch length over the nuclear background — and a tRNA's is its scaled branch length
+over the mean of the 22. The branches are the ones `erc` keeps. Leu and Ser are the mean of their two
+isoacceptors. The null is every other tested amino acid's tRNA set, 15 of them, and the bar is the entry's: the
+real pair beats the 95th percentile of its own mispaired nulls, which over 15 values means beating every
+mispairing but at most one. The mirror null is computed and labelled a symmetry check. tRNA-Met is printed as a
+declared sensitivity and counts toward nothing.
+
+Two things in it are worth naming because they could have been done lazily:
+
+- **The comparison against H5 is recomputed, not quoted.** The entry asks that the coupling be at least as strong
+  as the protein-gene coupling H5 and H14 found *on the same mammals*. H5's published number is over 62 species
+  and H5's own branches, and its rerun's over 56; part C's matrix is 59. So the module recomputes H5's own test B
+  over part C's matrix — the median Spearman of H5's complex IV nuclear subunits against the mitochondrial
+  complex IV mean, on these branches — and compares against that. The number it prints is therefore about the
+  same branches as the pairs, and no comparison is made across two species sets.
+- **The fixture plants the answer and the test reads it back.** `tests/test_pairing.py` builds branch lengths
+  from one base vector over a fixed topology and multiplies a per-amino-acid deviation into each synthetase and
+  its own tRNA and into nothing else. Every planted pair must come first among its 15 mispairings, by the rho
+  table the module writes rather than by its own return value. A second test runs the same machinery on a fixture
+  with nothing planted and requires that the true pairs *not* come out ahead, so the first test is known to be
+  measuring the data and not the module's bookkeeping.
+
+**No rate was computed at the time this was written.** The job that runs it is `slurm/h37-partC-pairing.sbatch`,
+which refuses to start if the two runs do not share a topology byte for byte.
