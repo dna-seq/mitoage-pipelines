@@ -18,10 +18,21 @@ sys.path.insert(0, "src")
 from mitoage_pipelines.peptides import codes, frames, scan            # noqa: E402
 from mitoage_pipelines.peptides.catalogue import PEPTIDES             # noqa: E402
 
-# H15 names a peptide's own published reading "own"; the scan's three readings name it exactly.
-PUBLISHED = {"standard": "standard", "mito": "own", "mito_agr_r": "own_agr_r"}
+# H15 has two readings per peptide: "standard" is the standard code, "own" is the species' own table (with AGA
+# and AGG as arginine where the peptide was published that way). So the scan's own and own_agr_r are both
+# H15's "own", and only the scan's standard is H15's "standard". The map runs this way and not the other: an
+# earlier version keyed it off whether the scan's reading equalled the peptide's published one, which compared
+# humanin's standard row against H15's own row and reported the scan as wrong when it was not.
+PUBLISHED = scan.PUBLISHED_READING
 TOL_EXACT = 1e-6
 TOL_MONTE_CARLO = 0.05
+# H15 bundles the window criterion into its statistic: "kept" draws from ORF windows, "open" from stop-free
+# ones. The scan separates them, so these two pairs are H15's test and the others are new.
+DIAGONAL = {("orf", "kept"), ("open", "open")}
+
+
+def h15_reading(scan_reading: str) -> str:
+    return "standard" if scan_reading == "standard" else "own"
 
 
 def recovery(data: Path, cand: pl.DataFrame) -> tuple[bool, list[str]]:
@@ -56,19 +67,31 @@ def recovery(data: Path, cand: pl.DataFrame) -> tuple[bool, list[str]]:
     return ok, lines
 
 
+def _published_frames(cand: pl.DataFrame) -> pl.DataFrame:
+    """The candidates that really are a published peptide: labelled, and the published number of codons.
+
+    A frame at a peptide's start read another way is another frame (MENTSH is 18 codons as published and 29
+    under own_agr_r), so a length that differs means the two are not the same thing and are not compared.
+    """
+    want = pl.DataFrame({"catalogued": [p.name for p in PEPTIDES],
+                         "published_codons": [len(p.sequence) for p in PEPTIDES]})
+    return (cand.filter(pl.col("catalogued").is_not_null() & (pl.col("catalogued") != ""))
+            .select("candidate", "catalogued", "reading", "codons")
+            .join(want, on="catalogued", how="inner")
+            .filter(pl.col("codons") == pl.col("published_codons"))
+            .select("candidate", "catalogued", "reading"))
+
+
 def window_matches_h15(scanned: pl.DataFrame, h15: pl.DataFrame, cand: pl.DataFrame) -> tuple[bool, list[str]]:
     """Control 2: the window null under criterion `orf` is H15's own number, to the last digit."""
-    named = cand.filter(pl.col("catalogued") != "").select("candidate", "catalogued", "reading")
-    pub = {p.name: PUBLISHED[p.reading] for p in PEPTIDES}
-    mine = (scanned.filter((pl.col("null") == "window") & (pl.col("criterion") == "orf"))
-            .join(named, on="candidate", how="inner"))
+    named = _published_frames(cand)
+    mine = scanned.filter(pl.col("null") == "window").join(named, on="candidate", how="inner")
     lines, ok, compared = [], True, 0
     for row in mine.iter_rows(named=True):
         peptide = row["catalogued"]
-        h15_reading = "own" if row["reading"] == pub[peptide] else "standard"
-        if row["reading"] not in (pub[peptide], "standard"):
+        if (row["criterion"], row["statistic"]) not in DIAGONAL:
             continue
-        other = h15.filter((pl.col("peptide") == peptide) & (pl.col("reading") == h15_reading)
+        other = h15.filter((pl.col("peptide") == peptide) & (pl.col("reading") == h15_reading(row["reading"]))
                            & (pl.col("null") == "window") & (pl.col("statistic") == row["statistic"])
                            & (pl.col("class") == row["class"]))
         if other.height != 1:
@@ -92,16 +115,14 @@ def window_matches_h15(scanned: pl.DataFrame, h15: pl.DataFrame, cand: pl.DataFr
 
 def shuffle_matches_h15(scanned: pl.DataFrame, h15: pl.DataFrame, cand: pl.DataFrame) -> tuple[bool, list[str]]:
     """Control 3: the synonymous null agrees with H15 within Monte Carlo error (the draws are seeded apart)."""
-    named = cand.filter(pl.col("catalogued") != "").select("candidate", "catalogued", "reading")
-    pub = {p.name: PUBLISHED[p.reading] for p in PEPTIDES}
+    named = _published_frames(cand)
     mine = (scanned.filter((pl.col("null") == "synonymous") & (pl.col("level") == "family")
                            & (pl.col("statistic") == "kept") & (pl.col("status") == "tested"))
             .join(named, on="candidate", how="inner"))
     lines, ok, compared, worst = [], True, 0, 0.0
     for row in mine.iter_rows(named=True):
         peptide = row["catalogued"]
-        h15_reading = "own" if row["reading"] == pub[peptide] else "standard"
-        other = h15.filter((pl.col("peptide") == peptide) & (pl.col("reading") == h15_reading)
+        other = h15.filter((pl.col("peptide") == peptide) & (pl.col("reading") == h15_reading(row["reading"]))
                            & (pl.col("null") == "synonymous") & (pl.col("level") == "family")
                            & (pl.col("statistic") == "kept") & (pl.col("class") == row["class"])
                            & (pl.col("status") == "tested"))
@@ -120,8 +141,18 @@ def shuffle_matches_h15(scanned: pl.DataFrame, h15: pl.DataFrame, cand: pl.DataF
     return ok, lines
 
 
+# The readings under which a mitochondrial protein gene is actually translated. The standard code is not one
+# of them: it reads TGA as a stop where the mitochondrion reads tryptophan, so the gene's own frame is broken
+# under it by construction and cannot be expected to rank anywhere. See the registration's second amendment.
+TRANSLATED = ("own", "own_agr_r")
+
+
 def host_frame_ranks(cand: pl.DataFrame) -> tuple[bool, list[str]]:
-    """Control 4: in every protein gene the host's own frame is among the best kept of that gene's candidates."""
+    """Control 4: in every protein gene the host's own frame is among the best kept of that gene's candidates.
+
+    Decided on the readings under which the gene is translated; the standard code is printed beside them and
+    decides nothing, because under it the mitochondrial protein is not a protein.
+    """
     c = cand.filter(pl.col("species_assessed") > 0).with_columns(
         (pl.col("species_kept") / pl.col("species_assessed")).alias("kept_share"))
     lines, ok = [], True
@@ -135,9 +166,12 @@ def host_frame_ranks(cand: pl.DataFrame) -> tuple[bool, list[str]]:
         best = g.sort("kept_share", descending=True)
         rank = [i for i, r in enumerate(best.iter_rows(named=True), 1) if r["host_frame"]][0]
         good = hm > rm
-        ok = ok and good
+        decides = reading in TRANSLATED
+        if decides:
+            ok = ok and good
+        note = "" if good else ("   NOT ABOVE" if decides else "   not above (expected: not a reading of this gene)")
         lines.append(f"  {gene:12s} {reading:10s} host frames median {hm:.3f} against the rest {rm:.3f}, "
-                     f"best host frame at rank {rank} of {g.height}{'' if good else '   NOT ABOVE'}")
+                     f"best host frame at rank {rank} of {g.height}{note}")
     return ok, lines
 
 

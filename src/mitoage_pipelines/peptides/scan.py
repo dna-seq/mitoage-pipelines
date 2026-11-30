@@ -116,18 +116,27 @@ def candidates(gene: str, strand: str, reading: str, hf: dict, host: frames.Host
     return out
 
 
+# a peptide's published reading, in the names the scan's three readings carry
+PUBLISHED_READING = {"standard": "standard", "mito": "own", "mito_agr_r": "own_agr_r"}
+
+
 @lru_cache(maxsize=None)
-def _catalogued(data_str: str) -> dict[tuple[str, str, int], str]:
+def _catalogued(data_str: str) -> dict[tuple[str, str, str, int], str]:
     return catalogued(Path(data_str))
 
 
-def catalogued(data: Path) -> dict[tuple[str, str, int], str]:
-    """{(alignment, strand, the human index the scan would give it): the published peptide's name}.
+def catalogued(data: Path) -> dict[tuple[str, str, str, int], str]:
+    """{(alignment, strand, reading, the human index the scan gives it): the published peptide's name}.
 
     `catalogue.place` gives the start's index in the gene's own orientation; a "-" peptide's index in the
     strand-oriented sequence `frames.load_host` builds is counted from the other end, as `frames.placed` does.
+
+    **The reading is part of the key, and must be.** A frame is a start position *and* a way of reading it: at
+    MENTSH's start the published reading (AGA and AGG as stops) runs 18 codons and stops, while own_agr_r runs
+    29 and keeps going. Keyed by position alone, the label put MENTSH's name on that 29-codon frame, which is
+    not MENTSH, and the run's control then compared it against H15's MENTSH and called the scan wrong.
     """
-    out: dict[tuple[str, str, int], str] = {}
+    out: dict[tuple[str, str, str, int], str] = {}
     lengths: dict[str, int] = {}
     for pep in PEPTIDES:
         if pep.alignment not in lengths:
@@ -136,7 +145,7 @@ def catalogued(data: Path) -> dict[tuple[str, str, int], str]:
             lengths[pep.alignment] = len(aln["homo-sapiens"].upper().replace("-", ""))
         i = place(pep, data)["human_index"]
         q0 = i if pep.strand == "+" else lengths[pep.alignment] - 1 - i
-        out[(pep.alignment, pep.strand, int(q0))] = pep.name
+        out[(pep.alignment, pep.strand, PUBLISHED_READING[pep.reading], int(q0))] = pep.name
     return out
 
 
@@ -224,8 +233,11 @@ def window_rows(c: Candidate, f: Fast, rd: frames.Reader, hf: dict, obs: dict, c
     for q in starts:
         sw = state(f, rd, q, n)
         for st in STATISTICS:
-            for name, (_, share) in nulls.class_shares(sw["state"], sw["open"], cls, classes, st).items():
-                drawn[st][name].append(share)
+            for name, (k, share) in nulls.class_shares(sw["state"], sw["open"], cls, classes, st).items():
+                # H15 counts a window into the null only where the window itself is assessed in at least
+                # SPECIES_MIN species of that class; a share taken over five species is not a draw from the
+                # same quantity. NaN here, dropped below, is that same rule.
+                drawn[st][name].append(share if k >= frames.SPECIES_MIN else float("nan"))
     rows = []
     for criterion in ("open", "orf"):
         keep = np.ones(len(starts), dtype=bool) if criterion == "open" else is_orf
@@ -235,9 +247,14 @@ def window_rows(c: Candidate, f: Fast, rd: frames.Reader, hf: dict, obs: dict, c
                 k, s = o[name]
                 v = np.array(drawn[st][name], dtype=float)[keep] if len(starts) else np.zeros(0)
                 v = v[~np.isnan(v)]
+                # null_size is H15's: the windows that entered this class's null. windows_human is how many
+                # passed the human criterion at all, before the rule that a window must itself be assessed in
+                # SPECIES_MIN species of the class; the two apart say whether a small null is the criterion's
+                # doing or the class's coverage.
                 base = {"candidate": c.name, "null": "window", "criterion": criterion, "statistic": st,
                         "level": "species", "class": name, "n": k,
-                        "observed": None if s != s else float(s), "null_size": int(len(v))}
+                        "observed": None if s != s else float(s), "null_size": int(len(v)),
+                        "windows_human": int(keep.sum())}
                 if k < frames.SPECIES_MIN:
                     rows.append({**base, "null_mean": None, "p": None,
                                  "status": f"not assessed: under {frames.SPECIES_MIN} assessed species"})
@@ -417,7 +434,7 @@ def scan_gene(data: Path, gene: str, replicates: int = REPLICATES, seed: int = S
     label = _catalogued(str(data))
     table = [{"candidate": c.name, "gene": gene, "strand": c.strand, "reading": c.reading, "human_index": c.q0,
               "codons": c.n, "start_codon": c.start_codon, "host_frame": c.host_frame,
-              "catalogued": label.get((c.gene, c.strand, c.q0), ""),
+              "catalogued": label.get((c.gene, c.strand, c.reading, c.q0), ""),
               "species_assessed": int((obs[c.name]["state"] != frames.NOT_ASSESSED).sum()),
               "species_kept": int((obs[c.name]["state"] == frames.KEPT).sum()),
               "shuffled_species": int(((obs[c.name]["state"] != frames.NOT_ASSESSED) & shuffleable).sum())}

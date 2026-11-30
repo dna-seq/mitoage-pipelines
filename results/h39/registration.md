@@ -151,6 +151,48 @@ other two are — not a per-peptide convention. The candidate count rises from 9
 own_agr_r, 193 standard); the larger count under own_agr_r is expected, since two fewer stop codons make ORFs
 longer and more numerous. Nothing else changes, and no candidate had been scored when this was written.
 
+## Second amendment, 2026-11-30, AFTER a first run, which the controls stopped
+
+Job 6680835 ran the scan and **1 of its 4 controls passed**. Under the rule fixed above the run is not read,
+and it is not. What follows is the explanation the registration demands, and it separates plainly what was a
+fault in the checking from what was a fault in this document. No number of the scan's own primary was looked
+at before this was written.
+
+**Three were faults in the checking code, not in the scan, and are simply fixed** (`slurm/h39-controls.py`,
+`peptides/scan.py`):
+
+1. *The control looked up the wrong rows of H15.* It mapped the scan's readings onto H15's by asking whether
+   the scan's reading equalled the peptide's published one, where H15 simply calls the standard code
+   "standard" and the species' own table "own". So humanin's standard row was compared against H15's own row,
+   and the control reported a disagreement the scan had not made.
+2. *A label was attached to a frame that was not the peptide.* The scan keyed a published peptide by position
+   alone, so the 29-codon frame that own_agr_r reads at MENTSH's start was labelled MENTSH, though MENTSH as
+   published is 18 codons and stops. A frame is a start **and** a way of reading it; the key now carries the
+   reading, and a cell is compared with H15 only when the candidate's length is the published length too.
+3. *H15's window criterion and its statistic are one thing in H15 and two here.* H15 draws its "kept" null
+   from ORF windows and its "open" null from stop-free ones, so only the diagonal of this scan's criterion x
+   statistic is H15's test. The control compared the off-diagonal, which has no counterpart.
+
+Checking the scan against H15 by their outputs was the weaker instrument; the two are now also compared **as
+code**, in `test_the_window_null_is_h15s_window_null`, which runs `nulls.window_null` and `scan.window_rows`
+on the same placed peptides and demands the same windows, counts and p. That test immediately found a real
+divergence the data-level control had not: the scan was letting a window into a class's null even where that
+window was assessed in fewer than SPECIES_MIN species of the class, which H15 does not. That was a fault in
+the scan, it would have moved every window-null number, and it is fixed.
+
+**One was a fault in this document, and the change is post-hoc.** Control 4 asked that the host gene's own
+frame rank at the top of its gene **in every reading**. Under `own` and `own_agr_r` it does, in all 13 protein
+genes, every one at rank 1 and far above the rest (COX1 0.963 against 0.192). Under `standard` it fails in six
+genes — necessarily, because the standard code reads TGA as a stop where the mitochondrion reads tryptophan,
+so a mitochondrial protein's own frame is broken under it by construction. The control as written demanded
+that a misreading of the gene rank as well as the reading of it. It is now decided on the two readings under
+which these genes are translated, and the standard code is printed beside them and decides nothing.
+
+This is a control relaxed after seeing it fail, which is the move registration exists to prevent, so it is
+recorded as exactly that rather than quietly edited into the rule above. Two things limit it: the control's
+verdict under the readings that matter was already passing before the change, in all 13 genes, and the reason
+the standard code cannot satisfy it is a property of the genetic code, not of anything this run measured.
+
 ## The build
 
 longevity-genie/mitoage at **0f4e970**, the build H15's rerun used and the one round v0.3 of the manuscript

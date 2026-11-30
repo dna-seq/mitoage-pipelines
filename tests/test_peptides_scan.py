@@ -136,12 +136,71 @@ def test_the_agr_reading_finds_strictly_more_and_longer_frames(meta, code_of):
 
 
 def test_catalogued_maps_each_peptide_to_the_index_the_scan_uses(meta):
-    """`scan.catalogued`'s key must be the q0 `frames.placed` gives the same peptide."""
+    """`scan.catalogued`'s key must be the q0 `frames.placed` gives the same peptide, under its own reading."""
     label = scan.catalogued(DATA)
     hosts = {}
     for pep in PEPTIDES:
         pc = frames.placed(DATA, pep, set(meta), hosts)
-        assert label[(pep.alignment, pep.strand, pc.q0)] == pep.name
+        reading = scan.PUBLISHED_READING[pep.reading]
+        assert label[(pep.alignment, pep.strand, reading, pc.q0)] == pep.name
+
+
+def test_a_frame_at_a_peptides_start_under_another_reading_is_not_that_peptide(meta, code_of):
+    """MENTSH stops after 18 codons under the reading it was published with, and runs 29 under own_agr_r.
+    Those are two different frames at one position, and only the first is MENTSH."""
+    pep = next(p for p in PEPTIDES if p.name == "MENTSH")
+    hosts = {}
+    pc = frames.placed(DATA, pep, set(meta), hosts)
+    host = hosts[(pep.alignment, pep.strand)]
+    lengths = {}
+    for reading in ("own", "own_agr_r"):
+        hf = scan.human_frame(host, codes.tables(code_of["homo-sapiens"], reading))
+        lengths[reading] = scan.orf_length(hf, pc.q0)
+    assert lengths["own"] < lengths["own_agr_r"]
+    label = scan.catalogued(DATA)
+    assert label[(pep.alignment, pep.strand, "own", pc.q0)] == "MENTSH"
+    assert (pep.alignment, pep.strand, "own_agr_r", pc.q0) not in label
+
+
+def test_the_window_null_is_h15s_window_null(meta, code_of):
+    """Positive control 2 of the registration, as a test of the code rather than of a coincidence in the data.
+
+    `scan.window_rows` under criterion `orf` must be `nulls.window_null`: the same windows, the same statistic,
+    the same p. Run on H15's own placed peptides, so nothing about the scan's candidate enumeration or its
+    labels can make it agree or disagree.
+    """
+    from mitoage_pipelines.peptides import nulls
+    hosts = {}
+    compared = 0
+    for pep in PEPTIDES:
+        if pep.alignment != "rRNA-16S.nt":
+            continue
+        pc = frames.placed(DATA, pep, set(meta), hosts)
+        reading = "own"
+        cls = np.array([meta[s]["class"] for s in pc.host.slugs], dtype=object)
+        classes = sorted(set(cls))
+        theirs = {(r["statistic"], r["class"]): r for r in nulls.window_null(pc, reading, code_of, cls, classes)}
+        c = scan.Candidate(pep.alignment, pep.strand, codes.species_reading(reading, pep.reading), pc.q0,
+                           pc.n, "", False)
+        f = scan.fast(pc.host)
+        rd = scan.readers(pc.host, c.reading, code_of)
+        hf = scan.human_frame(pc.host, codes.tables(code_of["homo-sapiens"], c.reading))
+        mine = scan.window_rows(c, f, rd, hf, scan.state(f, rd, c.q0, c.n), cls, classes)
+        for row in mine:
+            # H15 bundles the window criterion into the statistic: its "kept" uses ORF windows and its "open"
+            # uses stop-free ones. The scan separates the two, so only the diagonal of criterion x statistic
+            # is H15's test; the off-diagonal pair is new and has nothing to be compared with.
+            if (row["criterion"], row["statistic"]) not in (("orf", "kept"), ("open", "open")):
+                continue
+            other = theirs[(row["statistic"], row["class"])]
+            assert row["null_size"] == other["null_size"], (pep.name, row["statistic"], row["class"])
+            assert row["n"] == other["n"]
+            assert row["status"] == other["status"]
+            if row["status"] == "tested":
+                assert row["p"] == pytest.approx(other["p"])
+                assert row["observed"] == pytest.approx(other["observed"])
+            compared += 1
+    assert compared >= 40
 
 
 def test_the_published_peptides_that_are_long_enough_are_candidates(meta, code_of):
@@ -309,8 +368,10 @@ def test_the_window_criteria_are_what_the_registration_says(meta, code_of):
         want["open"] += 1
         want["orf"] += int(table.is_start(seq[q:q + 3]))
     for criterion in ("open", "orf"):
-        sizes = {r["null_size"] for r in rows if r["criterion"] == criterion}
+        sizes = {r["windows_human"] for r in rows if r["criterion"] == criterion}
         assert sizes == {want[criterion]}, (criterion, sizes, want)
+        # the null a class actually draws from is these windows minus the ones that class cannot assess
+        assert all(r["null_size"] <= r["windows_human"] for r in rows if r["criterion"] == criterion)
     assert want["open"] > want["orf"]
 
 
@@ -328,7 +389,7 @@ def test_in_a_protein_gene_the_windows_stay_in_the_candidates_frame(meta, code_o
     cls = np.array([meta[s]["class"] for s in host.slugs], dtype=object)
     classes = sorted({x for x in set(cls) if int((cls == x).sum()) >= frames.SPECIES_MIN})
     rows = scan.window_rows(c, f, rd, hf, scan.state(f, rd, c.q0, c.n), cls, classes)
-    size = {r["null_size"] for r in rows if r["criterion"] == "open"}.pop()
+    size = {r["windows_human"] for r in rows if r["criterion"] == "open"}.pop()
     in_frame, any_frame = 0, 0
     for q in range(0, hf["length"] - 3 * c.n + 1):
         if (q - c.q0) % 3 == 0 and abs(q - c.q0) < 3 * c.n:
@@ -359,7 +420,7 @@ def test_a_window_never_overlaps_the_candidate_in_its_own_frame(meta, code_of):
     cls = np.array([meta[s]["class"] for s in host.slugs], dtype=object)
     classes = sorted({x for x in set(cls) if int((cls == x).sum()) >= frames.SPECIES_MIN})
     rows = scan.window_rows(c, f, rd, hf, scan.state(f, rd, c.q0, c.n), cls, classes)
-    size = {r["null_size"] for r in rows if r["criterion"] == "open"}.pop()
+    size = {r["windows_human"] for r in rows if r["criterion"] == "open"}.pop()
     without, overlapping = 0, 0
     for q in range(0, hf["length"] - 3 * c.n + 1):
         aa = codes.translate(seq[q:q + 3 * c.n], table)
