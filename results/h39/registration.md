@@ -28,9 +28,9 @@ is not relaxed quietly either. The new criterion is fixed below, before any cand
 In the human row (NC_012920.1) of each of the build's 15 nucleotide alignments (13 protein codon alignments,
 the 12S and the 16S rRNA), on both strands and all three frame offsets — six frames per gene — every position
 where the human codon is a start codon of the reading and the ORF running from it to the first stop, or to the
-end of the gene, is at least **20 codons**. `n` is that ORF's length in codons. Both readings of H15: the
-species' own NCBI table ("own") and the standard code ("standard"). Counted before any scoring: **982
-candidates**, 789 under "own" and 193 under "standard".
+end of the gene, is at least **20 codons**. `n` is that ORF's length in codons. Three readings (see the amendment below): the species' own NCBI table ("own"), that table with AGA and AGG
+read as arginine ("own_agr_r"), and the standard code ("standard"). Counted before any scoring: **2,421
+candidates**, 789 under "own", 1,439 under "own_agr_r" and 193 under "standard".
 
 A later start codon inside the same stop-free run is its own candidate. Such candidates are strongly
 correlated, which makes Benjamini-Hochberg conservative here, not the reverse.
@@ -131,6 +131,17 @@ If nothing passes the primary beyond the host frames and the catalogued peptides
 the published set is what a blind scan of this build finds, and no further scan is run on it. A discovery, if
 there is one, is reported as a candidate frame and nothing more — this data has no ribosome profiling and no
 mass spectrometry, so a kept frame is not a translated peptide, exactly as H15 says.
+
+## Amendment, 2026-11-30, before any candidate was scored
+
+The document as first committed (3a6adc5) fixed two readings, "own" and "standard". That makes positive
+control 1 unsatisfiable by construction: MTALTND4 and MTALTCO1 are published under the vertebrate
+mitochondrial table with AGA and AGG read as arginine, where those codons are stops in the table as NCBI has
+it, so their frames break early under "own" and neither peptide could ever enter the candidate set. The fix is
+to scan a third reading, "own_agr_r", which is applied blindly to every candidate of every gene exactly as the
+other two are — not a per-peptide convention. The candidate count rises from 982 to 2,421 (789 own, 1,439
+own_agr_r, 193 standard); the larger count under own_agr_r is expected, since two fewer stop codons make ORFs
+longer and more numerous. Nothing else changes, and no candidate had been scored when this was written.
 
 ## Seeds
 
