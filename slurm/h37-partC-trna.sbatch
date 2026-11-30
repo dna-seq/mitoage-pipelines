@@ -13,8 +13,10 @@
 # pairing on that choice and the 22 tRNAs would not be measured the same way.
 #
 # The floor is 20 variable columns among the kept ones, fixed on 2026-11-29 before any rate existed. tRNA-Met has
-# 19 and is therefore not assessed; part C tests 16 pairs, and Met is computed afterwards as a declared
-# sensitivity. The job prints every gene, kept or not: that print, not this comment, is the record.
+# 19 and is therefore not assessed as a pair; part C tests 16 pairs, and Met is computed afterwards as a declared
+# sensitivity. It is still measured: the denominator registered on 2026-11-29 is the mean of all 22 tRNAs, and a
+# gene too noisy to carry a correlation of its own adds noise and no bias to a mean over 22. The job prints every
+# gene with what it is used for: that print, not this comment, is the record.
 #
 # CPU only, and small: 21 alignments of about 70 columns over 59 tips on a fixed topology.
 #
@@ -59,16 +61,19 @@ $UV run --frozen pytest -q -p no:cacheprovider tests/test_trna_alignments.py
 cp "$PARTC_RUN/species.txt" "$PARTC_RUN/topology.nwk" "$P/"
 sha256sum "$P/species.txt" "$P/topology.nwk" | sed 's/  /\t/'
 
-# 3. the alignments, cut to those species and to the columns half of them fill; every gene printed, kept or not
+# 3. the alignments, cut to those species and to the columns half of them fill; every gene printed, with what
+#    it is used for. Measured and assessed differ: the registered denominator is the mean of all 22 tRNAs, so a
+#    gene under the floor is still measured and still enters that mean; the floor decides only the pairs tested.
 $M mitoport trna-alignments --rna-dir "$PARTA_RNA" --table "$PARTA_TABLE" --species "$P/species.txt" \
-  --out "$P/trna-aln" --genes "$P/trna-genes.txt"
-echo "tRNA genes assessed: $(wc -l < "$P/trna-genes.txt")"
+  --out "$P/trna-aln" --genes "$P/trna-genes.txt" --measured "$P/trna-measured.txt"
+echo "tRNA genes measured: $(wc -l < "$P/trna-measured.txt"); assessed: $(wc -l < "$P/trna-genes.txt")"
 
-# 4. branch lengths per tRNA on that one topology, the same command and the same seed the proteins had
-$M mitoport branch-lengths --aln-dir "$P/trna-aln" --topology "$P/topology.nwk" --genes "$P/trna-genes.txt" \
+# 4. branch lengths per tRNA on that one topology, the same command and the same seed the proteins had, over
+#    every measured gene, because the mean they are scaled by needs them all
+$M mitoport branch-lengths --aln-dir "$P/trna-aln" --topology "$P/topology.nwk" --genes "$P/trna-measured.txt" \
   --bl-dir "$P/trna-bl" --threads "$SLURM_CPUS_PER_TASK" --seed 20261128 --suffix .fna
 
 # 5. what the pairing will read, named by its bytes
-sha256sum "$P/trna-genes.txt" | sed 's/  /\t/'
+sha256sum "$P/trna-genes.txt" "$P/trna-measured.txt" | sed 's/  /\t/'
 cat "$P"/trna-aln/*.fna | sha256sum | sed 's/-/all tRNA alignments/'
 cat "$P"/trna-bl/*.treefile | sha256sum | sed 's/-/all tRNA branch-length trees/'

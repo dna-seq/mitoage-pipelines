@@ -927,12 +927,13 @@ def mitoport_trna_alignments(
     table: Annotated[Path, typer.Option("--table", help="part A's alignments.tsv, whose SHA-256 each file is checked against")],
     species: Annotated[Path, typer.Option("--species", help="the matrix's species, from `mitoport align`")] = paths.MITOPORT_SPECIES,
     out: Annotated[Path, typer.Option("--out", help="folder for <GENE>.fna")] = paths.MITOPORT_OUT / "trna-aln",
-    genes: Annotated[Path, typer.Option("--genes", help="the tRNA genes kept, one per line, for `branch-lengths`")] = paths.MITOPORT_OUT / "trna-genes.txt",
+    genes: Annotated[Path, typer.Option("--genes", help="the tRNA genes the pairing tests, one per line")] = paths.MITOPORT_OUT / "trna-genes.txt",
+    measured: Annotated[Path, typer.Option("--measured", help="every tRNA gene whose branch lengths are estimated, which is what `branch-lengths` runs over and what the registered denominator (the mean of the 22 tRNAs) means; a gene under the floor is measured but not assessed")] = paths.MITOPORT_OUT / "trna-measured.txt",
     floor: Annotated[int, typer.Option("--floor", help="variable columns below which a gene is not assessed (H37 part C fixed 20 on 2026-11-29, before any count existed)")] = 20,
 ) -> None:
     """H37 part C: part A's tRNA alignments cut to the matrix's species and its filled columns."""
     from .mitoport import trna
-    trna.main(rna_dir, table, species, out, genes, floor)
+    trna.main(rna_dir, table, species, out, genes, measured, floor)
 
 
 @mitoport_app.command("synthetases")

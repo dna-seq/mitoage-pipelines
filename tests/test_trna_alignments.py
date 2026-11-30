@@ -79,11 +79,14 @@ def test_a_gene_missing_one_of_the_matrix_species_is_named_not_dropped(tmp_path)
     assert not (tmp_path / "out" / "tRNA-Ala.fna").exists()
 
 
-def test_a_gene_under_the_floor_is_named_not_assessed(tmp_path):
+def test_a_gene_under_the_floor_is_measured_but_not_assessed(tmp_path):
+    """The floor decides which pairs are tested, not which genes enter the mean the rates are scaled by:
+    the registered denominator is the mean of all 22 tRNAs, so a gene under the floor is still measured."""
     rna, table, sp = fixture(tmp_path, {"tRNA-Ala": ALA})
     recs = trna.prepare(rna, table, sp, tmp_path / "out", floor=2)      # the fixture has one variable column
     assert recs[0]["kept"] is False and "under the floor of 2" in recs[0]["why"]
-    assert not (tmp_path / "out" / "tRNA-Ala.fna").exists()
+    assert recs[0]["measured"] is True
+    assert (tmp_path / "out" / "tRNA-Ala.fna").exists()
 
 
 def test_a_gene_with_no_variable_column_never_passes_the_default_floor(tmp_path):
@@ -92,11 +95,16 @@ def test_a_gene_with_no_variable_column_never_passes_the_default_floor(tmp_path)
     assert recs[0]["kept"] is False and recs[0]["variable"] == 0
 
 
-def test_only_the_kept_genes_reach_the_genes_file(tmp_path):
+def test_the_two_lists_differ_by_exactly_the_genes_under_the_floor(tmp_path):
     rna, table, sp = fixture(tmp_path, {"tRNA-Ala": ALA, "tRNA-Leu(CUN)": CONSTANT})
-    skipped = trna.main(rna, table, sp, tmp_path / "out", tmp_path / "genes.txt", floor=1)
+    skipped = trna.main(rna, table, sp, tmp_path / "out", tmp_path / "genes.txt",
+                        tmp_path / "measured.txt", floor=1)
     assert skipped == ["tRNA-Leu(CUN)"]
-    assert (tmp_path / "genes.txt").read_text().split() == ["tRNA-Ala"]
+    tested = (tmp_path / "genes.txt").read_text().split()
+    measured = (tmp_path / "measured.txt").read_text().split()
+    assert tested == ["tRNA-Ala"]
+    assert sorted(measured) == ["tRNA-Ala", "tRNA-Leu_CUN"]
+    assert sorted(set(measured) - set(tested)) == [trna.file_name(g) for g in skipped]
 
 
 def test_the_isoacceptor_file_name_is_the_one_part_a_wrote(tmp_path):

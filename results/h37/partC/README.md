@@ -253,3 +253,20 @@ Two consequences, both stated rather than left to be noticed:
 
 The remaining 21 genes carry 34 to 60 variable columns over 59 species in 59 to 75 filtered columns, so nothing
 else is near the floor.
+
+### Measured is not assessed, and the difference is the registered denominator (2026-11-30)
+
+Running the branch lengths made a second hole visible in the same rule. The denominator was registered on
+2026-11-29 as **the mean of the 22 mitochondrial tRNAs**, and that was settled before the floor's ambiguity was
+found. Taken literally, the first run contradicted it: it estimated branch lengths for the 21 assessed genes
+only, so the mean would have been over 21.
+
+The two rules are about different things, and they are now separated in the code and in the job. A gene is
+**measured** when it carries all 59 species: its alignment is written and its branch lengths are estimated, and
+it enters the mean the rates are scaled by. A gene is **assessed** when it is also above the floor: only then
+does the pairing test it. The floor says a gene is too noisy to carry a correlation of its own; it does not say
+the gene is wrong, and in a mean over 22 it adds noise and no bias. So **tRNA-Met is measured and not assessed**,
+the denominator is the registered one, and part C still tests 16 pairs.
+
+The lists are two files, `trna-measured.txt` (22) and `trna-genes.txt` (21), and `branch-lengths` runs over the
+first. Their difference is exactly the genes under the floor, which a test asserts rather than a comment.
