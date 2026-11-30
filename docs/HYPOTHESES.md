@@ -397,7 +397,23 @@ mitochondrial subunits of complexes III, I and V almost as well (+0.31, +0.27, +
 **Reading.** Nuclear proteins that share a complex with mtDNA products change more where the mitochondrial
 genome changes more; being mitochondrial without such a partner is not enough. The common cause is
 probably the lineage's mitochondrial rate, which the tree's time does not remove.
-**Open.** The coupling against lifespan; per-residue embeddings at contact and non-contact positions.
+**The embeddings predate the ortholog-folder fix of 2026-11-28, and two of the 62 genes in them are a
+different protein** (2026-11-30, `slurm/h6-embeddings-gene-check.py`, `results/h6/embeddings-gene-check.txt`,
+pipelines 0e20cba). Each gene's median sequence length in the dataset's index against the same gene read by
+the fixed code: TXN is 166 where the fixed TXN is 105 (it is TXN2), RBP4 is 142 where the fixed RBP4 is 201
+(it is POLR2D), and the other 60 agree. Both are cytosolic controls, so the error is on the null side of the
+result above and no tested gene is affected; the rate table's rerun found the same two genes under the same
+anchor. Agreement in length is weaker than being right: it catches a swapped gene, not a swapped isoform, and
+three further folders of these 62 hold a second gene the anchor did not land on. The numbers above are not
+withdrawn — the comparison is of tested genes against controls, and the two wrong genes sit in the control
+group's +0.03 — but no per-protein number of H6 is quoted until the embeddings are rebuilt.
+**Open.** The coupling against lifespan. Per-residue embeddings at contact and non-contact positions, which is
+the `esm_` side of `mitoport iface`: it has never been run for any complex (`--skip-esm` in H14's job, every
+`esm_` column empty in all four of its `coupling.tsv`), and it is not run on the dataset as it stands, because
+its null would be two-62nds wrong by construction. It waits on the embeddings being recomputed from the fixed
+sequences, which needs a GPU; the sequence side of the same test did run, and found no excess at the interface
+(H5 for complex IV, H14 for I, III and V). The dataset covers H5's 62 genes only, so the `esm_` side can reach
+complexes IV and III and not I or V.
 
 ## H7. Lifespan predicts the substitution rate of the mitochondrial proteins
 

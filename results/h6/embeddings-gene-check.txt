@@ -1,0 +1,24 @@
+The published ESM-2 embeddings against the ortholog-folder fix of 2026-11-28.
+Run 2026-11-30 on the login node (seconds, no job), pipelines 0e20cba, by slurm/h6-embeddings-gene-check.py.
+Embedded: longevity-genie/mitoage-embeddings, nuclear-esm2_650m.index.parquet, sha256 b4e0a4e8b37b490c...
+  (10,639 sequences, 62 genes, 184 species; mt13 is 2,392 sequences and is not compared here).
+Fixed: the sel/ folder of the H5 ortholog-group check (job 6671678, pipelines 7ddeb5c), which reads only
+  the sequences NCBI groups under the gene.
+
+gene       embedded  fixed   diff   sequences (embedded, fixed)
+TXN             166    105    +61   183, 153   <-- a different protein
+RBP4            142    201    -59   184, 182   <-- a different protein
+
+62 genes compared, 2 of them a different protein in the embeddings.
+
+Reading. The embeddings hold TXN2 where TXN belongs and POLR2D where RBP4 belongs, the same two genes the
+rate table's rerun flagged under the same anchor. Both are cytosolic controls, so they sit on the null side
+of H6; no gene being tested is affected. The other 60 agree in length, which is weaker than being right: a
+length check catches a swapped gene, not a swapped isoform of the same gene, and three further folders of
+these 62 held a second gene that the anchor happened not to land on.
+
+What it blocks. The per-residue embeddings are the only ones in the dataset, so the esm_ side of
+`mitoport iface` (RM11's remaining item, H6's open item) cannot be run honestly on them as they stand:
+its null is two-62nds wrong by construction. The embeddings are recomputed from the fixed sequences first,
+which needs a card; the sequence side of the same test is unaffected and has already run (H5, H14: no
+excess at the interface).
