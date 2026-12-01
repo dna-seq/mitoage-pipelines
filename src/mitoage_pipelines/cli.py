@@ -1888,6 +1888,43 @@ def adapt_longevity_readout(out: LongOut = paths.ADAPT_LONGEVITY_OUT,
     from .adaptations import longevity
     longevity.readout(out, adapt_readout)
 
+
+@adapt_app.command("convergence-prep")
+def adapt_convergence_prep(cls: LongClass, out: LongOut = paths.ADAPT_LONGEVITY_OUT,
+                           pairs: Annotated[Path, typer.Option("--pairs", help="H26's committed pairs.tsv folder; H40's foreground is read from it and never re-derived")] = Path("results/h26"),
+                           work: Annotated[Path, typer.Option("--work", help="where H40's inputs are written")] = Path("data/output/h40")) -> None:
+    """H40: the CSUBST tree and the two foregrounds (H26's origins, and their matched short-lived relatives)."""
+    from .adaptations import convergence
+    print(convergence.prepare(out / cls / "selection" / "long_lived" / "draw00", pairs / cls / "pairs.tsv",
+                              work / cls).to_string(index=False))
+
+
+@adapt_app.command("convergence-run")
+def adapt_convergence_run(cls: LongClass,
+                          arm: Annotated[str, typer.Option("--arm", help="trait (H26's origins) or control (their matched relatives)")] = "trait",
+                          out: LongOut = paths.ADAPT_LONGEVITY_OUT,
+                          work: Annotated[Path, typer.Option("--work")] = Path("data/output/h40"),
+                          permutations: Annotated[int, typer.Option("--permutations")] = 1000,
+                          threads: Annotated[int, typer.Option("--threads")] = 1) -> None:
+    """H40: IQ-TREE once per class, then `csubst analyze` at arity 2 on one arm's foreground."""
+    from .adaptations import convergence
+    draw = out / cls / "selection" / "long_lived" / "draw00"
+    w, prefix = work / cls, work / cls / "iqtree" / "fit"
+    if not Path(f"{prefix}.state").is_file():
+        convergence.run_iqtree(draw / "concat.fna", w / "tree.nwk", prefix, threads)
+    convergence.run_csubst(draw / "concat.fna", w / "tree.nwk", w / f"foreground_{arm}.txt", prefix, w / arm,
+                           permutations, threads)
+
+
+@adapt_app.command("convergence-readout")
+def adapt_convergence_readout(work: Annotated[Path, typer.Option("--work")] = Path("data/output/h40")) -> None:
+    """H40: one row per class, the reading fixed in results/h40/registration.md."""
+    from .adaptations import convergence
+    r = convergence.readout(work)
+    r.to_csv(work / "readout.tsv", sep="\t", index=False, float_format="%.6g")
+    print(r.to_string(index=False))
+
+
 def main() -> None:
     """The console script: a missing input or program is one line and exit status 1, not a traceback."""
     from .external import MissingProgram

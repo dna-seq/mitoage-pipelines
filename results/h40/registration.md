@@ -182,3 +182,23 @@ Nothing else changes: the statistic, the foreground, the number of permutations,
 stand as written above. The foreground file names tips as the alignment and tree spell them, with the slug's
 hyphens written as underscores (`panthera-leo` → `panthera_leo`), which is the build's own tip spelling and not a
 choice made here.
+
+### 2. The codon model, and who runs IQ-TREE (2026-12-01, before either registered foreground was run)
+
+Two things in the run block above do not work, and both were found by a timing probe whose foreground is **25
+tips of the mammal set drawn at random with seed 99** — not the trait arm, not the control arm, and no registered
+readout. Nothing of either registered foreground has been run.
+
+- `--iqtree_model ECMK07_GY0K+F+R4`, CSUBST's default and what the block above inherits, **refuses a non-standard
+  genetic code**: IQ-TREE stops with *"For ECMK07 a standard genetic code must be used"*. The mitochondrial code
+  is not optional here, so the model changes to **`GY+F3X4+R4`** — a mechanistic codon model, which takes any
+  code, with empirical codon frequencies from the three positions and four free rate categories. CSUBST supports
+  `GY` as a base model.
+- CSUBST calls IQ-TREE with `-T AUTO`, and that **aborts** on this alignment (SIGABRT inside
+  `PhyloTree::testNumThreads`). IQ-TREE is therefore run by us, once per class, with a **fixed** thread count and
+  the same arguments CSUBST would have passed (`-te` the given topology, `--ancestral --rate`, `-seed 20261201`),
+  and its files are handed to CSUBST through `--iqtree_treefile`, `--iqtree_state`, `--iqtree_rate`,
+  `--iqtree_iqtree` and `--iqtree_log`. The reconstruction is the same one CSUBST would have made; it is made
+  where it can be seen, and the two arms of a class read one fit.
+
+Both are forced by the tools, neither touches the foreground, the statistic, the permutation or the reading.
