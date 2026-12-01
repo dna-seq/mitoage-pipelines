@@ -202,3 +202,30 @@ readout. Nothing of either registered foreground has been run.
   where it can be seen, and the two arms of a class read one fit.
 
 Both are forced by the tools, neither touches the foreground, the statistic, the permutation or the reading.
+
+### 3. The codon model again, and where its codon frequencies come from (2026-12-01, before either registered foreground was run)
+
+Amendment 2's `GY+F3X4+R4` does not work either, and the same probe found it (25 mammal tips, seed 99; no
+registered foreground has been run). IQ-TREE 3 fits it and finishes, and CSUBST then stops with *"Failed to parse
+equilibrium frequencies from iqtree3 output. Missing codon(s): AAA,AAC,AAG,AAT,..."*: `+F3X4` prints the twelve
+nucleotide frequencies it is made of, never the 60-codon table CSUBST reads. The model is therefore
+**`GY+F+R4`** — the same mechanistic codon model with a full set of empirical codon frequencies, which is the
+`+F` of CSUBST's own default. With it the probe ran end to end: IQ-TREE 2,048 s, CSUBST 2,456 s, and a further
+269 s for a 20-permutation run.
+
+**What CSUBST substitutes, said here because it says it only in its log.** Even with `+F` it prints
+
+> Could not parse codon frequencies from IQ-TREE 3 output. Estimating empirical codon frequencies from
+> alignment: ... Instantaneous substitution rate matrix will be generated using the base model: GY+F
+
+so the codon frequencies of CSUBST's rate matrix are **counted by CSUBST from the alignment**, not taken from
+IQ-TREE's fit. Both are empirical counts of the same codons of the same alignment, so they should agree closely;
+they could not be compared, because IQ-TREE 3 does not print the table. The ancestral reconstruction CSUBST
+reads is IQ-TREE's, under `GY+F+R4`, unchanged. The run records which of the two sources was used, as a column
+of the readout, so a later version of either program that parses the table is visible rather than silent.
+
+This is now a **known weakness**: the rate matrix's frequencies and the reconstruction's frequencies are two
+estimates of one thing, made by two programs, and only one of them can be read.
+
+Nothing of the foreground, the statistic (`omegaCany2spe`), the 1000 permutations, the four controls or the
+reading changes.

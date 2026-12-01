@@ -4032,9 +4032,11 @@ against chance)"*. H26 asked whether selection differs on those branches and fou
 what it does not test, **convergence at single sites**, and names CSUBST, PCOC and RERconverge as not run there.
 Do the branches where a lineage became long-lived for its mass carry more convergent codon substitutions with
 each other than branches drawn at random from the same tree?
-**Fixed before any run** (`results/h40/registration.md`, committed at f5507bc before the code existed; two
-amendments, both before either registered foreground was run, one correcting where the primary number comes from
-and one changing the codon model and moving IQ-TREE out of CSUBST's hands — the tools forced both).
+**Fixed before any run** (`results/h40/registration.md`, committed at f5507bc before the code existed;
+three amendments, all before either registered foreground was run: one correcting where the primary number comes
+from, one moving IQ-TREE out of CSUBST's hands, and the codon model settled at `GY+F+R4` only on the third try,
+the tools having refused the first two. The third also records that CSUBST counts its own codon frequencies from
+the alignment, being unable to read IQ-TREE 3's, which the readout carries as a column).
 - *The foreground is H26's, not re-derived.* The taken origins of `long_lived` in its committed `pairs.tsv` at
   `fbf36b1`: **25 in mammals, 45 in birds**, each with a matched short-lived relative. One CSUBST lineage per
   origin holding that one species, so the foreground branch is the terminal branch H26's pair test measured.
@@ -4052,6 +4054,6 @@ and one changing the codon model and moving IQ-TREE out of CSUBST's hands — th
   molecule; `long_lived` is a cut of a continuous residual; power is unknown, and control 3 speaks about range,
   not about power at a given effect.
 **Code.** `src/mitoage_pipelines/adaptations/convergence.py` with `mitoage adapt convergence-prep`,
-`convergence-run` and `convergence-readout`; 19 tests, 16 of 16 breaks caught
+`convergence-run` and `convergence-readout`; 20 tests, 18 of 18 breaks caught
 (`slurm/h40-convergence-mutations.py`); the job is `slurm/h40-convergence.sbatch` and the controls decide its
 exit. **Not run yet.**

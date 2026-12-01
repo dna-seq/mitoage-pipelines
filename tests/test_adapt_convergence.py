@@ -135,6 +135,22 @@ def test_logged_p_reads_the_line_csubst_prints(tmp_path):
     assert math.isnan(cv.logged_p(tmp_path / "empty.log"))
 
 
+def test_codon_frequencies_says_which_source_csubst_used(tmp_path):
+    # the three texts are csubst 1.19.0's own, copied from the probe of 2026-12-01 (registration, amendment 3)
+    fell_back = tmp_path / "a.log"
+    fell_back.write_text("Reading the state file: iq/mam.state\n\nCould not parse codon frequencies from IQ-TREE 3"
+                         " output. Estimating empirical codon frequencies from alignment: concat.fna\n"
+                         "Instantaneous substitution rate matrix will be generated using the base model: GY+F\n")
+    assert cv.codon_frequencies(fell_back) == "counted by csubst from the alignment"
+    refused = tmp_path / "b.log"
+    refused.write_text("Failed to parse equilibrium frequencies from iqtree3 output. Missing codon(s): AAA,AAC\n")
+    assert cv.codon_frequencies(refused).startswith("unknown:")
+    silent = tmp_path / "c.log"
+    silent.write_text("csubst analyze start\nElapsed time: 3 sec\n")
+    # a version that reads them would print neither line: unknown, never collapsed into "IQ-TREE's"
+    assert cv.codon_frequencies(silent).startswith("unknown:")
+
+
 def _cb(tmp_path: Path, rows: list[tuple[float, float]]) -> Path:
     p = tmp_path / "csubst_cb_2.tsv"
     pd.DataFrame([{"OCNany2spe": a, "omegaCany2spe": b} for a, b in rows]).to_csv(p, sep="\t", index=False)

@@ -26,7 +26,7 @@ CLASSES = ("Mammalia", "Aves")
 ARMS = {"trait": "sp_trait", "control": "sp_other"}
 SEED = 20261201
 PERMUTATIONS = 1000
-MODEL = "GY+F3X4+R4"
+MODEL = "GY+F+R4"
 CODE = 2
 CUTOFF_STAT = "OCNany2spe,2.0|omegaCany2spe,5.0"
 OCN_MIN, OMEGA_MIN = 2.0, 5.0
@@ -141,6 +141,20 @@ def logged_p(log_file: Path) -> float:
     return float(m[-1]) if m else float("nan")
 
 
+def codon_frequencies(log_file: Path) -> str:
+    """Where csubst's rate matrix got its codon frequencies (registration, amendment 3).
+
+    csubst 1.19.0 cannot read them out of IQ-TREE 3's output and counts them from the alignment instead. It says
+    so only in its log, so the run carries the answer into the readout: a silent substitution is not one.
+    """
+    text = Path(log_file).read_text()
+    if "Estimating empirical codon frequencies from alignment" in text:
+        return "counted by csubst from the alignment"
+    if "Could not parse codon frequencies" in text or "Failed to parse equilibrium frequencies" in text:
+        return "unknown: csubst could not read IQ-TREE's and did not say what it used instead"
+    return "unknown: csubst printed neither of the lines this code knows"
+
+
 def has_range(cb_file: Path) -> dict:
     """The registration's control 3: does any branch combination of this tree pass both cutoffs?
 
@@ -169,6 +183,7 @@ def read_run(outdir: Path) -> dict:
     """One arm's numbers, from the files `csubst analyze` wrote."""
     out = permutation_p(outdir / "csubst_cb_stats.tsv")
     out["logged_p"] = logged_p(outdir / "csubst.log")
+    out["codon_frequencies"] = codon_frequencies(outdir / "csubst.log")
     out.update({f"range_{k}": v for k, v in has_range(outdir / "csubst_cb_2.tsv").items()})
     return out
 
@@ -193,5 +208,7 @@ def readout(work: Path) -> pd.DataFrame:
                      "control_p": arms["control"].get("p", float("nan")),
                      "control_observed": arms["control"].get("observed", float("nan")),
                      "combinations": ranged["combinations"], "qualified": ranged["qualified"],
+                     "model": MODEL,
+                     "codon_frequencies": arms["trait"].get("codon_frequencies", "unknown: the arm was not run"),
                      "reading": reading(arms["trait"], arms["control"], ranged)})
     return pd.DataFrame(rows)

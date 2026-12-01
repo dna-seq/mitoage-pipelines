@@ -5,12 +5,18 @@
 #     --comment '...' slurm/h40-convergence.sbatch
 # The tests and the 16 breaks run first, then the inputs are rebuilt, then IQ-TREE once per class and
 # `csubst analyze` on each of the two arms, then the controls, which decide the exit, and only then the readout.
-# No time limit is set: the first run is what measures the rate.
+# The time limit is sized from the timing probe of 2026-12-01 (job 6682539, 202 mammal tips x 3,614 codons, 16
+# threads): IQ-TREE 2,048 s per class; the first `csubst analyze` of a class 2,456 s, of which 2,396 s is reading
+# the 350 MB .state file; a second one in the same job 90 s, the file being warm; the arity-2 table 58 s; and
+# 5.6 s per clade permutation, so 1000 of them take about 5,600 s per arm. That is ~4.4 h a class, ~9.5 h in all,
+# and the limit below is twice it. The two arms of a class run back to back on purpose: the second reads a warm
+# state file. Peak memory was 15.6 GB.
 #SBATCH --job-name=mitoage-h40-convergence
 #SBATCH --partition=compute
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=64G
+#SBATCH --time=20:00:00
 #SBATCH --nice=100
 #SBATCH --output=slurm/logs/%j.log
 set -eo pipefail

@@ -65,6 +65,12 @@ MUTATIONS = [
     (S, "the direction dropped, so an observation below its permutations counts as convergence",
      'if trait["p"] >= ALPHA or trait["observed"] <= trait["permutation_median"]:',
      'if trait["p"] >= ALPHA:'),
+    # what csubst substituted for itself (amendment 3)
+    (S, "csubst's own count of the codon frequencies reported as IQ-TREE's fit",
+     '        return "counted by csubst from the alignment"', '        return "the IQ-TREE fit"'),
+    (S, "a log that says nothing about the frequencies read as if it said IQ-TREE's",
+     '    return "unknown: csubst printed neither of the lines this code knows"',
+     '    return "the IQ-TREE fit"'),
 ]
 
 
