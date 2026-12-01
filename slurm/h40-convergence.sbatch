@@ -1,9 +1,14 @@
 #!/bin/bash
 # H40 (RM12 step 5): convergent codon substitutions on the branches where long life arose, registered in
-# results/h40/registration.md. From a fresh clone of main:
-#   CSUBST_BIN=<bin of an environment with csubst 1.19.0 and iqtree 3.1.4> sbatch --account=<account> \
-#     --comment '...' slurm/h40-convergence.sbatch
-# The tests and the 16 breaks run first, then the inputs are rebuilt, then IQ-TREE once per class and
+# results/h40/registration.md. On the login node, from the root of a fresh clone of main (the network is needed
+# here, not in the job: the compute partition reaches nothing):
+#   uv sync --frozen
+#   uv run --frozen mitoage download build --revision 0f4e970
+#   uv run --frozen mitoage download tree
+#   mkdir -p slurm/logs && CSUBST_BIN=<bin of an environment with csubst 1.19.0 and iqtree 3.1.4> \
+#     sbatch --partition=compute --account=<account> --comment '<seat=...; what=...; eta=...; cuda=->' \
+#     slurm/h40-convergence.sbatch
+# The tests and the 18 breaks run first, then the inputs are rebuilt, then IQ-TREE once per class and
 # `csubst analyze` on each of the two arms, then the controls, which decide the exit, and only then the readout.
 # The time limit is sized from the timing probe of 2026-12-01 (job 6682539, 202 mammal tips x 3,614 codons, 16
 # threads): IQ-TREE 2,048 s per class; the first `csubst analyze` of a class 2,456 s, of which 2,396 s is reading
@@ -42,8 +47,10 @@ echo "== the breaks"
 $UV run --frozen python slurm/h40-convergence-mutations.py
 
 echo "== the build, the tree and H26's tables"
-$M download build --revision 0f4e970
-$M download tree
+# the two downloads are the submitter's step, above: the job refuses rather than running on a partial input
+for F in data/input/mitoage/genome_features.parquet data/input/mitoage-site/phylogeny.json; do
+  [ -e "$F" ] || { echo "missing $F: run the two download steps named at the top of this file first"; exit 1; }
+done
 $M longevity dated-tree
 $M adapt longevity-traits
 $M adapt longevity-pairs
