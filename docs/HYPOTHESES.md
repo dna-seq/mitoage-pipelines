@@ -4023,3 +4023,35 @@ median p 0.52.
 does not ask lifespan of its 2,414 candidates. Whether RM16 closes on this is the maintainer's call: the
 registered stop rule was written for a primary that came out empty, and this one came out uninformative, which
 is not the same thing.
+
+## H40. Convergent codon substitutions where long life arose (RM12 step 5; registered, not yet run)
+
+**Question.** RM12's step 5, the last of that item: *"lineages that became long-lived independently, picked by
+lifespan relative to body mass, each paired with a short-lived relative; CSUBST (convergent codon substitutions
+against chance)"*. H26 asked whether selection differs on those branches and found nothing; its own text says
+what it does not test, **convergence at single sites**, and names CSUBST, PCOC and RERconverge as not run there.
+Do the branches where a lineage became long-lived for its mass carry more convergent codon substitutions with
+each other than branches drawn at random from the same tree?
+**Fixed before any run** (`results/h40/registration.md`, committed at f5507bc before the code existed; two
+amendments, both before either registered foreground was run, one correcting where the primary number comes from
+and one changing the codon model and moving IQ-TREE out of CSUBST's hands — the tools forced both).
+- *The foreground is H26's, not re-derived.* The taken origins of `long_lived` in its committed `pairs.tsv` at
+  `fbf36b1`: **25 in mammals, 45 in birds**, each with a matched short-lived relative. One CSUBST lineage per
+  origin holding that one species, so the foreground branch is the terminal branch H26's pair test measured.
+- *Alignment and tree.* `draw00/` of `adapt longevity-selection-prep`, the bytes H26's RELAX read: the 12
+  heavy-strand codon genes concatenated over 202 mammal and 191 bird tips, on the dated tree's topology, code 2.
+- *Primary, one number per class.* CSUBST's clade-permutation p of foreground convergence on `omegaCany2spe` at
+  arity 2, over 1000 permuted foregrounds of matched number and size, recomputed from its table. Per-combination
+  p-values are deliberately not computed: they would be 300 tests in mammals and 990 in birds where the question
+  is one per class, which is the shape H39 ran into.
+- *Four controls.* The bundled PGK example reproduced to the decimals printed in advance (1,682 combinations,
+  1 of 9 qualifying, branches 23 and 51, omegaC 12.3369, enrichment 186.9); the matched short-lived relatives as
+  a second foreground; **the instrument having any range at all** on this molecule, without which the class is
+  "not assessed" and not "no convergence"; and the rebuilt origins agreeing with the committed H26 tables.
+- *Known in advance.* Terminal branches only, so an origin older than the tip is missed; 12 genes are one linked
+  molecule; `long_lived` is a cut of a continuous residual; power is unknown, and control 3 speaks about range,
+  not about power at a given effect.
+**Code.** `src/mitoage_pipelines/adaptations/convergence.py` with `mitoage adapt convergence-prep`,
+`convergence-run` and `convergence-readout`; 19 tests, 16 of 16 breaks caught
+(`slurm/h40-convergence-mutations.py`); the job is `slurm/h40-convergence.sbatch` and the controls decide its
+exit. **Not run yet.**
