@@ -79,10 +79,22 @@ def test_prepare_refuses_a_foreground_species_that_is_not_a_tip(tmp_path):
     assert not (tmp_path / "work" / "foreground_trait.txt").is_file()
 
 
+def test_prepare_refuses_a_foreground_species_that_the_alignment_does_not_hold(tmp_path):
+    # a tip of the tree whose sequence is absent would be read by csubst as missing data, not as an error
+    draw = _draw(tmp_path, ["aa-one", "bb-two"])
+    (draw / "concat.fna").write_text(">aa_one\nATGATG\n")
+    pairs = _pairs(tmp_path, [("aa-one", "bb-two")])
+    with pytest.raises(SystemExit, match="bb-two"):
+        cv.prepare(draw, pairs, tmp_path / "work")
+
+
 def _stats(tmp_path: Path, observed: float, permuted: list[float], enrichment: float = 3.0) -> Path:
-    rows = [{"mode": "exhaustive", cv.STAT: observed, "fg_enrichment_factor": enrichment}]
-    rows += [{"mode": f"randomization_T_iter{i}", cv.STAT: v, "fg_enrichment_factor": float("nan")}
-             for i, v in enumerate(permuted, 1)]
+    # the column is named literally, never from cv.STAT: a fixture that follows the code cannot catch the code
+    # taking the wrong column. `median_omegaCany2spe_all` is the whole tree's median and is here as a decoy.
+    rows = [{"mode": "exhaustive", "median_omegaCany2spe_fg": observed, "median_omegaCany2spe_all": -1.0,
+             "fg_enrichment_factor": enrichment}]
+    rows += [{"mode": f"randomization_T_iter{i}", "median_omegaCany2spe_fg": v, "median_omegaCany2spe_all": 99.0,
+              "fg_enrichment_factor": float("nan")} for i, v in enumerate(permuted, 1)]
     p = tmp_path / "csubst_cb_stats.tsv"
     pd.DataFrame(rows).to_csv(p, sep="\t", index=False)
     return p
