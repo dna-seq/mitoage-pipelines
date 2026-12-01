@@ -4,7 +4,8 @@
 # here, not in the job: the compute partition reaches nothing):
 #   uv sync --frozen
 #   uv run --frozen mitoage download build --revision 0f4e970
-#   uv run --frozen mitoage download tree
+#   uv run --frozen mitoage download tree --ref 03c0949   # the site commit the registration names;
+#       its phylogeny.json is byte for byte the one on main as this was written, and pinning says so
 #   mkdir -p slurm/logs && CSUBST_BIN=<bin of an environment with csubst 1.19.0 and iqtree 3.1.4> \
 #     sbatch --partition=compute --account=<account> --comment '<seat=...; what=...; eta=...; cuda=->' \
 #     slurm/h40-convergence.sbatch
