@@ -1,0 +1,166 @@
+# H40 — registration: convergent codon substitutions where long life arose (RM12 step 5)
+
+Written and committed **before any CSUBST run on the mitochondrial alignments**, and before any statistic of such a
+run was seen. What was seen first is named under "Seen before this was written". RM12's step 5 is the last step of
+that item; steps 1 to 4 ran (H0 to H3, H7, H26 and the entries around them).
+
+## The question
+
+Long life for a given body mass arose many times in mammals and in birds. H26 asked whether selection on the 12
+heavy-strand protein genes differs on those branches, and found nothing: on 41 unsaturated bird pairs the ratio
+dN/dS does not move against the nearest short-lived relative (median Δω +0.009, p = 0.66), and in mammals the
+pairs are too saturated to say. H26 says in its own text what it does **not** test: *convergence at single sites,
+the same amino acid reached independently*. That is this entry.
+
+**Do the branches where a lineage became long-lived for its mass carry more convergent codon substitutions with
+each other than branches drawn at random from the same tree?**
+
+## Seen before this was written, and therefore not blind
+
+H26 whole, and the entries it rests on (H1 to H3, H7, H11, H21 to H25): no single residue robustly associated with
+lifespan; dN/dS unchanged at the origins; RELAX finding selection *relaxed*, not intensified, on the long-lived
+clades (mammals K = 0.74 above all 20 control draws, birds K = 0.94 above 19 of 20); no positive selection at the
+origins; lifespan not predicting the substitution rate on 339 sister pairs. H39, run the day before this entry: a
+blind scan of every reading frame finds nothing kept beyond its own gene, and its registered primary turned out to
+be the wrong instrument. All of that leans against a positive here, and the prediction below is kept as the
+published one anyway.
+
+Also seen, and the reason this entry is written now: H26's foreground **already exists** and is not re-derived
+here. `results/h26/Mammalia/pairs.tsv` and `results/h26/Aves/pairs.tsv` at commit `fbf36b1` hold, for the primary
+trait `long_lived`, **25 taken origins in mammals and 45 in birds** — each a lineage that became long-lived for its
+mass, counted once, with a matched short-lived relative and an outgroup. Nothing about those origins is re-picked
+after this entry; the counts above are read off the committed files and are fixed.
+
+No CSUBST run on any mitochondrial alignment has happened.
+
+## Fixed before the run
+
+### Data and inputs
+
+- *Build* `longevity-genie/mitoage` **0f4e970**; the site's dated tree at **03c0949**; retired records out. The same
+  two classes as H26, each its own analysis and its own reading: **Mammalia** and **Aves**.
+- *Species, alignment and tree* are **H26's own selection inputs, rebuilt, not re-chosen**: `draw00/` of
+  `mitoage adapt longevity-selection-prep --class <Mammalia|Aves>`, which writes `concat.fna` (the 12 heavy-strand
+  codon genes concatenated, in frame), `tree.nwk` and `tips.txt` over the species of that class that have a
+  `long_lived` state, a tip in the dated tree, all 12 alignments and translation table 2. Those are the bytes H26's
+  RELAX and aBSREL read, and H26's readout job already showed they rebuild identically; control 4 below checks it
+  again here.
+- *Tree given to CSUBST*: the same tips, rooted, with the dated tree's **topology**. Branch lengths are estimated
+  by IQ-TREE under the codon model as CSUBST's own pipeline does; the dated tree's durations are not used as
+  substitution lengths.
+- *Genetic code* 2 (vertebrate mitochondrial), passed as `--genetic_code 2`.
+- *Versions*, pinned and named here: **csubst 1.19.0** (bioconda, `py313h534650d_0`) and **IQ-TREE 3.1.4**
+  (bioconda, `h8471819_0`), in the micromamba environment `mitoage-csubst`.
+
+### The foreground
+
+One CSUBST lineage per **taken origin** of the primary trait `long_lived`, named by the origin's `sp_trait` slug,
+read from the two `pairs.tsv` files at `fbf36b1` with `taken == True` and `trait == long_lived`: 25 lineages in
+mammals, 45 in birds. Each lineage holds that one species, so with `--fg_stem_only yes` the foreground is that
+species' **terminal branch** — the same branch H26's pair test measured. The sensitivity trait
+`long_lived_in_order` is **not** run here; neither is the saturated/unsaturated split, which belongs to H26's
+distance test and not to a substitution count.
+
+### The run
+
+`csubst analyze` per class, once:
+
+```
+--alignment_file concat.fna --rooted_tree_file tree.nwk --foreground foreground.txt
+--genetic_code 2 --fg_format 1 --fg_stem_only yes --fg_exclude_wg yes --exclude_sister_pair yes
+--max_arity 2 --exhaustive_until 2 --fg_clade_permutation 1000 --random_seed 20261201
+--cutoff_stat 'OCNany2spe,2.0|omegaCany2spe,5.0'
+```
+
+Everything else is the tool's default, including `--iqtree_model ECMK07_GY0K+F+R4`, `--min_sub_pp 0` and
+`--substitution_posterior joint`. **Arity 3 and higher is not run** (combinatorial explosion), and no recoding
+scheme is used (`--nonsyn_recode no`). Per-combination ωC p-values (`--calc_omegaC_pvalue`) are **not** computed:
+they would put 300 tests in mammals and 990 in birds where this entry asks one question per class, which is the
+shape H39 ran into.
+
+### Primary readout, one per class
+
+**`clade_p`**, CSUBST's own permutation p-value of foreground convergence on `omegaCany2spe` at arity 2, from
+`csubst_cb_stats.tsv` (the log prints it as *"P value of foreground convergence (omegaCany2spe) by clade
+permutations"*), over **1000** permuted foregrounds of matched number and clade size. One number per class; no
+correction across the two, which are reported separately and never pooled.
+
+**Secondary, reported beside it and not corrected**: the foreground's median `omegaCany2spe`, the permutation
+median, the total `OCNany2spe` against `ECNany2spe`, and `fg_enrichment_factor` (the share of foreground branch
+combinations passing both cutoffs against the share among all combinations).
+
+### Predicted
+
+If long life selects the same codon changes independently, foreground combinations carry more convergent
+nonsynonymous substitutions than chance: `clade_p < 0.05` with the observed median `omegaCany2spe` **above** the
+permutation median. Direction is predicted; no effect size is.
+
+### Reading, fixed now
+
+- **Detected** — `clade_p < 0.05`, observed median above the permutation median, control 2 (the matched
+  short-lived branches) **not** also below 0.05, and control 3 passed.
+- **Not separated from the matched relatives** — `clade_p < 0.05` but control 2 is also below 0.05. The signal is
+  then not about long life, and nothing is claimed.
+- **Not assessed** — control 3 fails in that class (see below), whatever `clade_p` says.
+- **Not detected** — anything else, reported with the observed median, the permutation median and the enrichment
+  factor.
+- A result in one class and not the other is said as such and is **not** called convergence across classes
+  (H26's rule, kept).
+
+### The four controls, with their numbers named in advance
+
+1. **The tool reproduces its own published example.** `csubst dataset --name PGK` then `csubst analyze` with that
+   dataset's `foreground.txt` and defaults must give: 1,682 branch combinations examined, **1 of 9** foreground
+   combinations qualifying (enrichment factor **186.9**), that one combination being branches **23 and 51** with
+   `OCNany2spe` **5.0620**, `ECNany2spe` **0.3553** and `omegaCany2spe` **12.3369**. Measured on this machine on
+   2026-12-01, before this entry was committed and before any run on mitochondrial data; it must come out equal to
+   the four decimals printed. *Note, measured at the same time and fixed here so it cannot be read as a result
+   later:* the same PGK foreground gives `clade_p` = 0.11 over 100 permutations. A foreground of one combination
+   is near-powerless under the permutation test; the foregrounds here hold 300 and 990 combinations.
+2. **The matched short-lived branches.** The whole run again, per class, with the foreground replaced by the 25 and
+   45 `sp_other` slugs of the same rows — each origin's nearest relative that did **not** become long-lived. They
+   share the tree, the genes, the clade sizes and the ascertainment, and differ in the trait. If they are
+   significant too, the primary is read as "not separated from the matched relatives".
+3. **The instrument has range on this molecule.** At least one branch combination anywhere in the class's tree
+   must pass both cutoffs (`OCNany2spe` ≥ 2 and `omegaCany2spe` ≥ 5). If none does, the statistic cannot be
+   positive on these 12 genes at this depth, and the class is reported **not assessed**, never as "no
+   convergence". This is the control H39 lacked: its registered primary could not have given a usable answer, and
+   that was only visible afterwards.
+4. **The inputs are H26's, byte for byte.** `concat.fna`, `tree.nwk` and `tips.txt` of `draw00` are rebuilt from
+   build 0f4e970 and the dated tree and compared with the files H26's runs read; and every one of the 25 + 45
+   foreground slugs, and of the 25 + 45 control slugs, must be a tip of the tree it is used with. Any mismatch
+   stops the run.
+
+Controls 1, 3 and 4 decide the exit: the run fails and nothing is read if any of them does not hold. Control 2 is
+read beside the primary, not before it.
+
+### Known weaknesses, said in advance
+
+- The foreground is **terminal branches only**. An origin older than the tip is missed, and substitutions on the
+  stem of a long-lived clade are not counted. H26's pairing made the same choice, which is why the two agree on
+  what they are about; it is still a restriction, not a neutral one.
+- The 12 genes are **one linked molecule**. That is why there is one test per class and no per-gene readout.
+- `long_lived` is a cut (upper quarter against lower half) made of a continuous residual, and maximum lifespan
+  grows with how well a species is studied. Both are H26's weaknesses, inherited whole.
+- CSUBST's convergence statistic can be inflated by shared ancestry and by long branches. The clade permutation
+  (matched number and size) is the answer to the first, the matched short-lived foreground to the second; neither
+  is a proof that it is answered.
+- **Power is unknown.** Control 3 says whether the statistic has any range here; it does not say the test could
+  detect a convergence of a given size. A "not detected" is therefore reported as what it is.
+
+### Stop rule
+
+If both classes read "not detected" with control 3 passed, RM12 step 5 is answered for these genes at this
+resolution: no higher arity, no recoding scheme, no second trait definition and no PCOC or RERconverge run without
+the maintainer's word. If a class reads "not assessed", that is said plainly and the reason named, and whether to
+go further is the maintainer's call.
+
+### Seeds and reproducibility
+
+`--random_seed 20261201` on every CSUBST call. The run goes from a fresh clone of `main` on the cluster, and the
+result names its commit, its job id and the versions above.
+
+## Amendments
+
+Any change after this file is committed is appended here, dated, saying whether it was made before or after any
+number of the run was seen.
