@@ -164,3 +164,21 @@ result names its commit, its job id and the versions above.
 
 Any change after this file is committed is appended here, dated, saying whether it was made before or after any
 number of the run was seen.
+
+### 1. Where the primary number comes from (2026-12-01, before any run on mitochondrial data)
+
+The text above says `clade_p` is a column of `csubst_cb_stats.tsv`. **It is not.** csubst 1.19.0 writes that file
+with one row per permutation plus one observed row (`mode == "exhaustive"`), and prints the p-value only to its
+log. The primary is therefore **computed from the table**, by the definition csubst's own log uses:
+
+> p = (permutation rows whose `median_omegaCany2spe_fg` is at or above the observed row's) / (number of
+> permutation rows)
+
+Checked against the PGK example before this amendment was written: the table gives 11 of 100 at or above the
+observed 12.3369, p = 0.11, equal to the number csubst logs. That equality is added to **control 1**: the p
+recomputed from the table must equal the p csubst prints, in every run.
+
+Nothing else changes: the statistic, the foreground, the number of permutations, the reading and the controls
+stand as written above. The foreground file names tips as the alignment and tree spell them, with the slug's
+hyphens written as underscores (`panthera-leo` → `panthera_leo`), which is the build's own tip spelling and not a
+choice made here.
