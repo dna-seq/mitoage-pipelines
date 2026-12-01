@@ -4024,7 +4024,7 @@ does not ask lifespan of its 2,414 candidates. Whether RM16 closes on this is th
 registered stop rule was written for a primary that came out empty, and this one came out uninformative, which
 is not the same thing.
 
-## H40. Convergent codon substitutions where long life arose (RM12 step 5; registered, not yet run)
+## H40. Convergent codon substitutions where long life arose (RM12 step 5; answered, nothing found)
 
 **Question.** RM12's step 5, the last of that item: *"lineages that became long-lived independently, picked by
 lifespan relative to body mass, each paired with a short-lived relative; CSUBST (convergent codon substitutions
@@ -4054,6 +4054,17 @@ the alignment, being unable to read IQ-TREE 3's, which the readout carries as a 
   molecule; `long_lived` is a cut of a continuous residual; power is unknown, and control 3 speaks about range,
   not about power at a given effect.
 **Code.** `src/mitoage_pipelines/adaptations/convergence.py` with `mitoage adapt convergence-prep`,
-`convergence-run` and `convergence-readout`; 20 tests, 18 of 18 breaks caught
+`convergence-run` and `convergence-readout`; 21 tests, 19 of 19 breaks caught
 (`slurm/h40-convergence-mutations.py`); the job is `slurm/h40-convergence.sbatch` and the controls decide its
-exit. **Not run yet.**
+exit.
+**Answered 2026-12-01** (job 6683407, 7 h 49 m, `results/h40/`). **Nothing found, and the negative is
+readable.** Mammals p = 0.680 on 25 origins, birds p = 0.895 on 45; in both classes the observed median
+`omegaCany2spe` sits *below* the permutations (enrichment 0.53 and 0.90), and the matched short-lived
+relatives give 0.755 and 0.874, so nothing separates the two sides of H26's pairs. Control 3 is what makes it
+an answer rather than a shrug: 2,352 of 74,621 mammal and 2,355 of 67,910 bird branch combinations clear both
+cutoffs, so CSUBST does detect convergence on these 12 genes at this depth — just not on these branches.
+Control 1 failed in the job on two lines, both defects of the control (a column csubst writes twice and leaves
+half empty; a tolerance finer than the tool's own run-to-run reproducibility, measured at 0.0016 across four
+IQ-TREE fits). Repaired after the primary was already visible in the same log, which **amendment 4 states in
+those words** — read it before trusting the controls. This closes RM12: with step 4 answered and step 5
+answered, nothing of that item is left but PCOC and RERconverge, which were never started.
