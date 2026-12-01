@@ -21,6 +21,12 @@ from mitoage_pipelines.adaptations import convergence as cv  # noqa: E402
 # measured 2026-12-01 on csubst 1.19.0 / IQ-TREE 3.1.4, before the registration was committed
 PGK = {"combinations": 1682, "num_fg": 9, "num_qualified_fg": 1, "enrichment": 186.9,
        "branches": ("23", "51"), "OCNany2spe": 5.0620, "ECNany2spe": 0.3553, "omegaCany2spe": 12.3369}
+# How close the example comes back. Flat for the counts, the branch pair and the two substitution counts, which
+# four fits reproduced to 4 decimals; 0.005 for omegaCany2spe, their ratio, because the example's numbers rest on
+# an IQ-TREE fit csubst makes itself, and a fresh fit of the same data moves it: 12.3369 (the run the
+# registration quoted), 12.3370, 12.3354, 12.3365, a spread of 0.0016. The tolerance is three times that spread.
+# Measured on 2026-12-01 **after** the registered run, which this line's first version failed; see amendment 4.
+OMEGA_TOLERANCE = 0.005
 FOREGROUND_COLUMNS = ["clade", "sp_trait", "sp_other", "outgroup", "taken", "trait"]
 H26 = Path("results/h26")
 
@@ -47,10 +53,13 @@ def control_1(pgkdir: Path) -> bool:
         r = fg.iloc[0]
         ok &= say((str(r.branch_id_1), str(r.branch_id_2)) == PGK["branches"],
                   f"PGK: the qualifying pair is {r.branch_id_1} and {r.branch_id_2}, expected {PGK['branches']}")
-        for k in ("OCNany2spe", "ECNany2spe", "omegaCany2spe"):
+        for k in ("OCNany2spe", "ECNany2spe"):
             ok &= say(abs(float(r[k]) - PGK[k]) < 5e-5, f"PGK: {k} = {float(r[k]):.4f}, expected {PGK[k]:.4f}")
-    ok &= say(abs(float(s.fg_enrichment_factor.iloc[0]) - PGK["enrichment"]) < 0.05,
-              f"PGK: enrichment factor {float(s.fg_enrichment_factor.iloc[0]):.1f}, expected {PGK['enrichment']}")
+        w = abs(float(r.omegaCany2spe) - PGK["omegaCany2spe"])
+        ok &= say(w < OMEGA_TOLERANCE, f"PGK: omegaCany2spe = {float(r.omegaCany2spe):.4f}, expected "
+                                       f"{PGK['omegaCany2spe']:.4f} +/- {OMEGA_TOLERANCE} (off by {w:.4f})")
+    e = cv.enrichment(s.iloc[[0]])
+    ok &= say(abs(e - PGK["enrichment"]) < 0.05, f"PGK: enrichment factor {e:.1f}, expected {PGK['enrichment']}")
     return ok
 
 

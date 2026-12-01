@@ -229,3 +229,40 @@ estimates of one thing, made by two programs, and only one of them can be read.
 
 Nothing of the foreground, the statistic (`omegaCany2spe`), the 1000 permutations, the four controls or the
 reading changes.
+
+### 4. Control 1 failed, and both of its failures were the control's own (2026-12-01, **after** the registered run)
+
+This is the first amendment written after a registered number was seen, and it is written because the run did
+what the stop rule says: job 6683407 finished all four arms and then **exited non-zero on control 1**. Two of
+its seven lines failed. Neither is CSUBST failing to reproduce its example; both are defects of the control.
+
+**What I had already seen when I wrote this.** Control 1b prints the four p-values as it checks them, and it
+runs in the same job, so the primary (mammals p = 0.680, birds p = 0.895, both arms of both classes above 0.5)
+was in the log in front of me before control 1 was settled. The repairs below were made knowing the answer.
+They are stated so a reader can judge them in that light; neither touches a number of the primary, and the
+reading is the same under the control as it was written and under the control as repaired.
+
+- **`fg_enrichment_factor` read as NaN.** CSUBST 1.19.0 writes that column name **twice** in the header of
+  `csubst_cb_stats.tsv` and leaves the first copy empty; pandas renames the second, so reading the name alone
+  gives nothing. The registered 186.9 is reproduced exactly — it is 186.8889, in the second column. The control
+  and the readout now try every column of that name and take the first that holds a number. A plain code
+  defect, with a test and a break of its own.
+- **`omegaCany2spe` 12.3370 against the registered 12.3369, at a tolerance of 5e-5.** This one is a defect of
+  the registration, not of the code. The example's numbers rest on an IQ-TREE fit CSUBST makes for itself and
+  caches per working directory: with that cache the output is bit-identical at any thread count and with or
+  without a seed, but a **fresh fit of the same data moves the third decimal**. Four fits measured today:
+  12.3369 (the run the registration quoted), 12.3370 (the registered run's), 12.3354, 12.3365 — a spread of
+  0.0016. The counts, the branch pair, `OCNany2spe` and `ECNany2spe` were identical across all four; only their
+  ratio moves. Asking a ratio to come back to 5e-5 asked for a precision the tool does not have, and the
+  registration asked it because it quoted one run as if it were the number. The tolerance for
+  `omegaCany2spe` alone is now **0.005**, three times the measured spread; everything else in control 1 keeps
+  its exact comparison.
+
+**Why the primary is still read.** The stop rule exists so that a tool which cannot reproduce its own example
+is not trusted with ours. CSUBST reproduced it: 1,682 combinations, 1 of 9 qualifying, branches 23 and 51,
+`OCNany2spe` 5.0620, `ECNany2spe` 0.3553, enrichment 186.9, and `omegaCany2spe` to the precision it has. The
+gate's purpose was met and its arithmetic was wrong. A reader who disagrees has the numbers to disagree with:
+the run stands at commit bb1d39b, and the repaired control is a separate commit made afterwards.
+
+The run is **not** repeated under the repaired control: the arms' outputs are the same bytes, and re-running
+would only refit IQ-TREE and move the example's third decimal again.

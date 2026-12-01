@@ -135,6 +135,20 @@ def test_logged_p_reads_the_line_csubst_prints(tmp_path):
     assert math.isnan(cv.logged_p(tmp_path / "empty.log"))
 
 
+def test_enrichment_is_read_although_csubst_writes_the_column_name_twice(tmp_path):
+    # csubst 1.19.0 writes "fg_enrichment_factor" twice and leaves the first copy empty; this is the header of
+    # the PGK run of 2026-12-01, cut to the three columns that matter (registration, amendment 4)
+    p = tmp_path / "s.tsv"
+    p.write_text("fg_enrichment_factor\tmode\tfg_enrichment_factor\n\texhaustive\t186.8889\n")
+    d = pd.read_csv(p, sep="\t")
+    assert cv.enrichment(d.iloc[[0]]) == pytest.approx(186.8889)
+    # and the plain case, with one column of that name, still reads it
+    one = pd.DataFrame([{"mode": "exhaustive", "fg_enrichment_factor": 3.5}])
+    assert cv.enrichment(one) == 3.5
+    # nothing to read is NaN, never a number
+    assert math.isnan(cv.enrichment(pd.DataFrame([{"mode": "exhaustive"}])))
+
+
 def test_codon_frequencies_says_which_source_csubst_used(tmp_path):
     # the three texts are csubst 1.19.0's own, copied from the probe of 2026-12-01 (registration, amendment 3)
     fell_back = tmp_path / "a.log"

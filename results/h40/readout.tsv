@@ -1,0 +1,3 @@
+hypothesis	class	trait	p	observed	permutation_median	permutations	enrichment	control_p	control_observed	combinations	qualified	model	codon_frequencies	reading
+H40	Mammalia	long_lived	0.68	1.2918	1.427	1000	0.5288	0.755	1.2733	74621	2352	GY+F+R4	counted by csubst from the alignment	not detected
+H40	Aves	long_lived	0.895	1.3787	1.6	1000	0.903	0.874	1.4095	67910	2355	GY+F+R4	counted by csubst from the alignment	not detected

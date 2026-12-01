@@ -71,6 +71,9 @@ MUTATIONS = [
     (S, "a log that says nothing about the frequencies read as if it said IQ-TREE's",
      '    return "unknown: csubst printed neither of the lines this code knows"',
      '    return "the IQ-TREE fit"'),
+    (S, "only the first column of csubst's duplicated name read, which is the empty one",
+     '    for c in [c for c in row.columns if str(c).split(".")[0] == "fg_enrichment_factor"]:',
+     '    for c in [c for c in row.columns if str(c) == "fg_enrichment_factor"]:'),
 ]
 
 

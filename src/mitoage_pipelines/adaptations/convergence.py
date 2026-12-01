@@ -109,6 +109,21 @@ def run_csubst(align: Path, tree: Path, fg: Path, prefix: Path, outdir: Path, pe
     return outdir
 
 
+def enrichment(row: pd.DataFrame) -> float:
+    """The foreground enrichment factor of the observed row.
+
+    csubst 1.19.0 writes the name `fg_enrichment_factor` twice in the header of `csubst_cb_stats.tsv`, and the
+    first of the two is empty; pandas renames the second `fg_enrichment_factor.1`, so reading the name alone
+    gives NaN and hides the number. Every column of that name is tried and the first that holds one is taken.
+    Found after the run of 2026-12-01 (registration, amendment 4).
+    """
+    for c in [c for c in row.columns if str(c).split(".")[0] == "fg_enrichment_factor"]:
+        v = pd.to_numeric(row[c], errors="coerce").iloc[0]
+        if pd.notna(v):
+            return float(v)
+    return float("nan")
+
+
 def permutation_p(stats_file: Path) -> dict:
     """The registration's primary, by amendment 1's definition.
 
@@ -130,7 +145,7 @@ def permutation_p(stats_file: Path) -> dict:
     ge = int((kept >= o).sum())
     return {"p": ge / len(kept), "observed": o, "permutations": int(len(kept)), "ge": ge,
             "permutation_median": float(np.median(kept)),
-            "enrichment": float(obs["fg_enrichment_factor"].iloc[0]) if "fg_enrichment_factor" in obs else float("nan"),
+            "enrichment": enrichment(obs),
             "status": "tested"}
 
 
