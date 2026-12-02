@@ -56,11 +56,40 @@ files. It is checked here against the data rather than taken on the reviewer's w
 **The dated tree this form was given has nine internal branches of exactly zero duration.** Verified two ways: by
 counting the lengths in the Newick file (9 of its 104 non-root internal branches are `0`, and no tip is), and by
 Coevol itself, which printed `warning : non strictly positive branch length : 0` into our own chain logs
-**3,672 times in chain 1 and 3,744 times in chain 2**, from the first leg onward. Nobody read those lines.
+**3,511 times in chain 1 and 3,616 times in chain 2**, from the first leg onward. Nobody read those lines.
 
-With the ages held, a branch of zero duration still carries substitutions, so the rate on it is being asked to be
-infinite. That is a degenerate parameterisation, and it is exactly the kind of thing that stops a chain mixing on
-anything involving tree length while leaving other parameters looking healthy — which is the pattern we have.
+### Correction, 2026-12-02: the rate was never infinite, and the counts above were the wrong line
+
+A second outside review, of the repair proposed below, said this section's mechanism was wrong. It is, and the
+correction is checked here against Coevol's own source and our own logs rather than taken on the reviewer's word.
+
+Coevol does **not** carry a zero duration into the model. `Chronogram::RecursiveSetNodesValues`, in the source
+this cluster builds from, reads each input length and does:
+
+```
+if (l <= 0) {
+        cerr << "warning : non strictly positive branch length : " << l << '\n';
+        cerr << "correcting and setting to 0.001\n";
+        l = 0.001;
+}
+```
+
+and only then equalises the leaf depths, normalises the root age and clamps the chronogram under `-fixtimes`. So
+the nine branches entered the model at **0.001 time units**, not at zero, and no rate was ever asked to be
+infinite. The companion `correcting and setting to 0.001` line is in our logs too, **3,672 times in chain 1 and
+3,744 times in chain 2** — which are the counts this section previously attributed to the warning itself. Both
+numbers above are now the counts actually measured for each line.
+
+What survives is weaker and more precise. 0.001 against a tree 181.19 units deep is about five millionths of its
+height, and the shortest genuine internal duration in the same tree is 0.082 — so those nine branches entered the
+model roughly **eighty times shorter than anything else in it**, with whatever substitutions the alignment puts on
+them. That is still a near-degenerate corner, and still a plausible cause of a chain that will not mix on tree
+length while other parameters look healthy. It is no longer an impossibility, and this write-up must not call it
+one.
+
+The reviewer also notes that the `length` trace is summed *inferred synonymous* length, which can move even while
+the chronogram is held — so a falling effective sample size on it does not by itself point at the dates. That is
+recorded as the reviewer's reading; it has not been reproduced here.
 
 **The ages-estimated form is not affected, and its own warnings are a red herring**: its tree carries no dates at
 all, so all 104 internal branches are zero and Coevol warns about every one of them (82,317 times). There the ages
@@ -76,6 +105,21 @@ contributions that has not been reproduced here. It is recorded as the reviewer'
 But the reason is no longer "fixing the ages is inherently hard here". It is a defect in the input that can be
 repaired, so declaring this half permanently unanswerable would be wrong, and the write-up must not say it. What
 the analysis needs is a dated tree with strictly positive internal durations, and then a rerun.
+
+### Where the nine ties come from, 2026-12-02
+
+They are almost certainly ours, not TimeTree's. `build2/tree.py` dates each internal node by TimeTree and then
+makes the ages monotone: where a parent's estimate is *younger* than its oldest child's, the parent is raised to
+**exactly** the child's age. Every time that rule fires it creates a tie, and a tie is a zero-duration branch. All
+nine of ours are their parent's oldest child, which is the rule's signature; the full 2,314-tip dated tree carries
+559 such ties out of 2,237 internal branches, and exact equality to six decimal places across hundreds of nodes
+comes from assignment, not from two independent estimates agreeing.
+
+That matters for the repair: a tie is not a divergence known to have taken no time, it is two dating estimates
+contradicting each other with the contradiction papered over. The raw TimeTree ages for those nine pairs would say
+how wide the contradiction is, and they are **not on this machine** — `data/input/build2/tree/` is empty in this
+clone and the shipped `phylogeny.json` keeps no `madeMonotone` stat — so recovering them means querying TimeTree
+again for those nodes.
 
 ## The decision and whose it was
 
