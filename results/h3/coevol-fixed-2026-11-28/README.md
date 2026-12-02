@@ -106,20 +106,35 @@ But the reason is no longer "fixing the ages is inherently hard here". It is a d
 repaired, so declaring this half permanently unanswerable would be wrong, and the write-up must not say it. What
 the analysis needs is a dated tree with strictly positive internal durations, and then a rerun.
 
-### Where the nine ties come from, 2026-12-02
+### Where the nine ties come from, 2026-12-02 — asked, and the answer was not what was expected
 
-They are almost certainly ours, not TimeTree's. `build2/tree.py` dates each internal node by TimeTree and then
-makes the ages monotone: where a parent's estimate is *younger* than its oldest child's, the parent is raised to
-**exactly** the child's age. Every time that rule fires it creates a tie, and a tie is a zero-duration branch. All
-nine of ours are their parent's oldest child, which is the rule's signature; the full 2,314-tip dated tree carries
-559 such ties out of 2,237 internal branches, and exact equality to six decimal places across hundreds of nodes
-comes from assignment, not from two independent estimates agreeing.
+The first guess written here was that the ties are ours: `build2/tree.py` dates each internal node by TimeTree and
+then makes the ages monotone, raising a parent whose estimate is younger than its oldest child's to **exactly**
+that child's age, which creates a tie every time it fires. All nine are their parent's oldest child, which is that
+rule's signature, so the guess fitted. **It is wrong for eight of the nine, and this paragraph replaces it.**
 
-That matters for the repair: a tie is not a divergence known to have taken no time, it is two dating estimates
-contradicting each other with the contradiction papered over. The raw TimeTree ages for those nine pairs would say
-how wide the contradiction is, and they are **not on this machine** — `data/input/build2/tree/` is empty in this
-clone and the shipped `phylogeny.json` keeps no `madeMonotone` stat — so recovering them means querying TimeTree
-again for those nodes.
+TimeTree was queried again for all nine pairs, twice: once with the builder's own rule (up to three taxids from
+each of the first twelve children), and once asking for the parent with taxids taken deliberately from **both
+sides** of its split, which is the divergence the parent's age is supposed to be. The second query is the one that
+settles it, because a parent asked about with species from only one side can resolve to the child's own node.
+
+| | ties | what TimeTree says |
+|---|---|---|
+| same age | **7** | asked across the split, TimeTree returns the child's age to the last decimal |
+| parent younger | 1 | tie 3: parent 75.954 against child 79.302, a contradiction of 3.348 My |
+| parent older | 1 | tie 8: parent 69.552 against child 67.814, so a real duration of 1.738 My |
+
+So for **seven of the nine the tie is TimeTree's own**: it holds no separate date for the two divergences and
+returns one age for both. Those are not contradictions papered over and there is no raw date to recover — the
+source simply does not resolve them. They are, in effect, unresolved splits carried in a binary tree.
+
+Only **tie 3** is the monotonicity rule firing on a genuine contradiction. Only **tie 8** is a defect of our query:
+the builder's rep rule landed on an age 1.738 My too young, and the correct answer gives that branch a positive
+duration with no invention at all.
+
+The probe is `results/h3/timetree-ties-2026-12-02/` (both queries, their answers and the comparison). It changes
+what the repair can be: for seven of the nine, any positive duration is chosen by us and not recovered, which is
+what the second review warned about, and that choice has to be argued rather than defaulted.
 
 ## The decision and whose it was
 

@@ -1,0 +1,10 @@
+tie	committed_parent	committed_child	n_inside	n_outside	timetree_across_split	note	verdict
+1	83.51396000000034	83.51396000000034	3	3	83.51395605057974	precomputed_age	still tied or younger even asking across the split
+2	69.81511000000035	69.81511000000035	3	3	69.81510673476349	adjusted_age	still tied or younger even asking across the split
+3	79.30243000000041	79.30243000000041	3	3	75.95421279686649	precomputed_age	still tied or younger even asking across the split
+4	39.64582000000041	39.64582000000041	3	3	39.64581781333985	precomputed_age	still tied or younger even asking across the split
+5	26.335800000000404	26.335800000000404	3	3	26.33579730968333	adjusted_age	still tied or younger even asking across the split
+6	65.17184000000043	65.17184000000043	3	3	65.17184021341617	adjusted_age	the tie is an artifact of which species were asked about: both sides give an older parent
+7	63.33799000000022	63.33799000000022	3	2	63.33799059452397	adjusted_age	the tie is an artifact of which species were asked about: both sides give an older parent
+8	67.8138600000002	67.8138600000002	3	1	69.55198299999041	precomputed_age	the tie is an artifact of which species were asked about: both sides give an older parent
+9	43.452460000000315	43.452460000000315	3	1	43.452456124894816	adjusted_age	still tied or younger even asking across the split

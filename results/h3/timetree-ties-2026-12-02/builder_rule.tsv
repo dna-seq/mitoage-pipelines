@@ -1,0 +1,10 @@
+tie	committed_child	committed_parent	coevol_tips_child	full_tips_child	full_tips_parent	timetree_child	timetree_child_note	timetree_parent	timetree_parent_note	gap_parent_minus_child	verdict
+1	83.51396000000034	83.51396000000034	20	95	210	83.51395605057974	precomputed_age	83.51395605057974	precomputed_age	0.0	no contradiction: TimeTree already puts the parent older
+2	69.81511000000035	69.81511000000035	15	59	86	69.81510673476349	adjusted_age	69.81510673476349	adjusted_age	0.0	no contradiction: TimeTree already puts the parent older
+3	79.30243000000041	79.30243000000041	30	218	341	79.30242765604451	precomputed_age	75.95421279686649	precomputed_age	-3.3482148591780287	contradiction: TimeTree puts the parent younger than the child
+4	39.64582000000041	39.64582000000041	3	18	56	39.64581781333985	precomputed_age	39.64581781333985	precomputed_age	0.0	no contradiction: TimeTree already puts the parent older
+5	26.335800000000404	26.335800000000404	3	16	22	26.33579730968333	adjusted_age	26.33579730968333	adjusted_age	0.0	no contradiction: TimeTree already puts the parent older
+6	65.17184000000043	65.17184000000043	2	8	11	65.17184021341617	adjusted_age	65.17184021341617	adjusted_age	0.0	no contradiction: TimeTree already puts the parent older
+7	63.33799000000022	63.33799000000022	2	3	5	63.33799059452397	adjusted_age	63.33799059452397	adjusted_age	0.0	no contradiction: TimeTree already puts the parent older
+8	67.8138600000002	67.8138600000002	2	5	6	67.81385505732071	precomputed_age	69.55198299999041	precomputed_age	1.7381279426697063	no contradiction: TimeTree already puts the parent older
+9	43.452460000000315	43.452460000000315	4	9	10	43.452456124894816	adjusted_age	43.452456124894816	adjusted_age	0.0	no contradiction: TimeTree already puts the parent older
