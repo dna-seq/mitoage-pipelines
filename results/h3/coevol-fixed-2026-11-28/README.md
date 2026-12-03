@@ -122,15 +122,17 @@ settles it, because a parent asked about with species from only one side can res
 |---|---|---|
 | same age | **7** | asked across the split, TimeTree returns the child's age to the last decimal |
 | parent younger | 1 | tie 3: parent 75.954 against child 79.302, a contradiction of 3.348 My |
-| parent older | 1 | tie 8: parent 69.552 against child 67.814, so a real duration of 1.738 My |
+| parent older | 1 | tie 8: TimeTree says 69.552, the committed tree says 67.814 — unexplained |
 
 So for **seven of the nine the tie is TimeTree's own**: it holds no separate date for the two divergences and
 returns one age for both. Those are not contradictions papered over and there is no raw date to recover — the
 source simply does not resolve them. They are, in effect, unresolved splits carried in a binary tree.
 
-Only **tie 3** is the monotonicity rule firing on a genuine contradiction. Only **tie 8** is a defect of our query:
-the builder's rep rule landed on an age 1.738 My too young, and the correct answer gives that branch a positive
-duration with no invention at all.
+Only **tie 3** is the monotonicity rule firing on a contradiction TimeTree still returns today. **Tie 8 is
+unexplained**: TimeTree now gives that parent 69.552 under either query, while the committed tree carries the
+child's age exactly, so the build must have received something younger than the child. An earlier version of this
+paragraph called that a defect in our rep rule; the probe's own table contradicts that, and the claim is withdrawn
+rather than repaired — see the probe's README.
 
 The probe is `results/h3/timetree-ties-2026-12-02/` (both queries, their answers and the comparison). It changes
 what the repair can be: for seven of the nine, any positive duration is chosen by us and not recovered, which is

@@ -9,7 +9,7 @@ asks where they come from, by querying TimeTree again for those nine parent/chil
 |---|---|---|
 | same age | **7** | the parent's age equals the child's to the last decimal, even asked across the split |
 | parent younger | 1 | tie 3: 75.954 against the child's 79.302 — a real contradiction of 3.348 My |
-| parent older | 1 | tie 8: 69.552 against the child's 67.814 — a real duration of 1.738 My |
+| parent older | 1 | tie 8: 69.552 against the child's 67.814 — but the committed tree says 67.814; unexplained, see below |
 
 ## Why it was asked twice
 
@@ -44,8 +44,21 @@ For seven of the nine, a positive duration cannot be recovered from the source �
 second outside review warned about exactly this: a geometric rule supplies no evidence about how far apart two
 divergences were. Those seven are unresolved splits being carried in a tree that must be binary.
 
-Tie 8 is different and is a defect worth fixing on its own: the builder's rep rule recorded an age 1.738 My too
-young for that parent, and the correct answer gives the branch a positive duration with nothing invented.
+Tie 8 is different and is **unexplained**, which is worth saying plainly because the first version of this file
+explained it wrongly.
+
+It said the builder's rep rule had recorded an age 1.738 My too young for that parent. That is not supported by
+the data in this folder: `builder_rule.tsv` shows the parent returning **69.552** under the builder's own rule as
+reproduced here, which is the right answer, not a too-young one. Both query forms agree on 69.552. Yet the
+committed tree carries **67.814** for that parent, exactly its child's age — which is the monotonicity rule's
+signature, the same as tie 3.
+
+So what is known is only this: TimeTree today gives that parent 69.552 under either query, and whatever the build
+received when it ran must have been younger than the child for the monotonicity rule to have fired. Why the two
+differ is not established here. The candidates — a different child ordering in the OpenTree induced tree, so a
+different set of representatives; a transient or failed answer at build time; a TimeTree update since the build —
+have **not** been tested, and none of them is claimed. Settling it needs the build's own OpenTree query, which is
+not on this machine.
 
 Tie 3 is a genuine contradiction in TimeTree's own dates, which the builder's monotonicity step papered over by
 raising the parent to the child's age.
