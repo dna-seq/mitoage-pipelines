@@ -68,3 +68,48 @@ def test_species_scores_takes_terminal_branches_only_and_uses_the_median():
     col = "complex IV nuclear / mt IV"
     assert got.loc[got.slug == "mus-musculus", col].item() == pytest.approx(2.0)   # median of 1, 3, 2
     assert got.loc[got.slug == "homo-sapiens", col].item() == pytest.approx(5.0)   # median of 4, 6, 5
+
+
+def _tree(newick: str):
+    import io
+    from Bio import Phylo
+    return Phylo.read(io.StringIO(newick), "newick")
+
+
+def test_subset_covariance_matches_the_full_tree_helper_when_nothing_is_left_out():
+    """On the whole tip set it must agree with the helper the rest of the codebase uses."""
+    from mitoage_pipelines.longevity.pgls import shared_path_covariance
+    from mitoage_pipelines.mitoport.coupling_lifespan import subset_covariance
+    t = _tree("((a:1,b:1):2,(c:2,d:2):1);")
+    tips = {n: i for i, n in enumerate(["a", "b", "c", "d"])}
+    assert np.allclose(subset_covariance(t.root, tips), shared_path_covariance(t.root, tips))
+
+
+def test_subset_covariance_handles_a_strict_subset():
+    """The case that crashed job 6732850: most tips of the tree are not wanted."""
+    from mitoage_pipelines.mitoport.coupling_lifespan import subset_covariance
+    t = _tree("((a:1,b:1):2,(c:2,d:2):1);")
+    C = subset_covariance(t.root, {"a": 0, "c": 1})
+    assert C[0, 0] == pytest.approx(3.0)   # root to a
+    assert C[1, 1] == pytest.approx(3.0)   # root to c
+    assert C[0, 1] == pytest.approx(0.0)   # their MRCA is the root
+    assert C[1, 0] == pytest.approx(0.0)
+
+
+def test_subset_covariance_keeps_shared_path_of_a_kept_sister_pair():
+    from mitoage_pipelines.mitoport.coupling_lifespan import subset_covariance
+    t = _tree("((a:1,b:1):2,(c:2,d:2):1);")
+    C = subset_covariance(t.root, {"a": 0, "b": 1, "d": 2})
+    assert C[0, 1] == pytest.approx(2.0)   # a and b share the 2.0 stem
+    assert C[0, 2] == pytest.approx(0.0)
+    assert C[2, 2] == pytest.approx(3.0)
+
+
+def test_species_scores_normalises_underscores_to_hyphens():
+    """`mitoport align` writes the topology with underscores; the dated tree and composition.tsv use
+    hyphens. Job 6732850 joined the two forms, matched nothing and pruned the tree to death."""
+    used = [frozenset({"peromyscus_eremicus"}), frozenset({"mus_musculus"}),
+            frozenset({"peromyscus_eremicus", "mus_musculus"})]
+    f = _frame({"A": np.array([1.0, 2.0, 3.0]), "B": np.array([1.0, 2.0, 3.0])})
+    got = species_scores(f, used)
+    assert set(got.slug) == {"peromyscus-eremicus", "mus-musculus"}

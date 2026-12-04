@@ -26,7 +26,7 @@ from Bio import Phylo
 from scipy import optimize, stats
 
 from .. import genes as gene_lists
-from ..longevity.pgls import gls, nll, shared_path_covariance
+from ..longevity.pgls import gls, nll
 from .erc import branches
 
 PRIMARY = "complex IV nuclear"
@@ -95,11 +95,17 @@ def check_decomposition(frame: pd.DataFrame, erc_file: Path, tol: float = 5e-3) 
 
 
 def species_scores(frame: pd.DataFrame, used: list) -> pd.DataFrame:
-    """Median contribution per group at each species' terminal branch."""
+    """Median contribution per group at each species' terminal branch.
+
+    The slug is normalised to hyphens: `mitoport align` writes the topology with underscores
+    (`peromyscus_eremicus`), while the dated tree and `composition.tsv` use hyphens
+    (`mus-musculus`). Joining the two forms silently gives an empty table, which is how job 6732850
+    came to prune every tip off the tree before it failed.
+    """
     terminal = {i: next(iter(k)) for i, k in enumerate(used) if len(k) == 1}
     rows = []
     for i, slug in terminal.items():
-        row = {"slug": slug}
+        row = {"slug": slug.replace("_", "-")}
         for (cx, grp) in sorted({(c, g) for c, g, _ in frame.columns}):
             vals = frame.iloc[i][(cx, grp)].to_numpy(dtype=float)
             row[f"{grp} / mt {cx}"] = float(np.median(vals)) if len(vals) else np.nan
@@ -107,19 +113,39 @@ def species_scores(frame: pd.DataFrame, used: list) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def subset_covariance(root, tips: dict[str, int]) -> np.ndarray:
+    """`shared_path_covariance` for a subset of the tree's tips, without pruning.
+
+    The first version pruned every unwanted tip from a copy of the dated tree. That crashed job 6732850
+    with "can't find a matching target below this root", and the cause was not the pruning loop itself:
+    the species names did not match (see `species_scores`), the kept set was empty, and Bio.Phylo raises
+    when the last tip of a tree is pruned. Pruning is dropped anyway because walking the tree and ignoring
+    the tips that are not wanted gives the same matrix without mutating anything.
+    """
+    C = np.zeros((len(tips), len(tips)))
+
+    def walk(cl, depth):
+        for ch in cl.clades:
+            d = depth + (ch.branch_length or 0.0)
+            ids = [tips[t.name] for t in ch.get_terminals() if t.name in tips]
+            if not ids:
+                continue
+            C[np.ix_(ids, ids)] = d          # top-down: a deeper clade overwrites its own block
+            if not ch.is_terminal():
+                walk(ch, d)
+    walk(root, 0.0)
+    return C
+
+
 def regress(scores: pd.DataFrame, traits: pd.DataFrame, tree_file: Path, column: str) -> dict:
     """PGLS of one score column on log10 lifespan and log10 mass, Pagel's lambda estimated."""
     d = scores.merge(traits, on="slug").dropna(subset=[column, "ll", "lm"]).reset_index(drop=True)
     tree = Phylo.read(tree_file, "newick")
-    keep = set(d.slug)
-    for t in tree.get_terminals():
-        if t.name not in keep:
-            tree.prune(t)
-    tips = {t.name: i for i, t in enumerate(tree.get_terminals())}
-    d = d[d.slug.isin(tips)].reset_index(drop=True)
-    order = np.argsort([tips[s] for s in d.slug])
-    d = d.iloc[order].reset_index(drop=True)
-    C = shared_path_covariance(tree.root, {s: i for i, s in enumerate(d.slug)})
+    on_tree = {t.name for t in tree.get_terminals()}
+    d = d[d.slug.isin(on_tree)].reset_index(drop=True)
+    if len(d) < 5:
+        raise ValueError(f"{column}: only {len(d)} species have a score, traits and a tip on the tree")
+    C = subset_covariance(tree.root, {s: i for i, s in enumerate(d.slug)})
     y = d[column].to_numpy(float)
     full = np.column_stack([np.ones(len(d)), d.ll.to_numpy(float), d.lm.to_numpy(float)])
     lam = float(optimize.minimize_scalar(nll, bounds=(0.0, 1.0), args=(full, y, C), method="bounded").x)
@@ -144,6 +170,14 @@ def main(genes_file: Path, bl_dir: Path, erc_file: Path, composition: Path, tree
         okq = set(quality_file.read_text().split())
         traits = traits[traits.slug.isin(okq)]
         print(f"lifespan of high or acceptable quality: {len(traits)} species in the trait table")
+
+    matched = set(scores.slug) & set(traits.slug)
+    print(f"species with a score and a usable lifespan: {len(matched)} of {len(scores)}")
+    if len(matched) < 10:
+        raise ValueError(
+            f"only {len(matched)} of {len(scores)} species with a coupling score have a lifespan in "
+            f"{composition}. This is a naming or coverage failure, not a result: the scores are named like "
+            f"{sorted(scores.slug)[:2]} and the traits like {sorted(traits.slug)[:2]}.")
 
     primary_col, control_col = f"{PRIMARY} / mt IV", f"{CONTROL} / mt IV"
     paired = scores.dropna(subset=[primary_col, control_col])
