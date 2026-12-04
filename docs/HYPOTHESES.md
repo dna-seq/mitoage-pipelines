@@ -4124,3 +4124,33 @@ itself differs between long-lived and short-lived species. This entry asks that 
   contribute most of H5's correlation are not read at all. (4) Lifespan and mass correlate strongly; mass is
   in the model, and the lifespan-alone slope is reported but is not the readout. (5) One lifespan and one
   adult mass per species.
+**Result** (2026-12-04; branch lengths from Slurm job 6732850 at `2036c22`, readout at `518ba6c` on the
+login node; tables and the full reading in `results/h41/`). **The positive control passes and the primary is
+null.**
+- *Decomposition check:* 108 correlations, largest difference from `erc.tsv` 0.0005. The score is H5's own
+  correlation taken apart, as the entry requires, and the code would have refused to write it otherwise.
+- *Positive control:* complex IV's per-species score beats the cytosolic controls' across the 50 species
+  with a terminal branch, Wilcoxon signed-rank one-sided **p = 0.0021**. By the entry's rule the lifespan
+  number is therefore read.
+- *Primary, 49 species:* the lifespan slope of complex IV's score with mass in the model is **−0.017**
+  (se 0.52, **p = 0.97**, 95% interval −1.07 to +1.03, lambda ~0). **No dependence detected.** In units of
+  the score's own standard deviation (0.683) the interval is −1.56 to +1.51 per log10 lifespan, and lifespan
+  spans 1.5 log10 units here, so **only a large effect is excluded** — which the entry said in advance would
+  be the limit at this sample size.
+- *Negative controls, and a warning read from them:* against the **cytochrome b** series four unrelated
+  groups slope negative, the cytosolic controls most strongly (−1.43, p = 0.0012), and those touch nothing
+  mitochondrial. The entry's rule anticipated a control matching the primary; this is that warning from the
+  other side. It is **not** claimed — 12 uncorrected control tests — but it says the cytochrome b rate series
+  carries something lifespan-related that any score built on it inherits, and it is recorded rather than
+  dropped.
+- *Unpredicted and worth noting:* Pagel's lambda is estimated at essentially zero for every score but one,
+  so these coupling scores carry almost no phylogenetic signal.
+- *A defect met:* the first run died in Bio.Phylo because `mitoport align` writes the topology with
+  underscores while the dated tree and `composition.tsv` use hyphens, so the join matched nothing and every
+  tip was pruned. Fixed in `518ba6c`, which also refuses to continue on a near-empty join rather than
+  reporting a regression over a handful of species; the regression test was run against the unfixed code
+  and fails there.
+**Reading.** The strength of complex IV's mito-nuclear coupling does not change with lifespan in these 49
+mammals, and the estimate is close to exactly zero rather than merely short of a threshold. This answers
+RM11's open item for complex IV. It does not answer it for complexes I, III and V, and it reads only the
+terminal branches, which is where the design is weakest.

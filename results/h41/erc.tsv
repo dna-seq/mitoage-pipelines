@@ -1,0 +1,55 @@
+group	gene	B_complex_IV	B_complex_III
+complex IV nuclear	COX4I1	0.218	-0.142
+complex IV nuclear	COX5A	-0.114	-0.134
+complex IV nuclear	COX5B	0.237	-0.251
+complex IV nuclear	COX6A1	0.147	-0.165
+complex IV nuclear	COX6B1	0.110	-0.136
+complex IV nuclear	COX6C	-0.037	-0.291
+complex IV nuclear	COX7A2	0.145	-0.128
+complex IV nuclear	COX7B	0.040	-0.280
+complex IV nuclear	COX7C	0.169	-0.085
+complex IV nuclear	COX8A	0.110	0.003
+complex IV nuclear	NDUFA4	0.090	-0.095
+complex III nuclear	UQCRC1	-0.021	-0.101
+complex III nuclear	UQCRC2	-0.035	-0.060
+complex III nuclear	CYC1	0.081	-0.040
+complex III nuclear	UQCRFS1	0.065	0.045
+complex III nuclear	UQCRB	-0.125	-0.262
+complex III nuclear	UQCRQ	-0.078	-0.162
+complex III nuclear	UQCRH	0.020	-0.226
+complex III nuclear	UQCR10	-0.038	0.009
+complex III nuclear	UQCR11	0.113	-0.021
+cytochrome c	CYCS	0.083	-0.007
+complex II (no mt subunit)	SDHA	-0.053	-0.126
+complex II (no mt subunit)	SDHB	0.010	-0.166
+complex II (no mt subunit)	SDHD	-0.102	-0.152
+matrix, not respiratory	CS	-0.063	-0.111
+matrix, not respiratory	MDH2	0.054	-0.132
+matrix, not respiratory	SOD2	0.053	-0.198
+matrix, not respiratory	HSPD1	-0.153	-0.179
+matrix, not respiratory	ACO2	0.041	0.001
+matrix, not respiratory	IDH2	-0.028	-0.370
+matrix, not respiratory	FH	0.054	-0.054
+cytosolic control	CA2	-0.215	0.011
+cytosolic control	CFL1	0.032	0.087
+cytosolic control	CRYAB	-0.141	-0.046
+cytosolic control	CSTB	-0.074	-0.077
+cytosolic control	FABP3	0.112	-0.145
+cytosolic control	FKBP1A	-0.125	-0.046
+cytosolic control	GAPDH	-0.024	-0.134
+cytosolic control	HSPB1	-0.045	-0.179
+cytosolic control	LGALS1	-0.056	-0.077
+cytosolic control	MB	0.059	-0.154
+cytosolic control	PEBP1	-0.050	-0.121
+cytosolic control	PFN1	0.036	0.020
+cytosolic control	PGAM1	-0.027	0.159
+cytosolic control	PGK1	-0.021	0.028
+cytosolic control	PPIA	-0.158	0.024
+cytosolic control	PRDX1	0.068	-0.081
+cytosolic control	PRDX2	0.021	-0.140
+cytosolic control	RBP4	0.042	-0.080
+cytosolic control	SOD1	-0.169	-0.093
+cytosolic control	TPI1	0.002	-0.074
+cytosolic control	TPT1	0.010	0.047
+cytosolic control	TTR	0.114	-0.133
+cytosolic control	TXN	0.011	-0.249
