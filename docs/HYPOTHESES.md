@@ -4068,3 +4068,59 @@ half empty; a tolerance finer than the tool's own run-to-run reproducibility, me
 IQ-TREE fits). Repaired after the primary was already visible in the same log, which **amendment 4 states in
 those words** — read it before trusting the controls. This closes RM12: with step 4 answered and step 5
 answered, nothing of that item is left but PCOC and RERconverge, which were never started.
+
+## H41. Does the mito-nuclear coupling of complex IV depend on lifespan? (RM11's open item)
+
+**Question.** The maintainer's idea of 2026-11-13 was "to see how interactions between mitgenes and nuclear
+genes differ in organisms to search for longevity connections", and on 2026-12-04 he answered "Do all" to a
+list whose third item was this. H5 established the coupling itself — complex IV's eleven nuclear subunits
+follow the mitochondrial COX genes, and the cytosolic controls do not — and H9 asked whether *mismatch* at
+the contact residues follows lifespan. What has never been asked is whether the **strength of the coupling**
+itself differs between long-lived and short-lived species. This entry asks that and nothing else.
+
+**Fixed before any code was written.** Committed before the implementation, as H26's entry was.
+
+- *The quantity, and why it is a decomposition rather than a new measure.* `mitoport erc` reports, per
+  nuclear protein p and complex cx, the Spearman correlation over branches between p's relative rate and
+  cx's mitochondrial relative rate. Spearman is Pearson on ranks, so that correlation is **exactly** the mean
+  over the used branches of the product of the two standardised ranks. The per-branch term
+
+      c(p, s) = zr[rel_p](s) · zr[mtrel_cx](s)
+
+  is therefore that branch's own contribution to the number H5 reported, not a quantity invented here.
+  Ranks and standardisation are taken over the same branch set `erc` uses (its `ok` mask, which drops the
+  shortest tenth of branches), so the mean of c over those branches reproduces `erc.tsv` to rounding; the
+  implementation must assert this against `erc.tsv` and fail if it does not hold.
+- *The per-species score.* For a species s with a terminal branch, C_cx(s) is the **median** of c(p, s) over
+  the nuclear subunits of complex cx. Median and not mean: H5's rerun after the ortholog-folder fix moved
+  108 of 162 per-protein correlations, one from +0.026 to −0.249, so single proteins have heavy tails.
+- *Species.* Those of H5's chain as rerun with the ortholog-folder fix of 2026-11-28 (anchor `first`,
+  unchanged), that also have a lifespan of high or acceptable quality in H1's default dataset, an adult mass
+  and a tip in the dated tree. Expected about 56; the number that actually results is reported, not this one.
+- *Primary test.* Phylogenetic regression of C_IV(s) on log10 maximum lifespan **and** log10 adult mass,
+  Pagel's lambda estimated, on the dated tree pruned to those species (`longevity/pgls.py`). The primary
+  readout is the lifespan slope with mass in the model. One test; no correction is needed and none is applied.
+- *Positive control, and nothing is read if it fails.* Across species, C_IV must exceed C_control, the same
+  score built from the cytosolic control proteins, by a Wilcoxon signed-rank test at p < 0.05 in the
+  direction H5 found. This is H5's own result re-expressed per species. If it fails, the decomposition does
+  not carry the signal into the terminal branches and the lifespan slope stands on nothing; the entry then
+  reports the failure and reads no lifespan number, as H3's two-step entry did when its control failed.
+- *Negative controls, reported beside the primary and not corrected.* The same regression on C_II (complex
+  II has no mitochondrial subunit) and on C_control. **If either shows the same lifespan slope as complex IV,
+  the complex IV result is not specific to the mito-nuclear coupling and is said not to be, whatever its p.**
+  Complex III is reported too, where H5 finds no coupling against cytochrome b.
+- *Predicted.* No direction is predicted. The published literature gives a reason for either sign — better
+  co-adaptation in long-lived lineages, or relaxed selection in their smaller populations — and H26 already
+  found selection *relaxed* where long life arose, which is the opposite of the protective reading. Fixing a
+  direction here would be post-hoc.
+- *Reading.* Control failed: "not assessed", with the control's number. Control passed and the lifespan slope
+  has p < 0.05 and the negative controls do not: "the coupling of complex IV changes with lifespan", with the
+  sign and the slope. Control passed and p ≥ 0.05: "no dependence detected", **with the 95% interval, so the
+  effect size the data excludes is stated rather than left as a bare negative.**
+- *Known weaknesses, said in advance.* (1) About 56 species: this test is underpowered for anything but a
+  large effect, which is why the interval is part of the reading. (2) A terminal branch averages its rate
+  over the whole branch while the lifespan is today's — the same objection that sank H3's two-step test, and
+  it applies here unchanged. (3) Only terminal branches carry a lifespan, so the internal branches that
+  contribute most of H5's correlation are not read at all. (4) Lifespan and mass correlate strongly; mass is
+  in the model, and the lifespan-alone slope is reported but is not the readout. (5) One lifespan and one
+  adult mass per species.
