@@ -1005,6 +1005,20 @@ def mitoport_erc(
     erc.main(genes, bl_dir, out)
 
 
+@mitoport_app.command("coupling-lifespan")
+def mitoport_coupling_lifespan(
+    genes: GenesFile = paths.MITOPORT_GENES, bl_dir: BlDir = paths.MITOPORT_BL,
+    erc_file: Annotated[Path, typer.Option("--erc", help="erc.tsv of the same run, which the decomposition is checked against")] = paths.MITOPORT_OUT / "erc.tsv",
+    composition: Composition = COMPOSITION,
+    tree: Annotated[Path, typer.Option("--tree", help="the dated species tree, from `longevity dated-tree`")] = paths.DATED_TREE,
+    quality: Annotated[Optional[Path], typer.Option("--quality", help="species whose lifespan record is of high or acceptable quality")] = paths.QUALITY_OK,
+    out: Annotated[Path, typer.Option("--out", help="the table to write")] = paths.MITOPORT_OUT / "coupling_lifespan.tsv",
+) -> None:
+    """H41: each species' contribution to H5's coupling, against its lifespan and body mass."""
+    from .mitoport import coupling_lifespan
+    coupling_lifespan.main(genes, bl_dir, erc_file, composition, tree, out, quality)
+
+
 @mitoport_app.command("coembed")
 def mitoport_coembed(
     embeddings: Annotated[Path, typer.Option(help="folder with <set>-esm2_650m.index.parquet and .mean.npy, from `download prepared --topic embeddings`")] = paths.EMBEDDINGS,
