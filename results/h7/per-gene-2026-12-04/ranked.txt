@@ -1,0 +1,19 @@
+655 tests, 14 genes, classes ['Actinopterygii', 'Aves', 'Mammalia', 'Reptilia', 'all'], norms ['dN_raw', 'dNdS', 'dS_mass_adj', 'dS_per_myr', 'dS_raw']
+
+nominal p < 0.05: 32 of 655 rows (4.9%; chance gives 5%)
+
+  gene  hits  of  pos  neg   best_p   best_q                      classes                         norms
+   ND6     7  50    0    7 0.000614 0.008600  Actinopterygii,Mammalia,all     dN_raw,dS_mass_adj,dS_raw
+   ND4     6  49    1    5 0.007040 0.098556 Actinopterygii,Aves,Mammalia dN_raw,dNdS,dS_per_myr,dS_raw
+  CYTB     3  45    0    3 0.000638 0.008936          Actinopterygii,Aves             dN_raw,dS_per_myr
+   ND5     3  45    3    0 0.000751 0.010515                     Mammalia dS_mass_adj,dS_per_myr,dS_raw
+  ND4L     3  45    0    3 0.018072 0.191870            Aves,Mammalia,all                        dN_raw
+   ND2     2  50    0    2 0.002603 0.036449                     Mammalia                   dN_raw,dNdS
+   ND3     2  45    0    2 0.008615 0.120620                     Reptilia            dS_mass_adj,dS_raw
+CONCAT     2  45    2    0 0.022156 0.155090                     Mammalia            dS_mass_adj,dS_raw
+  COX2     1  49    1    0 0.016533 0.209850                     Mammalia                        dN_raw
+  COX3     1  50    0    1 0.026056 0.191870                          all                        dN_raw
+  ATP8     1  46    1    0 0.039479 0.434530                     Reptilia                          dNdS
+   ND1     1  45    0    1 0.043685 0.307920                          all                          dNdS
+
+Genes never named at nominal p < 0.05: ATP6, COX1
