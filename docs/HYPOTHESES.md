@@ -4154,3 +4154,67 @@ null.**
 mammals, and the estimate is close to exactly zero rather than merely short of a threshold. This answers
 RM11's open item for complex IV. It does not answer it for complexes I, III and V, and it reads only the
 terminal branches, which is where the design is weakest.
+
+## H42. Does cytochrome b's own evolutionary rate track lifespan? (H41's control anomaly, chased)
+
+**Question.** H41 reported, and did not claim, an anomaly in its negative controls: against the "mt III"
+series, four unrelated nuclear protein groups all slope negative with lifespan — the cytosolic controls
+most strongly of all (−1.43, p 0.0012), then cytochrome c (−1.81, p 0.0060), complex III nuclear (−1.13,
+p 0.040) and complex II (−1.17, p 0.089). The cytosolic controls touch nothing mitochondrial, so this
+cannot be mito-nuclear coupling. Complex III's only mitochondrial subunit is cytochrome b, so **every one
+of those four scores is built on the same factor**: CYTB's rate relative to the mitochondrial mean. That
+factor has never been regressed on lifespan by itself. The maintainer asked why not on 2026-12-05. This
+entry asks exactly that and nothing else; it is a test of one quantity, not of a coupling.
+
+**Fixed before any code was written.** Committed before the implementation, as H41's entry was.
+
+- *The quantity.* For each species s with a terminal branch, r(s) = log10( M[MT-CYTB](s) / mtmean(s) ),
+  where M is `erc`'s branch matrix (each gene's branch lengths divided by that gene's own mean over
+  branches) and mtmean is the row mean over the 13 mitochondrial genes. This is **the shared factor of
+  H41's four control scores**, taken on its own, not a new measure: H41's `zmt` for complex III is the
+  standardised rank of exactly this ratio. It is reported on the same branch set `erc` uses (its `ok` mask).
+- *Why the ratio and not the raw rate.* The anomaly is in the ratio, so the ratio is what is tested. CYTB
+  relative to the **nuclear** background, log10( M[MT-CYTB] / bg ), is reported beside it as the plainer
+  "is cytochrome b evolving fast in this lineage" measure, and is not the primary.
+- *A constraint that makes the question sharp.* The 13 ratios g/mtmean average to exactly 1 on every
+  branch by construction. **The 13 genes therefore cannot all slope the same way with lifespan**: a
+  negative slope in one forces compensating positive slopes elsewhere. So "CYTB slopes negative" is only a
+  statement about cytochrome b if the other twelve do not, and the entry must say where the compensating
+  positives sit.
+- *Species.* The terminal branches of H41's matrix (branch lengths from Slurm job 6732850 at `2036c22`,
+  reused, not recomputed) that also have a lifespan of high or acceptable quality in H1's default dataset,
+  an adult mass and a tip in the dated tree. H41 read 49; the number that actually results is reported.
+- *Primary test.* Phylogenetic regression of r on log10 maximum lifespan **and** log10 adult mass, Pagel's
+  lambda estimated, on the dated tree (`longevity/pgls.py`). The lifespan slope with mass in the model is
+  the readout. **One test on CYTB**; no correction is applied to it and none is needed.
+- *Positive control, and nothing is read if it fails.* The overall mitochondrial rate relative to the
+  nuclear background, log10( mtmean / bg ), must slope **negative with log10 adult mass** at p < 0.05.
+  That is the best-established rate–life-history relationship in mammalian mtDNA (larger, slower-breeding
+  mammals have slower mitochondrial substitution rates), and it is deliberately stated against **mass**,
+  not lifespan: a control drawn from the very lifespan relationship under test would check the data
+  against itself. If this measurement cannot reproduce a known effect on these terminal branches, it
+  cannot be trusted on CYTB, and no lifespan number is read — the entry reports the failure, as H3's
+  two-step entry did.
+- *Negative control panel.* The same primary regression for each of the other twelve mitochondrial genes'
+  log10( g / mtmean ). These twelve are a panel, reported together with Benjamini–Hochberg q-values over
+  all thirteen. **If several of them show the same sign and significance as CYTB, the result is a general
+  mitochondrial rate effect and is said not to be about cytochrome b, whatever CYTB's own p.**
+- *A second reading of the same data, reported beside the primary.* mtmean's leave-one-out form, which
+  drops CYTB from its own denominator, removes the mechanical shrinkage by which CYTB supplies about a
+  thirteenth of what it is divided by. That shrinkage biases toward the null, not toward a finding, so the
+  primary stays on the series as H41 actually built it; the leave-one-out slope is reported for honesty.
+- *Predicted.* No direction is predicted for CYTB. The anomaly's sign does not translate into a predicted
+  sign here: H41's scores are means of products of standardised ranks, and a slope in such a product does
+  not fix the slope of either factor. Fixing a direction now would be post-hoc.
+- *Reading.* Control failed: "not assessed", with the control's number. Control passed, CYTB p < 0.05 and
+  the twelve-gene panel does not carry the same sign and significance: "cytochrome b's relative rate tracks
+  lifespan", with sign, slope and the compensating genes named. Control passed, CYTB p < 0.05 but several
+  other mitochondrial genes do too: "a general mitochondrial rate effect, not cytochrome b". Control
+  passed, p ≥ 0.05: "no dependence detected", **with the 95% interval**, and H41's control anomaly is then
+  not explained by this route and is said to remain open.
+- *Known weaknesses, said in advance.* (1) About 49 species; underpowered for anything but a large effect,
+  which is why the interval is part of the reading. (2) A terminal branch averages its rate over the whole
+  branch while the lifespan is today's — the objection that sank H3's two-step test, unchanged here.
+  (3) Lifespan and mass correlate strongly; mass is in the model. (4) One lifespan and one adult mass per
+  species. (5) This explains H41's anomaly only if the factor's own slope is what drives the product's; a
+  null here leaves the anomaly where it was.
