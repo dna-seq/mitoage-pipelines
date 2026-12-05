@@ -1019,6 +1019,20 @@ def mitoport_coupling_lifespan(
     coupling_lifespan.main(genes, bl_dir, erc_file, composition, tree, out, quality)
 
 
+@mitoport_app.command("cytb-lifespan")
+def mitoport_cytb_lifespan(
+    genes: GenesFile = paths.MITOPORT_GENES, bl_dir: BlDir = paths.MITOPORT_BL,
+    erc_file: Annotated[Path, typer.Option("--erc", help="erc.tsv of the same run, read for provenance: it proves this is the matrix H5 and H41 read")] = paths.MITOPORT_OUT / "erc.tsv",
+    composition: Composition = COMPOSITION,
+    tree: Annotated[Path, typer.Option("--tree", help="the dated species tree, from `longevity dated-tree`")] = paths.DATED_TREE,
+    quality: Annotated[Optional[Path], typer.Option("--quality", help="species whose lifespan record is of high or acceptable quality")] = paths.QUALITY_OK,
+    out: Annotated[Path, typer.Option("--out", help="the table to write")] = paths.MITOPORT_OUT / "cytb_lifespan.tsv",
+) -> None:
+    """H42: cytochrome b's own relative rate against lifespan, with the other twelve mt genes as a panel."""
+    from .mitoport import cytb_lifespan
+    cytb_lifespan.main(genes, bl_dir, erc_file, composition, tree, out, quality)
+
+
 @mitoport_app.command("coembed")
 def mitoport_coembed(
     embeddings: Annotated[Path, typer.Option(help="folder with <set>-esm2_650m.index.parquet and .mean.npy, from `download prepared --topic embeddings`")] = paths.EMBEDDINGS,
