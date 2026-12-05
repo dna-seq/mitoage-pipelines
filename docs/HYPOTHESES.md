@@ -4218,3 +4218,24 @@ entry asks exactly that and nothing else; it is a test of one quantity, not of a
   (3) Lifespan and mass correlate strongly; mass is in the model. (4) One lifespan and one adult mass per
   species. (5) This explains H41's anomaly only if the factor's own slope is what drives the product's; a
   null here leaves the anomaly where it was.
+**Result** (2026-12-05; branch lengths reused from Slurm job 6732850 at `2036c22`, readout at `e9af342` on
+the login node; tables and the full reading in `results/h42/`). **The positive control fails, so no
+lifespan number is read.**
+- *Provenance:* the same decomposition check H41 runs, against the same `erc.tsv` — 108 correlations,
+  largest difference 0.0005. The compositional constraint holds to 4.4e-16, so the panel is what the entry
+  says it is.
+- *Positive control:* mt mean against the nuclear background slopes **+0.035 per log10 adult mass, p =
+  0.60**, over 49 species. The effect the control required is not merely in the wrong direction, it is
+  absent. The measurement cannot see the best-established rate–life-history relationship in mammalian
+  mtDNA, so it cannot be trusted on cytochrome b, and by this entry's rule nothing is read.
+- *Said so the rule is not mistaken for suppression:* **not one of the thirteen mitochondrial genes reaches
+  p < 0.05 on lifespan**, cytochrome b included (+0.48, p = 0.42), and every BH q over the panel is ≥ 0.77.
+  Had the control passed, this would have read "no dependence detected" with its interval.
+- *Why, as a guess and not a finding:* the mtDNA rate–life-history effect lives mainly at synonymous sites,
+  where it reflects the mutation rate. These are amino-acid branch lengths on terminal branches of a
+  56-species tree, where selection dominates. The control may have been the wrong control for this data —
+  which is a reason to re-register against a codon model's dS (H3 and H7 already fit per-branch codon
+  models), not to re-read this primary.
+**Reading.** Not assessed. **H41's control anomaly is not explained** and stands where H41 left it:
+recorded, uncorrected over 12 tests, not claimed. The direct test of its shared factor was run, as the
+maintainer asked, and this data cannot answer it.
