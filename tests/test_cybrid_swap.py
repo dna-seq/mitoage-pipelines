@@ -2,6 +2,8 @@
 restoration is, the candidate rule, the sums and the correlation) on frames small enough to count by hand and on the
 real alignments and structures where they are installed; and, with the model's code (`uv sync --group stab`), that the
 batched reading equals the repository's own `folding_ddG`."""
+import importlib.util
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -404,6 +406,9 @@ def helix_domain():
 
 
 class TestModel:
+    # torch is an optional dependency and is absent from a plain `uv sync`; without this the test failed
+    # rather than skipped on every machine that had not installed it (see test_partners.py).
+    @pytest.mark.skipif(importlib.util.find_spec("torch") is None, reason="needs torch")
     def test_the_batched_reading_equals_the_repositorys_own_folding_ddG_sample_for_sample(self):
         import torch
         model = small_model()

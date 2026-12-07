@@ -101,3 +101,25 @@ def test_holm_over_two_primaries_matches_the_closed_form():
     assert got[0] == pytest.approx(0.02)
     assert got[1] == pytest.approx(0.30)
     assert len(got) == 2
+
+
+def test_mt_of_complex_agrees_with_the_structure_registry():
+    """Two independently written sources for the same fact must agree.
+
+    `genes.MT_OF_COMPLEX` was written by hand against `genes.MT_GENES`, naming the genes as the rate matrix
+    carries them (an `MT-` prefix). `mitoport.complexes` names the same subunits from the solved structures,
+    keyed by their chain in the PDB entry (5XTD for complex I, 8H9S for complex V). Neither is derived from
+    the other, so this comparison is a real check rather than a tautology, and it is what catches a subunit
+    added to one list and forgotten in the other.
+    """
+    from mitoage_pipelines.mitoport import complexes
+    for cx, names in gene_lists.MT_OF_COMPLEX.items():
+        want = {f"MT-{g}" for g in complexes.get(cx).mt}
+        assert set(names) == want, f"complex {cx}: genes.py has {sorted(names)}, the structures give {sorted(want)}"
+
+
+def test_the_nuclear_sets_are_the_ones_the_structure_registry_scores():
+    """The same for the nuclear side: H43 scores exactly the subunits the solved complexes contain."""
+    from mitoage_pipelines.mitoport import complexes
+    for cx in COMPLEXES:
+        assert list(complexes.get(cx).nuclear) == list(gene_lists.groups_with_complexes_i_and_v()[NUCLEAR_OF[cx]])

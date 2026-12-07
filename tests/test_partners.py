@@ -17,6 +17,12 @@ CIF = paths.PDB / "5Z62.cif"
 needs_sites = pytest.mark.skipif(not (WORK / "control_pairs.tsv").is_file(), reason="needs `mitoport contacts` and `mitoport burial`")
 needs_partners = pytest.mark.skipif(not (ALN / "COX4I1.afa").is_file(),
                                     reason="needs the vertebrate partner alignments (`mitoport iface-align` on partners/sel)")
+# The traits come from `longevity composition`, whose output is generated and not committed. Without it the
+# `birds` fixture raised FileNotFoundError at setup, so three tests reported as errors on every clone that
+# had not run the pipeline. An absent generated input is a skip, not a failure: a suite that is permanently
+# red is one nobody reads, and a real regression hides in the noise.
+needs_composition = pytest.mark.skipif(not (paths.LONGEVITY_OUT / "composition.tsv").is_file(),
+                                       reason="needs `mitoage longevity composition`")
 
 
 @pytest.fixture(scope="module")
@@ -96,6 +102,7 @@ def birds(built):
 
 @needs_sites
 @needs_partners
+@needs_composition
 class TestDiscordance:
 
     def test_discordance_by_hand(self, built, birds):
