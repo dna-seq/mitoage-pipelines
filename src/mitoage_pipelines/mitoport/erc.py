@@ -31,10 +31,22 @@ def branches(path):
     return out
 
 
-def main(genes_file: Path, bl_dir: Path, out: Path) -> None:
-    """`out` is the table to write."""
+def main(genes_file: Path, bl_dir: Path, out: Path, groups: dict[str, list[str]] | None = None) -> None:
+    """`out` is the table to write.
+
+    `groups` defaults to `genes.GROUPS`, which is what H5 published on. A caller whose matrix carries
+    further nuclear groups must pass them, because the control group below is *every nuclear gene in no
+    group*: a group left out does not merely go unreported, its proteins become part of the background
+    every other gene is measured against.
+
+    Job 6757014 is why this is a parameter. Its matrix carried the 52 complex I and V subunits, this step
+    ran with the default groups and swept all of them into the cytosolic control, and the readout — which
+    had been fixed to exclude them — then could not reproduce the correlations in this table. The
+    decomposition check caught it and refused to write a score, which is the check doing its job; but the
+    contradiction belonged here, one step earlier.
+    """
     out.parent.mkdir(parents=True, exist_ok=True)
-    GROUPS = {k: list(v) for k, v in gene_lists.GROUPS.items()}
+    GROUPS = {k: list(v) for k, v in (groups or gene_lists.GROUPS).items()}
     genes = genes_file.read_text().split()
     known = {g for v in GROUPS.values() for g in v}
     GROUPS["cytosolic control"] = [g for g in genes if not g.startswith("MT-") and g not in known]
@@ -65,7 +77,7 @@ def main(genes_file: Path, bl_dir: Path, out: Path) -> None:
         d = res[res.group == grp]
         if d.empty: continue
         line = f"{grp:28s} n={len(d):2d}"
-        for col in ["B_complex_IV", "B_complex_III"]:
+        for col in [f"B_complex_{cx}" for cx in MTC]:
             p = stats.mannwhitneyu(d[col], c[col], alternative="two-sided")[1] if grp != "cytosolic control" and len(d) > 1 else float("nan")
             line += f"  {col} {d[col].median():+.2f} (p {p:.2g})"
         print(line)

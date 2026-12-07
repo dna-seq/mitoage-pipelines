@@ -123,3 +123,30 @@ def test_the_nuclear_sets_are_the_ones_the_structure_registry_scores():
     from mitoage_pipelines.mitoport import complexes
     for cx in COMPLEXES:
         assert list(complexes.get(cx).nuclear) == list(gene_lists.groups_with_complexes_i_and_v()[NUCLEAR_OF[cx]])
+
+
+def test_erc_default_groups_sweep_the_subunits_under_test_into_the_control():
+    """Why the whole chain must agree on the group set, pinned as the behaviour job 6757014 hit.
+
+    `erc` and `rate_matrix` both build the cytosolic control as every nuclear gene in no group. With the
+    default groups, which name neither complex I nor V, all 52 subunits under test land in the control and
+    become part of the background every gene is divided by. The readout excludes them, so the two disagree
+    and the decomposition check refuses the score. The fix is that both take the same groups, not that the
+    check is loosened.
+    """
+    matrix_genes = (list(gene_lists.CYTOSOLIC_CONTROLS) + list(gene_lists.COMPLEX_I_NUCLEAR)
+                    + list(gene_lists.COMPLEX_V_NUCLEAR) + ["MT-ND1", "MT-ATP6"])
+    def control_for(groups):
+        known = {g for v in groups.values() for g in v}
+        return [g for g in matrix_genes if not g.startswith("MT-") and g not in known]
+
+    dirty = control_for({k: list(v) for k, v in gene_lists.GROUPS.items()})
+    clean = control_for(gene_lists.groups_with_complexes_i_and_v())
+
+    under_test = set(gene_lists.COMPLEX_I_NUCLEAR) | set(gene_lists.COMPLEX_V_NUCLEAR)
+    assert len(set(dirty) & under_test) == 52, "the default groups must be shown to contaminate the control"
+    assert not (set(clean) & under_test), "the extended groups must leave the control clean"
+    assert set(clean) == set(gene_lists.CYTOSOLIC_CONTROLS)
+    # and the guard in complexes_lifespan is what stands between the dirty case and a published number
+    with pytest.raises(ValueError, match="under test are in the"):
+        check_control_is_clean(gene_lists.groups_with_complexes_i_and_v(), dirty)

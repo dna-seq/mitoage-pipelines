@@ -172,10 +172,15 @@ def regress(scores: pd.DataFrame, traits: pd.DataFrame, tree_file: Path, column:
 
 
 def main(genes_file: Path, bl_dir: Path, erc_file: Path, composition: Path, tree_file: Path,
-         out: Path, quality_file: Path | None = None) -> None:
-    """`out` is the table to write."""
+         out: Path, quality_file: Path | None = None, groups: dict[str, list[str]] | None = None) -> None:
+    """`out` is the table to write.
+
+    `groups` must be the same set `mitoport erc` wrote `erc_file` with, or the decomposition check below
+    fails: the two would be measuring every gene against a different background. It defaults, as that step
+    does, to what H5 and H41 published on.
+    """
     out.parent.mkdir(parents=True, exist_ok=True)
-    frame, used = contributions(genes_file, bl_dir)
+    frame, used = contributions(genes_file, bl_dir, groups)
     check_decomposition(frame, erc_file)
     scores = species_scores(frame, used)
     print(f"{len(scores)} species have a terminal branch in the matrix")

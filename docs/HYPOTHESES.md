@@ -4278,6 +4278,16 @@ and nothing else.
   NDUF" genes, counted by a filename glob that swept in **NDUFA4**, which `genes.py` assigns to
   `COMPLEX_IV_NUCLEAR` — it is a complex IV subunit despite its name. Complex I's set is 37. The corrected
   coverage is slightly better than first stated, and NDUFA4 stays with complex IV, where H41 already read it.
+  *The estimate above was wrong, and the measured number is smaller* (job 6757014, 2026-12-07). `mitoport
+  align` keeps the species present in **every** gene it retains, not the species well covered gene by gene,
+  so adding 52 genes tightened the intersection: **46** species in the matrix, 44 with a terminal branch,
+  **43** with a usable lifespan, a mass and a tip — against the 56 and 49 this bullet predicted. The
+  per-gene coverage measured before the run was real but was the wrong measure of what `align` does, and
+  the earlier strict all-gene intersection, rejected then as too pessimistic, was nearer the truth. **The
+  consequence is stated before any number is read: H43 does not run on H41's species set**, so H41's
+  published complex IV numbers are not a like-for-like comparison. The run therefore reads complex IV
+  again on this matrix, on the same species and the same control set, and that is the only complex IV
+  figure H43 compares against.
 - *Primary test.* For each of complexes I and V, phylogenetic regression of C_cx(s) on log10 maximum lifespan
   **and** log10 adult mass, Pagel's lambda estimated, on the dated tree pruned to those species
   (`longevity/pgls.py`). The lifespan slope with mass in the model is the readout.

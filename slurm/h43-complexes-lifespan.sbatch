@@ -58,14 +58,19 @@ $M mitoport align --sel "$P/sel" --mafft-dir "$P/mafft" --aln-dir "$P/aln" --top
 echo "genes in the matrix: $(wc -l < "$P/genes.txt"); species: $(wc -l < "$P/species.txt")"
 $M mitoport branch-lengths --aln-dir "$P/aln" --topology "$P/topology.nwk" --genes "$P/genes.txt" \
   --bl-dir "$P/bl" --threads "$SLURM_CPUS_PER_TASK" --seed 20261207
-$M mitoport erc --genes "$P/genes.txt" --bl-dir "$P/bl" --out "$P/erc.tsv"
+# --complexes-i-and-v on every step that reads the matrix, or they disagree. Without it this step sweeps
+# the 52 subunits under test into the cytosolic control, and then the readout, which excludes them, cannot
+# reproduce this table: job 6757014 failed its decomposition check at 0.1708 for exactly that reason.
+$M mitoport erc --genes "$P/genes.txt" --bl-dir "$P/bl" --out "$P/erc.tsv" --complexes-i-and-v
 
-# H41's own readout on the wider matrix, as a control on the matrix itself: complex IV's numbers must not
-# move when the extra genes are present. They are a different cytosolic control set from H41's only if the
-# new subunits leaked into it, which `complexes-lifespan` refuses outright.
-echo "== H41's readout on the wider matrix (complex IV must not move)"
+# H41's own readout on the wider matrix, as a control on the matrix itself: complex IV's numbers are read
+# here on the same species and the same clean control set as complexes I and V, so the three are
+# comparable with each other. They are NOT comparable with H41's published numbers, which were read on a
+# different species set (49, against this run's smaller matrix) — that comparison is made in the writeup,
+# not by assuming the two runs measure the same thing.
+echo "== H41's readout on the wider matrix (complex IV, same species and control set as I and V)"
 $M mitoport coupling-lifespan --genes "$P/genes.txt" --bl-dir "$P/bl" --erc "$P/erc.tsv" \
-  --out "$P/coupling_lifespan_wide.tsv"
+  --out "$P/coupling_lifespan_wide.tsv" --complexes-i-and-v
 
 echo "== H43"
 $M mitoport complexes-lifespan --genes "$P/genes.txt" --bl-dir "$P/bl" --erc "$P/erc.tsv" \

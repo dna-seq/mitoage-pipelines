@@ -999,10 +999,12 @@ def mitoport_synthetases(
 def mitoport_erc(
     genes: GenesFile = paths.MITOPORT_GENES, bl_dir: BlDir = paths.MITOPORT_BL,
     out: Annotated[Path, typer.Option("--out", help="the table to write")] = paths.MITOPORT_OUT / "erc.tsv",
+    wide: Annotated[bool, typer.Option("--complexes-i-and-v/--no-complexes-i-and-v", help="score complexes I and V as their own groups instead of letting their 52 subunits fall into the cytosolic control; the whole chain (erc and the readouts) must agree on this")] = False,
 ) -> None:
     """Rate covariation between nuclear subunits and mitochondrial genes, against control proteins."""
+    from . import genes as gene_lists
     from .mitoport import erc
-    erc.main(genes, bl_dir, out)
+    erc.main(genes, bl_dir, out, gene_lists.groups_with_complexes_i_and_v() if wide else None)
 
 
 @mitoport_app.command("coupling-lifespan")
@@ -1013,10 +1015,13 @@ def mitoport_coupling_lifespan(
     tree: Annotated[Path, typer.Option("--tree", help="the dated species tree, from `longevity dated-tree`")] = paths.DATED_TREE,
     quality: Annotated[Optional[Path], typer.Option("--quality", help="species whose lifespan record is of high or acceptable quality")] = paths.QUALITY_OK,
     out: Annotated[Path, typer.Option("--out", help="the table to write")] = paths.MITOPORT_OUT / "coupling_lifespan.tsv",
+    wide: Annotated[bool, typer.Option("--complexes-i-and-v/--no-complexes-i-and-v", help="score complexes I and V as their own groups instead of letting their 52 subunits fall into the cytosolic control; the whole chain (erc and the readouts) must agree on this")] = False,
 ) -> None:
     """H41: each species' contribution to H5's coupling, against its lifespan and body mass."""
+    from . import genes as gene_lists
     from .mitoport import coupling_lifespan
-    coupling_lifespan.main(genes, bl_dir, erc_file, composition, tree, out, quality)
+    coupling_lifespan.main(genes, bl_dir, erc_file, composition, tree, out, quality,
+                           gene_lists.groups_with_complexes_i_and_v() if wide else None)
 
 
 @mitoport_app.command("complexes-lifespan")
