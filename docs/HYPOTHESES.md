@@ -4323,3 +4323,37 @@ and nothing else.
   per species. (6) Complex V's two-gene mitochondrial series is near the single-gene condition under which
   H41's anomaly appeared, and H42 showed that this data cannot reproduce the known rate–life-history effect
   on terminal branches at all; a complex V anomaly would therefore be expected rather than informative.
+**Result** (2026-12-07; alignments and branch lengths from Slurm job 6757014 at `3b4863b`, `erc` and both
+readouts rerun at `7f4d5a6` on the login node; tables and the full reading in `results/h43/`). **Both
+positive controls fail, so no lifespan number is read for either complex.**
+- *Provenance:* the decomposition check passed at 202 correlations, largest difference 0.0005. The control
+  group was asserted clean of the 52 proteins under test, as the entry requires.
+- *Positive controls:* complex I p = 0.2862 (medians +0.0914 against +0.0352, the right direction but not
+  significant); complex V p = 0.5799 (medians −0.0352 against −0.0070, **below** its controls). By this
+  entry's rule, **not assessed** for both, and no lifespan number is read.
+- *Why this is the matrix and not the complexes:* the same run read complex IV again on the same species
+  and the same control set, and **its control fails too**, p = 0.1839, where H41 passed it at p = 0.0021.
+  The design's own positive control does not hold on this matrix for the complex it was built on. The
+  cause is the species loss recorded in the *Species* bullet: 46 species against 56, 41 terminal branches
+  against 50, 21 cytosolic controls against 30.
+- *Said so the rule is not mistaken for suppression:* both primaries were null anyway — complex I −0.280,
+  p = 0.544; complex V +0.414, p = 0.490; Holm 0.980 for each. Among the uncorrected negative controls,
+  cytochrome c against the complex I series gives +2.096 at p = 0.00042, which is a control anomaly of the
+  same family as H41's and is **not** claimed, read or corrected for, since the entry reads nothing here.
+- *What is real, and is not a lifespan result:* at the branch level, over 80 branches rather than 41
+  terminal ones, complex I's nuclear subunits do follow their own mitochondrial genes — median +0.12
+  against the cytosolic controls, p = 0.0032 — while complex V gives −0.03 and complex IV +0.06 (p 0.19).
+  The coupling is there for complex I and does not survive the cut to the branches that carry a lifespan.
+  That is H41's third stated weakness, now measured rather than predicted.
+- *The run that failed first:* job 6757014 refused at the decomposition check (0.1708). `mitoport erc`
+  builds its cytosolic control as every nuclear gene in no group, the same trap this entry names on the
+  readout side, so `erc.tsv` carried all 52 subunits under test inside its background while the readout
+  excluded them. The guard worked and the fix belonged one step earlier; `erc` and `coupling-lifespan` now
+  take the group set too. That run's complex IV control read p = 0.0457 and **passed** — a number the
+  contamination produced, superseded here and recorded only because a bug that flips a control from pass
+  to fail is worth knowing about.
+**Reading.** Not assessed, both complexes. **RM11's complex-by-complex question is answered as far as this
+design can answer it**: complex IV null (H41), complex III uninterpretable (H41's anomaly, H42 unreadable),
+complexes I and V not assessable on a matrix wide enough to hold them. A per-complex matrix is the obvious
+next design and is **a new entry to register, not a re-read of this one** — complex IV's control failed
+here at 41 terminal branches and passed at 50, so nothing is known about where it recovers.

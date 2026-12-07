@@ -1,0 +1,102 @@
+group	gene	B_complex_IV	B_complex_III	B_complex_I	B_complex_V
+complex IV nuclear	COX4I1	0.210	-0.008	-0.156	0.157
+complex IV nuclear	COX5A	0.041	-0.050	0.085	-0.164
+complex IV nuclear	COX5B	0.034	-0.266	0.093	-0.038
+complex IV nuclear	COX6A1	0.138	-0.124	-0.092	0.010
+complex IV nuclear	COX6B1	0.116	-0.099	0.010	-0.090
+complex IV nuclear	COX6C	-0.111	-0.220	0.144	0.058
+complex IV nuclear	COX7A2	-0.054	-0.143	0.112	-0.036
+complex IV nuclear	COX7B	0.037	-0.250	0.068	0.058
+complex IV nuclear	COX7C	0.066	-0.016	-0.143	0.123
+complex IV nuclear	COX8A	0.057	0.071	-0.008	-0.014
+complex IV nuclear	NDUFA4	0.074	0.180	-0.175	0.124
+complex III nuclear	UQCRC1	-0.055	-0.124	0.172	-0.028
+complex III nuclear	UQCRC2	0.073	-0.201	0.102	-0.113
+complex III nuclear	CYC1	0.072	-0.068	-0.082	0.160
+complex III nuclear	UQCRFS1	0.011	-0.025	0.046	-0.048
+complex III nuclear	UQCRB	-0.183	-0.249	0.205	-0.047
+complex III nuclear	UQCRQ	-0.142	-0.015	0.183	-0.029
+complex III nuclear	UQCRH	-0.075	-0.071	0.092	-0.019
+complex III nuclear	UQCR10	-0.109	-0.116	0.095	-0.063
+complex III nuclear	UQCR11	0.040	-0.098	0.020	-0.019
+cytochrome c	CYCS	0.207	0.144	-0.225	0.076
+complex II (no mt subunit)	SDHA	0.109	-0.067	-0.100	0.175
+complex II (no mt subunit)	SDHB	-0.126	-0.180	0.138	0.015
+matrix, not respiratory	CS	-0.023	-0.141	-0.012	0.077
+matrix, not respiratory	MDH2	-0.000	-0.080	-0.057	0.215
+matrix, not respiratory	SOD2	0.189	-0.150	-0.017	-0.072
+matrix, not respiratory	HSPD1	0.065	-0.084	-0.087	0.102
+matrix, not respiratory	ACO2	0.078	0.073	-0.052	0.142
+matrix, not respiratory	IDH2	0.123	-0.134	-0.001	-0.078
+matrix, not respiratory	FH	0.038	0.078	0.022	-0.024
+complex I nuclear	NDUFV1	-0.002	-0.092	0.052	0.111
+complex I nuclear	NDUFV2	-0.243	-0.037	0.203	-0.001
+complex I nuclear	NDUFV3	-0.134	-0.083	0.178	0.002
+complex I nuclear	NDUFS1	-0.274	-0.109	0.319	0.095
+complex I nuclear	NDUFS2	0.027	0.033	0.028	-0.093
+complex I nuclear	NDUFS3	-0.042	-0.097	0.091	-0.119
+complex I nuclear	NDUFS4	0.002	-0.229	0.013	0.043
+complex I nuclear	NDUFS5	-0.178	-0.081	0.270	-0.190
+complex I nuclear	NDUFS6	0.083	-0.171	0.011	0.040
+complex I nuclear	NDUFS7	0.078	0.099	-0.096	0.052
+complex I nuclear	NDUFS8	-0.163	-0.270	0.135	0.114
+complex I nuclear	NDUFA1	0.016	0.026	0.083	-0.124
+complex I nuclear	NDUFA2	-0.179	0.123	0.155	0.081
+complex I nuclear	NDUFA3	-0.035	-0.062	0.158	-0.072
+complex I nuclear	NDUFA5	-0.052	-0.243	0.242	-0.147
+complex I nuclear	NDUFA6	0.183	-0.220	-0.139	0.177
+complex I nuclear	NDUFA7	0.215	-0.119	-0.119	-0.035
+complex I nuclear	NDUFA8	-0.002	-0.150	0.187	-0.159
+complex I nuclear	NDUFA9	-0.076	-0.123	0.183	-0.103
+complex I nuclear	NDUFA10	-0.159	0.208	0.073	0.033
+complex I nuclear	NDUFA12	-0.111	0.019	0.076	0.118
+complex I nuclear	NDUFA13	-0.222	-0.109	0.266	-0.022
+complex I nuclear	NDUFAB1	-0.069	-0.262	0.097	0.104
+complex I nuclear	NDUFB1	-0.079	-0.175	0.257	-0.112
+complex I nuclear	NDUFB2	-0.089	-0.102	0.113	0.068
+complex I nuclear	NDUFB3	-0.067	-0.174	0.232	-0.157
+complex I nuclear	NDUFB4	0.174	-0.142	0.043	-0.287
+complex I nuclear	NDUFB6	0.047	-0.408	0.159	-0.127
+complex I nuclear	NDUFB7	-0.006	-0.295	0.190	-0.146
+complex I nuclear	NDUFB8	-0.145	0.049	0.056	0.134
+complex I nuclear	NDUFB9	0.007	-0.169	0.124	-0.084
+complex I nuclear	NDUFB10	-0.065	0.007	0.126	-0.126
+complex I nuclear	NDUFB11	-0.001	-0.043	0.071	-0.025
+complex I nuclear	NDUFC1	-0.059	-0.008	0.111	0.039
+complex I nuclear	NDUFC2	-0.123	0.102	0.167	-0.130
+complex V nuclear	ATP5F1A	-0.265	0.154	0.162	-0.013
+complex V nuclear	ATP5F1B	0.051	0.010	-0.022	0.021
+complex V nuclear	ATP5F1C	-0.121	-0.025	0.084	-0.013
+complex V nuclear	ATP5F1D	0.030	-0.105	0.060	0.031
+complex V nuclear	ATP5F1E	0.110	-0.005	-0.091	0.064
+complex V nuclear	ATP5PB	-0.009	0.084	0.108	-0.158
+complex V nuclear	ATP5PD	-0.194	-0.208	0.343	-0.142
+complex V nuclear	ATP5PF	-0.113	-0.137	0.261	-0.200
+complex V nuclear	ATP5PO	-0.273	-0.255	0.410	-0.204
+complex V nuclear	ATP5MC1	0.093	-0.072	0.000	0.023
+complex V nuclear	ATP5ME	0.082	0.118	-0.165	0.146
+complex V nuclear	ATP5MF	0.055	-0.131	0.107	-0.130
+complex V nuclear	ATP5MG	-0.153	-0.212	0.314	-0.226
+complex V nuclear	ATP5MJ	-0.095	-0.130	0.130	-0.035
+complex V nuclear	ATP5IF1	-0.054	-0.121	0.219	-0.249
+cytosolic control	CFL1	0.110	0.118	-0.180	0.074
+cytosolic control	CRYAB	0.094	-0.012	0.023	-0.248
+cytosolic control	CSTB	-0.059	-0.121	0.197	-0.137
+cytosolic control	FABP3	0.144	-0.254	-0.039	0.072
+cytosolic control	FKBP1A	-0.065	-0.033	0.048	-0.111
+cytosolic control	GAPDH	-0.083	-0.062	0.130	0.090
+cytosolic control	HSPB1	0.122	-0.199	0.112	-0.038
+cytosolic control	LGALS1	0.052	-0.147	0.040	-0.022
+cytosolic control	MB	-0.092	-0.029	-0.030	0.091
+cytosolic control	PEBP1	-0.187	-0.060	0.244	-0.110
+cytosolic control	PFN1	0.134	-0.047	-0.229	0.137
+cytosolic control	PGAM1	0.002	0.190	-0.139	0.109
+cytosolic control	PGK1	-0.058	-0.007	0.115	0.130
+cytosolic control	PPIA	-0.222	-0.044	0.158	-0.018
+cytosolic control	PRDX1	-0.137	0.101	0.084	0.033
+cytosolic control	PRDX2	0.182	0.029	-0.111	-0.070
+cytosolic control	RBP4	0.110	-0.007	-0.034	0.016
+cytosolic control	SOD1	-0.011	0.052	-0.022	0.133
+cytosolic control	TPI1	-0.007	-0.179	0.036	0.126
+cytosolic control	TPT1	-0.003	0.005	0.042	-0.073
+cytosolic control	TTR	0.001	-0.018	-0.045	0.055

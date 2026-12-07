@@ -1,0 +1,17 @@
+score	n	lambda	slope_lifespan	se	t	p	lo	hi	is_primary	control_passed
+complex I nuclear / mt III	40	0.73343	-0.49009	0.55682	-0.88016	0.38445	-1.61832	0.63813	False	False
+complex II (no mt subunit) / mt III	40	0.00001	-0.80631	0.49742	-1.62097	0.11352	-1.81418	0.20157	False	False
+complex III nuclear / mt III	40	0.00001	-1.01931	0.47992	-2.12390	0.04043	-1.99172	-0.04689	False	False
+complex IV nuclear / mt III	40	0.00001	-1.04860	0.50323	-2.08374	0.04415	-2.06824	-0.02896	False	False
+complex V nuclear / mt III	40	0.69998	-0.80176	0.60604	-1.32295	0.19397	-2.02972	0.42619	False	False
+cytochrome c / mt III	40	0.00001	-1.77469	0.54109	-3.27981	0.00227	-2.87105	-0.67833	False	False
+cytosolic control / mt III	40	0.00001	-1.07462	0.36284	-2.96166	0.00532	-1.80981	-0.33943	False	False
+matrix, not respiratory / mt III	40	0.00001	-0.34673	0.61832	-0.56076	0.57834	-1.59957	0.90611	False	False
+complex I nuclear / mt IV	40	0.00001	0.79610	0.53085	1.49965	0.14219	-0.27952	1.87171	False	False
+complex II (no mt subunit) / mt IV	40	0.00001	-0.25359	0.54714	-0.46348	0.64573	-1.36219	0.85502	False	False
+complex III nuclear / mt IV	40	0.00001	0.84351	0.51732	1.63054	0.11147	-0.20468	1.89170	False	False
+complex IV nuclear / mt IV	40	0.00001	0.38990	0.43742	0.89138	0.37849	-0.49639	1.27620	True	False
+complex V nuclear / mt IV	40	0.00001	0.88247	0.54916	1.60695	0.11657	-0.23023	1.99518	False	False
+cytochrome c / mt IV	40	0.00001	-1.33801	0.47798	-2.79931	0.00809	-2.30649	-0.36953	False	False
+cytosolic control / mt IV	40	0.00001	-0.04618	0.44006	-0.10495	0.91698	-0.93782	0.84546	False	False
+matrix, not respiratory / mt IV	40	0.00001	0.27841	0.54775	0.50828	0.61428	-0.83144	1.38825	False	False
