@@ -4268,11 +4268,16 @@ and nothing else.
   compare each complex against a set containing the complex itself. Both tuples are added to `GROUPS` as part
   of this entry, and the implementation must assert that no gene under test appears in the control group.
 - *Species.* Measured before registration, not assumed. `mitoport select` was run on 2026-12-07 over the
-  combined 114-gene set (H41's 62 plus H19's 38 NDUF and 15 ATP5 ortholog folders, no new download) against
-  H41's own build. Every one of H41's **56** matrix species carries at least 75% of both new gene sets; 47 of
-  56 carry all 38 NDUF genes and 41 of 56 all 15 ATP5 genes, and **no species is lost**. The analysis set is
-  therefore H41's: about 56 in the matrix and 49 with a usable lifespan, an adult mass and a tip in the dated
-  tree. The numbers that actually result are reported, not these.
+  combined 114-gene set (H41's 62 plus H19's complex I and V ortholog folders, no new download) against
+  H41's own build. Complex I's nuclear set is **37** proteins and complex V's **15**; all 52 produced a
+  selected file. Of H41's **56** matrix species, 47 carry all 37 complex I genes and 41 carry all 15 complex
+  V genes; the worst-covered species carries 35 of 37 and 11 of 15, and **no species is lost**. The analysis
+  set is therefore H41's: about 56 in the matrix and 49 with a usable lifespan, an adult mass and a tip in
+  the dated tree. The numbers that actually result are reported, not these.
+  *Corrected 2026-12-07, before any test was run and before any result existed:* this bullet first said "38
+  NDUF" genes, counted by a filename glob that swept in **NDUFA4**, which `genes.py` assigns to
+  `COMPLEX_IV_NUCLEAR` — it is a complex IV subunit despite its name. Complex I's set is 37. The corrected
+  coverage is slightly better than first stated, and NDUFA4 stays with complex IV, where H41 already read it.
 - *Primary test.* For each of complexes I and V, phylogenetic regression of C_cx(s) on log10 maximum lifespan
   **and** log10 adult mass, Pagel's lambda estimated, on the dated tree pruned to those species
   (`longevity/pgls.py`). The lifespan slope with mass in the model is the readout.

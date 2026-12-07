@@ -23,6 +23,20 @@ GROUPS = {
     "matrix, not respiratory": MATRIX,
 }
 
+
+def groups_with_complexes_i_and_v() -> dict[str, list[str]]:
+    """`GROUPS` plus complexes I and V, for a run whose matrix carries their nuclear subunits (H43).
+
+    These two are kept out of `GROUPS` itself because H5's and H41's matrices do not contain them, and a
+    group naming absent genes would be an empty row in every table those runs write. They must be added
+    wherever the matrix does carry them: the rate-covariation test takes as its cytosolic control *every
+    nuclear protein in no group*, so leaving them out would sweep all 52 subunits into the control set and
+    compare each complex against a control containing itself.
+    """
+    return {**{k: list(v) for k, v in GROUPS.items()},
+            "complex I nuclear": list(COMPLEX_I_NUCLEAR),
+            "complex V nuclear": list(COMPLEX_V_NUCLEAR)}
+
 # every nuclear gene whose ortholog set `mitoage download orthologs` fetches
 NUCLEAR = COMPLEX_IV_NUCLEAR + COMPLEX_III_NUCLEAR + CYTOCHROME_C + COMPLEX_II + MATRIX + CYTOSOLIC_CONTROLS
 
@@ -44,5 +58,12 @@ INNER_MEMBRANE = ("SLC25A1 SLC25A11 SLC25A12 SLC25A20 SLC25A22 MPC1 MPC2 TIMM17A
 H19_NUCLEAR = (COMPLEX_I_NUCLEAR + COMPLEX_III_NUCLEAR + COMPLEX_IV_NUCLEAR + COMPLEX_V_NUCLEAR + CYTOCHROME_C
                + COMPLEX_II + MATRIX + INNER_MEMBRANE + CYTOSOLIC_CONTROLS)
 
-# mitochondrial subunits of the complexes with nuclear partners above, named as in the rate matrix
-MT_OF_COMPLEX = {"IV": ["MT-COX1", "MT-COX2", "MT-COX3"], "III": ["MT-CYTB"]}
+# mitochondrial subunits of the complexes with nuclear partners above, named as in the rate matrix.
+# Complex I's series is a mean over seven genes, complex V's over only two: V is therefore nearer the
+# single-gene condition under which H41's control anomaly appeared on complex III's one-gene series (H43).
+MT_OF_COMPLEX = {
+    "IV": ["MT-COX1", "MT-COX2", "MT-COX3"],
+    "III": ["MT-CYTB"],
+    "I": ["MT-ND1", "MT-ND2", "MT-ND3", "MT-ND4", "MT-ND4L", "MT-ND5", "MT-ND6"],
+    "V": ["MT-ATP6", "MT-ATP8"],
+}

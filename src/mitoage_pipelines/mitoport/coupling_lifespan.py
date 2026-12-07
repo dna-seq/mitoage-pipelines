@@ -34,9 +34,14 @@ CONTROL = "cytosolic control"
 MT_SERIES = {"IV": gene_lists.MT_OF_COMPLEX["IV"], "III": gene_lists.MT_OF_COMPLEX["III"]}
 
 
-def rate_matrix(genes_file: Path, bl_dir: Path):
-    """The branch matrix, groups and `ok` mask exactly as `erc.main` builds them."""
-    groups = {k: list(v) for k, v in gene_lists.GROUPS.items()}
+def rate_matrix(genes_file: Path, bl_dir: Path, groups: dict[str, list[str]] | None = None):
+    """The branch matrix, groups and `ok` mask exactly as `erc.main` builds them.
+
+    `groups` defaults to `genes.GROUPS`, which is what H5 and H41 ran on. A caller whose matrix carries
+    further nuclear groups must pass them (H43 passes complexes I and V): the control group below is
+    *every nuclear gene in no group*, so a group left out would silently become part of the control.
+    """
+    groups = {k: list(v) for k, v in (groups or gene_lists.GROUPS).items()}
     genes = genes_file.read_text().split()
     known = {g for v in groups.values() for g in v}
     groups[CONTROL] = [g for g in genes if not g.startswith("MT-") and g not in known]
@@ -57,12 +62,22 @@ def zrank(v: np.ndarray) -> np.ndarray:
     return (r - r.mean()) / r.std()
 
 
-def contributions(genes_file: Path, bl_dir: Path) -> tuple[pd.DataFrame, list]:
-    """c(p, b) per protein and used branch, as a frame indexed by the used branch keys."""
-    M, keys, groups, ctrl, bg, mtmean, ok = rate_matrix(genes_file, bl_dir)
+def contributions(genes_file: Path, bl_dir: Path, groups: dict[str, list[str]] | None = None,
+                  series: dict[str, list[str]] | None = None) -> tuple[pd.DataFrame, list]:
+    """c(p, b) per protein and used branch, as a frame indexed by the used branch keys.
+
+    `series` defaults to the complex IV and III series H41 read; H43 passes complexes I and V.
+    """
+    M, keys, groups, ctrl, bg, mtmean, ok = rate_matrix(genes_file, bl_dir, groups)
     used = [k for k, flag in zip(keys, ok) if flag]
     out = {}
-    for cx, ms in MT_SERIES.items():
+    for cx, ms in (series or MT_SERIES).items():
+        absent = [g for g in ms if g not in M]
+        if absent:
+            raise ValueError(
+                f"complex {cx}'s mitochondrial series needs {ms} but {absent} have no branch lengths under "
+                f"{bl_dir}. A series silently reduced to its surviving genes is a different measurement, "
+                "not this one.")
         zmt = zrank((M[ms].mean(axis=1) / mtmean).to_numpy()[ok])
         for grp, gs in groups.items():
             for g in gs:

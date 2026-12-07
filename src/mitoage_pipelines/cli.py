@@ -1019,6 +1019,24 @@ def mitoport_coupling_lifespan(
     coupling_lifespan.main(genes, bl_dir, erc_file, composition, tree, out, quality)
 
 
+@mitoport_app.command("complexes-lifespan")
+def mitoport_complexes_lifespan(
+    genes: GenesFile = paths.MITOPORT_GENES, bl_dir: BlDir = paths.MITOPORT_BL,
+    erc_file: Annotated[Path, typer.Option("--erc", help="erc.tsv of the same run, which the decomposition is checked against")] = paths.MITOPORT_OUT / "erc.tsv",
+    composition: Composition = COMPOSITION,
+    tree: Annotated[Path, typer.Option("--tree", help="the dated species tree, from `longevity dated-tree`")] = paths.DATED_TREE,
+    quality: Annotated[Optional[Path], typer.Option("--quality", help="species whose lifespan record is of high or acceptable quality")] = paths.QUALITY_OK,
+    out: Annotated[Path, typer.Option("--out", help="the table to write")] = paths.MITOPORT_OUT / "complexes_lifespan.tsv",
+) -> None:
+    """H43: the same test as `coupling-lifespan`, for complexes I and V.
+
+    Needs a matrix that carries their nuclear subunits; it refuses one that does not rather than
+    scoring them as cytosolic controls.
+    """
+    from .mitoport import complexes_lifespan
+    complexes_lifespan.main(genes, bl_dir, erc_file, composition, tree, out, quality)
+
+
 @mitoport_app.command("cytb-lifespan")
 def mitoport_cytb_lifespan(
     genes: GenesFile = paths.MITOPORT_GENES, bl_dir: BlDir = paths.MITOPORT_BL,
