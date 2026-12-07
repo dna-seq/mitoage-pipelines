@@ -4239,3 +4239,72 @@ lifespan number is read.**
 **Reading.** Not assessed. **H41's control anomaly is not explained** and stands where H41 left it:
 recorded, uncorrected over 12 tests, not claimed. The direct test of its shared factor was run, as the
 maintainer asked, and this data cannot answer it.
+
+## H43. Does the mito-nuclear coupling of complexes I and V depend on lifespan? (RM11's last item)
+
+**Question.** H41 asked this of complex IV and answered it: the positive control passed and the primary was
+null. The maintainer's "Do all" of 2026-12-04 covers the other complexes that have a mitochondrial subunit.
+Complex III needs no run — all nine of its nuclear proteins are already in H41's matrix and H41 scored it
+(−1.13415, p 0.03986), so the two genuinely unasked complexes are **I** (seven mitochondrial subunits, the
+largest nuclear set) and **V** (two mitochondrial subunits). This entry asks the H41 question of those two
+and nothing else.
+
+**Fixed before any code was written.** Committed before the implementation, as H41's and H42's entries were.
+
+- *The quantity, unchanged from H41.* Per nuclear protein p and complex cx, the per-branch contribution
+  c(p, s) = zr[rel_p](s) · zr[mtrel_cx](s), whose mean over `erc`'s `ok` branches reproduces `erc.tsv`; the
+  per-species score C_cx(s) is the **median** of c(p, s) over cx's nuclear subunits. The implementation must
+  run H41's `check_decomposition` against `erc.tsv` and fail if it does not reproduce it. Nothing new is
+  measured here; only the complex changes.
+- *The mitochondrial series.* `MT_OF_COMPLEX` gains `"I": [MT-ND1, MT-ND2, MT-ND3, MT-ND4, MT-ND4L, MT-ND5,
+  MT-ND6]` and `"V": [MT-ATP6, MT-ATP8]`, the names as `genes.MT_GENES` has them. Complex I's series is a
+  mean over seven genes and complex V's over two; **complex V's series is therefore much closer to a single
+  gene than complex IV's was**, which is the condition under which H41's control anomaly appeared (complex
+  III's series is one gene, cytochrome b). This is said in advance, not after seeing the result.
+- *A trap in the existing code, named so it cannot bite silently.* `coupling_lifespan.rate_matrix` builds the
+  cytosolic control group as every non-mitochondrial gene **not already named in `genes.GROUPS`**.
+  `COMPLEX_I_NUCLEAR` and `COMPLEX_V_NUCLEAR` exist in `genes.py` but are in neither `GROUPS` nor `NUCLEAR`.
+  Run as-is, all 53 NDUF and ATP5 proteins would land in the control group, and the positive control would
+  compare each complex against a set containing the complex itself. Both tuples are added to `GROUPS` as part
+  of this entry, and the implementation must assert that no gene under test appears in the control group.
+- *Species.* Measured before registration, not assumed. `mitoport select` was run on 2026-12-07 over the
+  combined 114-gene set (H41's 62 plus H19's 38 NDUF and 15 ATP5 ortholog folders, no new download) against
+  H41's own build. Every one of H41's **56** matrix species carries at least 75% of both new gene sets; 47 of
+  56 carry all 38 NDUF genes and 41 of 56 all 15 ATP5 genes, and **no species is lost**. The analysis set is
+  therefore H41's: about 56 in the matrix and 49 with a usable lifespan, an adult mass and a tip in the dated
+  tree. The numbers that actually result are reported, not these.
+- *Primary test.* For each of complexes I and V, phylogenetic regression of C_cx(s) on log10 maximum lifespan
+  **and** log10 adult mass, Pagel's lambda estimated, on the dated tree pruned to those species
+  (`longevity/pgls.py`). The lifespan slope with mass in the model is the readout.
+- *Multiple testing, fixed now.* **Two primary tests.** Both lifespan p-values are corrected by Holm over the
+  two, and the Holm-adjusted value is what the reading uses; both raw and adjusted are reported. H41's
+  complex IV is **not** pooled into this correction: it was its own registered single test and re-counting it
+  here would change a published reading after the fact. The negative controls are not corrected, as in H41.
+- *Positive control, per complex, and nothing is read for a complex whose control fails.* C_cx must exceed
+  C_control, the same score built from the cytosolic control proteins, by a Wilcoxon signed-rank test at
+  p < 0.05 in the direction H5 found for that complex. This is H5's own coupling result re-expressed per
+  species, and it is the control H41 used and passed. A complex whose control fails is reported "not
+  assessed" with the control's number and **no lifespan number is read for it**; the other complex is still
+  read, since the controls are independent.
+- *Negative controls, reported beside each primary and not corrected.* The same regression on C_II (complex
+  II has no mitochondrial subunit) and on C_control, each scored against **that complex's own** mitochondrial
+  series. **If either shows the same lifespan slope as the complex under test, that complex's result is not
+  specific to mito-nuclear coupling and is said not to be, whatever its p.** H41 met exactly this condition
+  on the mt III series and the entry reported it as an anomaly rather than a finding; the same rule binds
+  here, and complex V is the likelier place for it to recur.
+- *Predicted.* No direction is predicted, for the reasons H41 gave: the literature supports either sign, and
+  H26 found selection relaxed where long life arose, which is the opposite of the protective reading. H41's
+  null on complex IV is not a prediction of a null here either.
+- *Reading, per complex.* Control failed: "not assessed", with the control's number. Control passed, Holm-
+  adjusted p < 0.05, and the negative controls do not carry the same slope: "the coupling of complex cx
+  changes with lifespan", with sign and slope. Control passed, p < 0.05, but a negative control carries the
+  same slope: "not specific to coupling", reported as H41 reported its anomaly. Control passed, Holm-adjusted
+  p ≥ 0.05: "no dependence detected", **with the 95% interval**, so the effect size excluded is stated.
+- *Known weaknesses, said in advance.* (1) About 49 species: underpowered for anything but a large effect,
+  which is why the interval is part of the reading. (2) A terminal branch averages its rate over the whole
+  branch while the lifespan is today's — the objection that sank H3's two-step test, unchanged. (3) Only
+  terminal branches carry a lifespan, so the internal branches that carry most of H5's correlation are not
+  read. (4) Lifespan and mass correlate strongly; mass is in the model. (5) One lifespan and one adult mass
+  per species. (6) Complex V's two-gene mitochondrial series is near the single-gene condition under which
+  H41's anomaly appeared, and H42 showed that this data cannot reproduce the known rate–life-history effect
+  on terminal branches at all; a complex V anomaly would therefore be expected rather than informative.
