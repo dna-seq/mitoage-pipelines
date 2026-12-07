@@ -40,7 +40,11 @@ N=data/input/ncbi-h43
 echo "commit $(cat .git/refs/heads/main 2>/dev/null || cat .git/HEAD)"
 echo "build: $(sha256sum data/input/mitoage/species.parquet | cut -c1-12) species.parquet"
 mafft --version 2>&1 | head -1
-echo "ortholog folders: $(find "$N" -maxdepth 1 -mindepth 1 \( -type d -o -type l \) | wc -l)"
+# -L and the trailing slash: without them `find` will not descend an $N that is itself a symlink to a
+# directory, nor see folders that are symlinks. Job 6757014 printed "ortholog folders: 0" while `select`
+# was reading all 114 of them — a reporting line that sends the next reader chasing a failure that is not
+# there. The count is a check on the input, so it has to count what the pipeline actually reads.
+echo "ortholog folders: $(find -L "$N"/ -maxdepth 1 -mindepth 1 -type d | wc -l)"
 mkdir -p "$P"
 
 $UV run --frozen pytest -q -p no:cacheprovider tests/test_complexes_lifespan.py \
