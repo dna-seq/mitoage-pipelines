@@ -4357,3 +4357,54 @@ design can answer it**: complex IV null (H41), complex III uninterpretable (H41'
 complexes I and V not assessable on a matrix wide enough to hold them. A per-complex matrix is the obvious
 next design and is **a new entry to register, not a re-read of this one** — complex IV's control failed
 here at 41 terminal branches and passed at 50, so nothing is known about where it recovers.
+
+## H44. Does the mito-nuclear coupling of complex I depend on lifespan, on a matrix built for complex I alone? (RM11, desk #144 option 2)
+
+**Question.** H43 could not assess complexes I and V: adding both complexes' 52 nuclear genes at once cut the
+matrix from H41's 56 species to 46, and on that matrix complex IV's positive control — the one complex where
+the method is known to work — failed at p = 0.18, where H41 had it at p = 0.0021. The maintainer answered desk
+#144 with "Try", and option 2 of that question is to add one complex's genes at a time so that fewer species
+are lost. This entry asks H41's question of **complex I alone** and of nothing else.
+
+**Measured before this entry was written** (Slurm job 6810143, 2026-12-11, `mitoport align` only; no `erc`,
+no branch lengths, no readout, and no number of any kind was read from it). With complex I's 37 nuclear
+subunits added to H41's 62-gene set and complex V's left out: 99 genes in, 101 kept, **51 species in the
+matrix**, against H41's 56 and H43's 46. The same measurement for complex V alone gives **40**, below H43's
+46, because `align` drops a gene that is missing from more than 12 % of its core rather than dropping the
+species that lack it: complex I's two worst subunits (NDUFA11, NDUFB5) are dropped and so cost nothing, while
+all 15 of complex V's clear that threshold and each one narrows the intersection. **Complex V is therefore
+not asked here**, on the measurement rather than on a result: 40 species would buy a weaker matrix than the
+one on which the method already failed. H43's prediction of its own species count was wrong twice, so this
+one is a measurement of what `align` actually did, not an estimate of what it should do.
+
+**Fixed before any code is written.** Committed before the implementation, as H41's, H42's and H43's were.
+
+- *The quantity, unchanged from H41 and H43.* Per nuclear protein p, the per-branch contribution
+  c(p, s) = zr[rel_p](s) · zr[mtrel_I](s); the per-species score C_I(s) is the **median** of c(p, s) over
+  complex I's nuclear subunits that survive into this matrix. Nothing new is measured; only the gene set
+  changes. The implementation runs H41's `check_decomposition` against this matrix's own `erc.tsv` and
+  refuses to write a score if the per-branch terms do not average back to it.
+- *The mitochondrial series.* `MT_OF_COMPLEX["I"]`, the seven ND genes, as H43 added them.
+- *The control group.* `--complexes-i-and-v` on every step that reads the matrix, so that complex I's
+  subunits are not swept into the cytosolic control they are compared against; the implementation asserts
+  that no gene under test appears in the control group. This is the defect that made job 6757014's
+  decomposition check fail at 0.1708, and it is named here so it cannot return quietly.
+- *Primary test.* **One test**, not two: phylogenetic regression of C_I(s) on log10 maximum lifespan **and**
+  log10 adult mass, Pagel's λ estimated, on the dated tree pruned to these species. The lifespan slope with
+  mass in the model is the readout. Because complex V is not asked, there is no Holm correction over two
+  primaries as H43 had, and H41's published complex IV test is not pooled into this one either: it was its
+  own registered single test and re-counting it here would change a published reading after the fact.
+- *Positive control, and nothing is read if it fails.* Complex IV's score on **this** matrix must beat the
+  cytosolic controls' by a Wilcoxon signed-rank test at p < 0.05, in the direction H5 found. If it does not,
+  no lifespan number is read for complex I, and the primary is reported as not assessed with its raw value
+  shown, exactly as H43 did, so that the rule is not mistaken for suppression.
+- *What this run may well find, said in advance.* The method passed its control at 56 species and failed it
+  at 46. **51 is between them and nothing is known about where it recovers**, so an unreadable result is a
+  likely outcome rather than a surprise, and it is not grounds for reading the primary anyway, for moving the
+  threshold, or for pooling this matrix with H41's. The species that carry a lifespan, an adult mass and a
+  tip in the dated tree are fewer than 51 and are not yet known; that count comes with the branch lengths and
+  is reported as it falls, not compared against a prediction made here.
+- *Comparability.* Complex IV is read again on this matrix, so complex I and complex IV are compared on the
+  same species and the same control set. Those figures are **not** comparable with H41's published ones,
+  which were read on a different species set; any comparison with H41 is made in the write-up and named as
+  such, never by assuming two matrices measure the same thing.
