@@ -150,3 +150,32 @@ def test_erc_default_groups_sweep_the_subunits_under_test_into_the_control():
     # and the guard in complexes_lifespan is what stands between the dirty case and a published number
     with pytest.raises(ValueError, match="under test are in the"):
         check_control_is_clean(gene_lists.groups_with_complexes_i_and_v(), dirty)
+
+
+def test_one_complex_alone_restricts_the_series_and_the_clean_control_check():
+    """H44 runs on a matrix built for complex I alone, where complex V's subunits are simply absent.
+
+    Asking for both complexes there is what job 6810677 did, and it ended in `KeyError: ['complex V
+    nuclear / mt V']` after the positive control had already passed. The complex set is therefore a
+    parameter, and restricting it must restrict both the series and the check that the control group is
+    clean -- otherwise the run still looks for a group the matrix does not hold.
+    """
+    s = series_for(("I",))
+    assert set(s) == {"I"} and len(s["I"]) == 7
+
+    groups = gene_lists.groups_with_complexes_i_and_v() | {"complex V nuclear": []}
+    # Both complexes: refused, because complex V has nothing to score.
+    with pytest.raises(ValueError, match="complex V has nothing to score"):
+        check_control_is_clean(groups, list(gene_lists.CYTOSOLIC_CONTROLS))
+    # Complex I alone: fine, the empty complex V group is not this run's business.
+    check_control_is_clean(groups, list(gene_lists.CYTOSOLIC_CONTROLS), ("I",))
+
+
+def test_one_complex_alone_still_refuses_a_control_holding_its_own_proteins():
+    """Narrowing the complex set must not narrow the trap it guards against."""
+    groups = gene_lists.groups_with_complexes_i_and_v()
+    dirty = list(gene_lists.CYTOSOLIC_CONTROLS) + ["NDUFS1"]
+    with pytest.raises(ValueError, match="under test are in the"):
+        check_control_is_clean(groups, dirty, ("I",))
+    # ATP5F1A is complex V's: with complex I alone under test it is not a protein under test.
+    check_control_is_clean(groups, list(gene_lists.CYTOSOLIC_CONTROLS) + ["ATP5F1A"], ("I",))

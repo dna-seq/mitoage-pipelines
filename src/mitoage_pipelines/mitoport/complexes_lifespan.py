@@ -74,14 +74,20 @@ def wilcoxon_control(scores: pd.DataFrame, cx: str) -> dict:
 
 
 def main(genes_file: Path, bl_dir: Path, erc_file: Path, composition: Path, tree_file: Path,
-         out: Path, quality_file: Path | None = None) -> None:
-    """`out` is the table to write; a second table of the controls is written beside it."""
+         out: Path, quality_file: Path | None = None,
+         complexes: tuple[str, ...] = COMPLEXES) -> None:
+    """`out` is the table to write; a second table of the controls is written beside it.
+
+    `complexes` is which complexes this run asks about. It is not always both: a matrix built for one
+    complex alone (H44, desk #144 option 2) carries that complex's nuclear subunits and not the other's,
+    and asking for a complex the matrix does not hold is a failure, not an empty row.
+    """
     out.parent.mkdir(parents=True, exist_ok=True)
     groups_in = gene_lists.groups_with_complexes_i_and_v()
-    series = series_for()
+    series = series_for(complexes)
 
     _M, _keys, groups, ctrl, _bg, _mtmean, _ok = rate_matrix(genes_file, bl_dir, groups_in)
-    check_control_is_clean(groups, ctrl)
+    check_control_is_clean(groups, ctrl, complexes)
     print(f"cytosolic control group: {len(ctrl)} proteins, none of them under test")
 
     frame, used = contributions(genes_file, bl_dir, groups_in, series)
@@ -102,20 +108,20 @@ def main(genes_file: Path, bl_dir: Path, erc_file: Path, composition: Path, tree
             f"{composition}. This is a naming or coverage failure, not a result: the scores are named like "
             f"{sorted(scores.slug)[:2]} and the traits like {sorted(traits.slug)[:2]}.")
 
-    controls = pd.DataFrame([wilcoxon_control(scores, cx) for cx in COMPLEXES])
+    controls = pd.DataFrame([wilcoxon_control(scores, cx) for cx in complexes])
     print("\npositive control, per complex (one-sided Wilcoxon signed-rank, the complex greater):")
     print(controls.to_string(index=False, float_format=lambda v: f"{v:.4g}"))
 
     rows = [regress(scores, traits, tree_file, c) for c in scores.columns if c != "slug"]
     res = pd.DataFrame(rows)
-    primaries = [f"{NUCLEAR_OF[cx]} / mt {cx}" for cx in COMPLEXES]
+    primaries = [f"{NUCLEAR_OF[cx]} / mt {cx}" for cx in complexes]
     res["is_primary"] = res.score.isin(primaries)
     # Holm over the two primaries only; the negative controls are reported uncorrected, as in H41.
     res["p_holm"] = np.nan
     res.loc[res.is_primary, "p_holm"] = multipletests(
         res.loc[res.is_primary, "p"], method="holm")[1]
     passed = dict(zip(controls["complex"], controls.control_passed))
-    res["complex"] = [next((cx for cx in COMPLEXES if s.endswith(f"/ mt {cx}")), "") for s in res.score]
+    res["complex"] = [next((cx for cx in complexes if s.endswith(f"/ mt {cx}")), "") for s in res.score]
     res["control_passed"] = [passed.get(cx, False) for cx in res.complex]
     res = res.sort_values(["is_primary", "p"], ascending=[False, True])
     res.to_csv(out, sep="\t", index=False, float_format="%.5f")
@@ -123,7 +129,7 @@ def main(genes_file: Path, bl_dir: Path, erc_file: Path, composition: Path, tree
 
     print("\nlifespan slope with mass in the model, per score:")
     print(res.to_string(index=False, float_format=lambda v: f"{v:.4g}"))
-    for cx in COMPLEXES:
+    for cx in complexes:
         p = res[res.is_primary & (res.complex == cx)].iloc[0]
         if not passed[cx]:
             print(f"\ncomplex {cx}: the positive control FAILS "

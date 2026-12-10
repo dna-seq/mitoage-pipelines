@@ -1032,14 +1032,20 @@ def mitoport_complexes_lifespan(
     tree: Annotated[Path, typer.Option("--tree", help="the dated species tree, from `longevity dated-tree`")] = paths.DATED_TREE,
     quality: Annotated[Optional[Path], typer.Option("--quality", help="species whose lifespan record is of high or acceptable quality")] = paths.QUALITY_OK,
     out: Annotated[Path, typer.Option("--out", help="the table to write")] = paths.MITOPORT_OUT / "complexes_lifespan.tsv",
+    complex_: Annotated[Optional[list[str]], typer.Option("--complex", help="which complex to ask about, repeatable; both I and V when not given")] = None,
 ) -> None:
     """H43: the same test as `coupling-lifespan`, for complexes I and V.
 
     Needs a matrix that carries their nuclear subunits; it refuses one that does not rather than
-    scoring them as cytosolic controls.
+    scoring them as cytosolic controls. `--complex I` asks about one of them, for a matrix built for
+    that complex alone (H44, desk #144 option 2), where the other's subunits are not present.
     """
     from .mitoport import complexes_lifespan
-    complexes_lifespan.main(genes, bl_dir, erc_file, composition, tree, out, quality)
+    cx = tuple(complex_) if complex_ else complexes_lifespan.COMPLEXES
+    unknown = [c for c in cx if c not in complexes_lifespan.COMPLEXES]
+    if unknown:
+        raise typer.BadParameter(f"unknown complex(es) {unknown}; this test covers {list(complexes_lifespan.COMPLEXES)}")
+    complexes_lifespan.main(genes, bl_dir, erc_file, composition, tree, out, quality, cx)
 
 
 @mitoport_app.command("cytb-lifespan")
