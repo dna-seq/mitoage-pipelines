@@ -1,0 +1,101 @@
+# The inconclusive results, re-read for method
+
+Most of our 44 tests ended null, and a dozen ended in "does not count" or "not assessed". A null and a
+broken instrument look the same in a table. This file separates them, and names for each the cheapest
+check that would tell which it was.
+
+Written 2026-12-11, after H45. One finding here is demonstrated rather than suspected and is at the top.
+
+---
+
+## 1. H42's positive control could not have passed, and the arithmetic proves it
+
+**What H42 did.** It asked whether cytochrome b's own rate tracks lifespan, and guarded it with a positive
+control: *the overall mitochondrial rate against the nuclear background must slope negative with body
+mass*. That control returned **+0.035, p = 0.60**, so no lifespan number was read.
+
+**What H45 now shows.** Measured as absolute time-controlled rates on the same kind of matrix:
+
+| set | median mass slope | negative |
+|---|---|---|
+| mitochondrial genes | **−0.279** | **13 of 13** |
+| other nuclear proteins | −0.314 | 60 of 66 |
+| cytosolic controls | −0.191 | 16 of 22 |
+
+The mitochondrial rate **does** decline with body mass — unanimously. So does the nuclear rate, by about
+the same amount. H42's control was the *ratio* of the two, and a ratio of two quantities that fall together
+is flat: −0.279 − (−0.314) = **+0.035**, which is H42's observed control value to two decimals.
+
+**So the control was mis-specified.** It asked a shared effect to show up in a quantity built to cancel
+shared effects. It could not have passed in a world where everything behaves classically, and its failure
+said nothing about the matrix.
+
+**What follows, and what does not.** H42's primary was null on its face anyway (no mitochondrial gene
+reaches p < 0.05 on lifespan; CYTB +0.48, p = 0.42), so the *conclusion* does not change. What changes is
+the lesson: **a control expressed as a ratio must be shown capable of failing for the right reason and of
+passing at all.** H45's control — nuclear mass slopes measured absolutely — passes at p = 3e-13 on the same
+species.
+
+**Fix, cheap:** re-read H42's primary under the H45 normalisation, where a working control exists. One
+script, no cluster.
+
+---
+
+## 2. "The model loses to a simpler baseline" is not a result about mitochondria
+
+H28 (StaB-ddG), H29 (disease variants), H31 (KronGenome), H34 part B (membrane model), H36 step 3 (SaProt)
+all ended "does not count" because a learned model failed to beat a count of differences or a conservation
+score. **That is a statement about the instrument, not about the biology.** None of them tested whether
+mito-nuclear mismatch causes dysfunction; they tested whether a particular model can see it.
+
+H29 is the one that makes this explicit and it is the most useful of the five: given variants already known
+to be pathogenic or benign, the model sat far below conservation. An instrument that cannot separate known
+cases should not then be pointed at unknown ones — so H28, H34 part B and H36 step 3 are not evidence of
+"no incompatibility signal", and the roadmap should stop counting them as such.
+
+**Fix:** any future model-based probe must pass a calibration set with known answers *before* it is applied,
+and the entry must say so in advance. H29 is that calibration set and it already exists.
+
+## 3. Power, not biology
+
+H33 ("too few contrasts as it stands"), H16/H17/H18 (29 cybrids, two usable hosts), H43 ("not assessable")
+are sample-size limits reported as verdicts. H44 proved this class is sometimes fixable by design rather
+than by more data: the same question on a matrix built for one complex restored a control that had failed
+(p = 0.18 → 0.0004) on 46 terminal branches instead of 44.
+
+**Fix:** before any further cybrid or per-complex work, state the detectable effect at the available n. If
+the answer is "only a large effect", say that instead of running it.
+
+## 4. Correction scope decided the verdict
+
+H37 part A passed under the entry's own correction and failed under a correction over all 768 cells. Both
+are defensible; which one was registered in advance is what decides whether the result is null. The entry
+should be re-read to confirm the wider correction was the registered one and not chosen after the fact.
+
+**Fix:** read the entry's own words; one minute, and it either clears or changes a verdict.
+
+## 5. The instrument answered a different question
+
+H39 says it outright: the registered primary — a shuffle of the host gene's codons — asks whether the gene's
+real arrangement favours a frame more than a rearrangement would, which is a fact about the gene, not the
+frame. The window null asks the question that was meant. The entry records that preferring it is post hoc.
+
+This is the healthiest entry of the set, because the fault is named by the run itself. It is listed here as
+the model for what the others should look like.
+
+---
+
+## What this review does not claim
+
+- No verdict above is overturned on the biology. One control (H42's) is shown to be incapable of passing;
+  its primary was null regardless.
+- Classes 2 and 3 say several "does not count" entries carry **no information about mitochondria either
+  way**. That is weaker than a null and should be written as such wherever the roadmap summarises them.
+- Nothing here was re-run except H45, whose numbers are in `results/h45/`.
+
+## Order of work, cheapest first
+
+1. H42's primary under H45's normalisation — one script, no cluster. **(1)**
+2. Read H37 part A's registered correction. **(4)**
+3. Restate H28, H31, H34 part B and H36 step 3 in the roadmap as instrument failures, not nulls. **(2)**
+4. State the detectable effect at n for any further cybrid work before proposing it. **(3)**
