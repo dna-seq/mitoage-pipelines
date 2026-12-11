@@ -1,0 +1,8 @@
+score	n	lambda	slope_lifespan	se	t	p	lo	hi	is_primary	p_holm	complex	control_passed
+complex I nuclear / mt I	45	0.00001	-0.19771	0.51651	-0.38277	0.70382	-1.24007	0.84466	True	0.70382	I	False
+cytochrome c / mt I	45	0.00001	1.38539	0.64464	2.14909	0.03744	0.08446	2.68633	False		I	False
+complex II (no mt subunit) / mt I	45	0.00001	0.79649	0.57860	1.37659	0.17593	-0.37117	1.96415	False		I	False
+cytosolic control / mt I	45	0.55844	0.55456	0.43584	1.27241	0.21023	-0.32499	1.43411	False		I	False
+matrix, not respiratory / mt I	45	0.00001	-0.64762	0.56327	-1.14976	0.25675	-1.78434	0.48910	False		I	False
+complex III nuclear / mt I	45	0.00001	-0.42868	0.47387	-0.90463	0.37082	-1.38500	0.52763	False		I	False
+complex IV nuclear / mt I	45	0.00001	-0.07453	0.48429	-0.15390	0.87843	-1.05186	0.90280	False		I	False

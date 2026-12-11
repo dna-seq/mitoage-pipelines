@@ -4408,3 +4408,33 @@ one is a measurement of what `align` actually did, not an estimate of what it sh
   same species and the same control set. Those figures are **not** comparable with H41's published ones,
   which were read on a different species set; any comparison with H41 is made in the write-up and named as
   such, never by assuming two matrices measure the same thing.
+
+**Result, 2026-12-11: NOT ASSESSED, and for a different reason than H43** (jobs 6810143, 6810674, 6810677,
+6810754; `results/h44/`). The matrix came out at 101 genes and **51 species, 46 with a terminal branch, 45
+with a usable lifespan and mass**, against H41's 56 / 50 / 49 and H43's 46 / 44 / 43. Two controls were read
+and they disagree, which is the finding:
+
+- **The method's control passes on this matrix.** Complex IV against the cytosolic controls gives
+  p = 0.0004118 over 46 species (medians +0.0402 and −0.0723), where on H43's combined matrix the same
+  control failed at p = 0.18. So **desk #144's option 2 worked**: a per-complex matrix restores the coupling
+  the method is known to detect. Two terminal branches more than H43 do not explain a move from 0.18 to
+  0.0004; what the numbers show is that the narrower gene set restored it, and by what mechanism is not
+  demonstrated here.
+- **Complex I's own control fails**, p = 0.7902: its nuclear subunits track their own mitochondrial genes
+  *less* than the cytosolic controls do (medians 0.02803 against 0.06364). By this entry's rule no lifespan
+  number is read. It is reported so the rule is not mistaken for suppression: slope −0.1977 per log10
+  lifespan with mass in the model, p = 0.7038 on 45 species, null in any case.
+
+**This is sharper than H43's answer.** H43 could not separate a bad matrix from an absent effect, because
+complex IV failed there too. Here the matrix is demonstrably sound and complex I's coupling is what is
+missing. H43's branch-level finding stands beside it unchanged: over 80 branches complex I's subunits do
+follow their mitochondrial genes (+0.12, p = 0.0032), and it does not survive the cut to the terminal
+branches that carry a lifespan — the same weakness, now measured on a matrix whose method control passes.
+
+**Complex V was not run**, on the measurement rather than on a result: 40 species, below the 46 at which the
+method control already failed.
+
+*A code defect found and fixed in passing* (029deb9, with tests that fail against the unfixed code):
+`complexes-lifespan` asked for both complexes on a matrix built for one and ended in
+`KeyError: ['complex V nuclear / mt V']` **after** the control had been computed. The complex set is a
+parameter now; narrowing it does not narrow the check that no protein under test sits in the control group.
