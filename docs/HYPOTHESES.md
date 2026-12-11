@@ -4438,3 +4438,49 @@ method control already failed.
 `complexes-lifespan` asked for both complexes on a matrix built for one and ended in
 `KeyError: ['complex V nuclear / mt V']` **after** the control had been computed. The complex set is a
 parameter now; narrowing it does not narrow the check that no protein under test sits in the control group.
+
+## H45. Does the lifespan-related rate signal in the cytosolic control set survive absolute measurement? (THEORIES.md theory 5)
+
+**Question.** H41 found, against the cytochrome b series, that four unrelated protein groups slope negative
+with lifespan and that the **cytosolic control proteins slope hardest** (−1.43, p = 0.0012) — proteins
+chosen because they touch nothing mitochondrial. H42 then failed its own control on the mitochondrial side
+(overall mitochondrial rate against mass, +0.035, p = 0.60), so the mitochondrial half of that anomaly was
+never readable. Both numbers are **ratios against one gene's series**, and a ratio can manufacture a
+correlation when its denominator moves. This asks whether the signal is in the proteins or in the
+denominator. Nothing here is about mitochondria: it is a test of whether we have been discarding a
+genome-wide rate–longevity relationship as contamination.
+
+**Fixed before any code is written.**
+
+- *The confound, named first.* A terminal branch length is rate × time, and species differ in how long ago
+  they split from their sister. **An "absolute branch length" is not a rate**, and regressing it on lifespan
+  would mostly measure time since the split. Two normalisations are therefore pre-specified, and both are
+  reported whatever they say:
+  - **(A) time-controlled rate**: the gene's terminal branch length divided by that terminal branch's
+    duration in the dated tree (`data/interim/tree/dated.nwk`).
+  - **(B) broad-denominator relative rate**: the gene's terminal branch length divided by that species'
+    mean terminal branch length over every protein in the matrix. This keeps H41's ratio form but replaces
+    a single gene's series with 101 proteins', so a moving denominator is diluted rather than removed.
+- *The model.* Per protein, a phylogenetic regression (Pagel's λ estimated) of log10 rate on log10 maximum
+  lifespan **and** log10 adult mass, over the matrix species with both traits and a tip in the dated tree,
+  on that tree pruned. The lifespan slope is the readout, per protein.
+- *Primary, two tests, Holm over the two.* For each normalisation: the lifespan slopes of the **22 cytosolic
+  control proteins**, tested against zero by a one-sided Wilcoxon signed-rank (the prediction is negative).
+  Holm over the two normalisations; both raw and adjusted reported.
+- *The comparison that gives it meaning.* The same slopes for the **13 mitochondrial genes**, by a
+  rank-sum test against the cytosolic ones. The theory says the cytosolic set is negative and the
+  mitochondrial set is not; a result where both are equally negative is a different (and duller) finding
+  and will be reported as such.
+- *Positive control, and nothing is read if it fails.* Across the nuclear proteins the **mass** slope must
+  be negative overall (the established decline of substitution rate with body size) by a one-sided
+  Wilcoxon signed-rank at p < 0.05. If that fails, this matrix cannot show a rate–life-history effect of
+  any kind and no lifespan number is read — the rule that H42 ran into, applied here in advance.
+- *Said before the run.* H42's control failed on the mitochondrial side of this same matrix, so there is a
+  real chance the nuclear control fails too and this is unreadable. That is not grounds for reading the
+  primary anyway, for switching to the other normalisation after seeing it, or for dropping to an
+  uncontrolled model.
+- *What kills the theory.* Cytosolic slopes not distinguishable from zero under (A). The theory then says
+  the H41 anomaly was the ratio, and `docs/THEORIES.md` theory 5 should be struck rather than rephrased.
+- *Scope.* The matrix was built to test mito-nuclear coupling and its species set is small (46 terminal
+  branches, 45 with a lifespan and a mass) and its proteins were chosen for that question. A positive
+  result here is a lead for a gene set chosen for this question, not a genome-wide claim.
