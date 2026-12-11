@@ -1065,6 +1065,22 @@ def mitoport_rate_lifespan(
     rate_lifespan.main(genes, bl_dir, composition, tree, out, quality)
 
 
+@mitoport_app.command("coupling-branch-length")
+def mitoport_coupling_branch_length(
+    genes: GenesFile = paths.MITOPORT_GENES, bl_dir: BlDir = paths.MITOPORT_BL,
+    erc_file: Annotated[Path, typer.Option("--erc", help="erc.tsv of the same run, which the decomposition is checked against")] = paths.MITOPORT_OUT / "erc.tsv",
+    out: Annotated[Path, typer.Option("--out", help="the table to write")] = paths.MITOPORT_OUT / "coupling_branch_length.tsv",
+) -> None:
+    """H46: is complex I's terminal coupling absent, or only unmeasurable on short branches?
+
+    Splits H44's own per-species scores by how much substitution each terminal branch carries, and
+    reruns H44's control on each half with complex IV on that same half as the positive control.
+    Reads nothing new and needs no lifespan: the branch lengths and `erc.tsv` of an existing run.
+    """
+    from .mitoport import coupling_branch_length
+    coupling_branch_length.main(genes, bl_dir, erc_file, out)
+
+
 @mitoport_app.command("cytb-lifespan")
 def mitoport_cytb_lifespan(
     genes: GenesFile = paths.MITOPORT_GENES, bl_dir: BlDir = paths.MITOPORT_BL,

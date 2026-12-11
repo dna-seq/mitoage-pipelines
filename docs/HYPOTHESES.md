@@ -4564,10 +4564,19 @@ from job 6810674, `erc` from the same):
 1. Each species' terminal branch gets a **substitution load**: the mean of its raw terminal branch lengths
    over the 101 proteins, the same quantity H45's normalisation (B) divides by. Spearman of each group's
    per-species coupling score (`species_scores`) against it, over the 46.
-2. The H44 group test rerun on the species with the **longest half** of those loads (23), and separately on
-   the **shortest half** (23). The test itself is unchanged: Mann-Whitney, one-sided, complex I's 35 nuclear
-   subunits against the 22 cytosolic controls, each gene's value its coupling correlation computed over the
-   species of that subset only.
+2. H44's control test rerun on the species with the **longest half** of those loads (23), and separately on
+   the **shortest half** (23). The test itself is unchanged: `wilcoxon_control`, a one-sided paired Wilcoxon
+   signed-rank over the species of the subset, each species contributing its own median coupling score over
+   complex I's nuclear subunits against its own median over the cytosolic controls. The per-species scores
+   are the ones H44 read, **subset rather than recomputed**: recomputing would restandardise the z-ranks
+   within each half and ask a different question, and `check_decomposition` is run over all 46 first.
+
+**Corrected 2026-12-11, after reading the code and before running it.** The paragraph above first described
+the control as a Mann-Whitney over 35 subunits against 22 control genes, and concluded that its n therefore
+did not change across the splits. That was wrong: `wilcoxon_control` pairs **per species**, so halving the
+species halves the test's n, from 46 to 23, and the halves lose power directly, not only through
+attenuation. The bar below is written against the test as it is. Recorded rather than quietly fixed,
+because it moves the standard the result will be read against — which is the fault H37 is in this file for.
 
 **Positive control, read before anything else.** Complex IV on the same matrix and the same subsets. H44
 established that it passes over all 46 (p = 0.0004); if it fails on the *long* half, the subset is too small
@@ -4577,20 +4586,32 @@ to carry the test and **no complex I number is read** from that half.
 
 | complex IV | complex I | reading |
 |---|---|---|
-| passes long and short | passes long, fails short | theory 4 holds: it is attenuation, and the signal is there |
-| passes long and short | fails both | theory 4 dies: complex I's terminal coupling is absent, not hidden |
-| passes long, fails short | fails both | undecidable at this n; the short half is uninformative either way |
-| fails long | — | not assessed; the subsets are too small |
+| passes long | passes long | **theory 4 holds**: the signal is there and short branches were hiding it |
+| passes long and short | fails both | theory 4 is not supported — but see the power line below: this is a weak null, not a refutation |
+| passes long, fails short | fails long | the one informative negative: the subset that should show it most does not |
+| fails long | — | **not assessed**; the subsets are too small to carry the test at all |
 
-**Detectable effect at n** (the preamble's rule). The group test's n does not change across the splits — 35
-subunits against 22 controls throughout — so its power is the same in all three: by simulation it sees a
-shift of about **0.7 sd** at 80 % power, one-sided. What the split costs is the precision of each gene's
-correlation, computed over 23 species instead of 46, which attenuates a real shift rather than widening the
-test. The per-species Spearman of step 1 is over 46 and sees **|r| ≥ 0.40**; the halves are not used for it.
-So a failure on the short half is weak evidence by construction, and only the long half can carry a positive.
+**A null here does not kill theory 4**, and the entry says so before the run: at 23 species each half sees
+only a shift of 0.54 sd, against the 0.38 sd that H44's full 46 could already not detect. Only the first row
+is a result in the strong sense. The outcome worth having is the positive one.
 
-**Correction scope.** Holm over the **two** group tests that have a readable control (long half, short half);
-step 1's Spearman is descriptive and is reported uncorrected, labelled as such.
+**Detectable effect at n** (the preamble's rule), by simulation of the one-sided paired Wilcoxon at alpha
+0.05 and 80 % power, in standard deviations of the per-species difference:
+
+| test | n | smallest detectable shift |
+|---|---|---|
+| H44's reading, all terminal branches | 46 | 0.38 sd |
+| each half of this test | 23 | 0.54 sd |
+
+So **each half sees only an effect about 1.4 times the one H44 could already not see**, and the attenuation
+theory 4 proposes works in the same direction. A failure on either half is therefore weak evidence by
+construction and is not to be read as absence; only a **pass on the long half** can carry anything. Step 1's
+Spearman is over all 46 and sees |r| ≥ 0.40; the halves are not used for it.
+
+**Correction scope.** Holm over the **two** subset tests that have a readable control (long half, short
+half). H44's reading over all 46 is recomputed and printed for comparison but is **not** re-counted: it was
+its own registered test and is already published. Step 1's Spearman is descriptive and is reported
+uncorrected, labelled as such in the output.
 
 **Limit, stated in advance.** Splitting by substitution load splits by rate, and rate correlates with body
 size and with lifespan (H45: nuclear mass slope −0.314, 60 of 66 negative). A difference between the halves

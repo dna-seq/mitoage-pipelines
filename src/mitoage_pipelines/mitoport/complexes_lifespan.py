@@ -35,7 +35,12 @@ from .coupling_lifespan import (CONTROL, check_decomposition, contributions, rat
                                 species_scores)
 
 COMPLEXES = ("I", "V")
-NUCLEAR_OF = {"I": "complex I nuclear", "V": "complex V nuclear"}
+#: The nuclear group of each complex `wilcoxon_control` can be asked about. I and V are what H43 and H44
+#: test; III and IV are here so another module may use that same control with complex IV as its *positive*
+#: control (H46). Adding keys changes nothing for H43 or H44: both pass `complexes` explicitly and neither
+#: iterates this map.
+NUCLEAR_OF = {"I": "complex I nuclear", "III": "complex III nuclear",
+              "IV": "complex IV nuclear", "V": "complex V nuclear"}
 
 
 def series_for(complexes=COMPLEXES) -> dict[str, list[str]]:
