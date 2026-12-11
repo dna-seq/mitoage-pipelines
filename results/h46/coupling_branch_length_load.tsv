@@ -1,0 +1,15 @@
+score	n	rho	p	refused
+matrix, not respiratory / mt IV	46	-0.24293	0.10379	
+cytosolic control / mt I	46	0.23215	0.12056	
+cytochrome c / mt IV	46	0.21981	0.14215	
+complex I nuclear / mt IV	46	-0.19748	0.18834	
+cytochrome c / mt I	46	-0.12168	0.42051	
+complex II (no mt subunit) / mt IV	46	-0.10996	0.46694	
+complex III nuclear / mt IV	46	-0.10571	0.48444	
+complex II (no mt subunit) / mt I	46	-0.076906	0.61145	
+matrix, not respiratory / mt I	46	0.048847	0.74717	
+complex III nuclear / mt I	46	-0.044218	0.77045	
+complex IV nuclear / mt IV	46	-0.041814	0.78261	
+complex IV nuclear / mt I	46	-0.027876	0.85409	
+complex I nuclear / mt I	46	0.015726	0.91738	
+cytosolic control / mt IV	46	0.012396	0.93484	

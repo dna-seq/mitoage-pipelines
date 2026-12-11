@@ -4617,3 +4617,22 @@ uncorrected, labelled as such in the output.
 size and with lifespan (H45: nuclear mass slope −0.314, 60 of 66 negative). A difference between the halves
 is therefore confounded with life history, and this test cannot separate them. It can only say whether the
 signal reappears anywhere among terminal branches — which is what theory 4 asks.
+
+**Result (run 2026-12-11, code `cda5b48`, numbers in `results/h46/`). Both halves readable; complex I fails
+on both; theory 4 dies on both of its named tests.**
+
+- **Step 1.** The coupling score does not track substitution load. Nothing in the table of fourteen scores
+  reaches p < 0.05, and `complex I nuclear / mt I` — the one the theory is about — is rho **+0.016**,
+  p = 0.92, the flattest row of all. Largest anything: `matrix, not respiratory / mt IV`, −0.243, p = 0.10.
+- **Step 2.** Complex IV's control **passes on both halves** (long p = 0.0062, medians +0.0848 against
+  −0.0909; short p = 0.0098, +0.0273 against −0.0720), so both are read. Complex I: long p = 0.839, short
+  p = 0.612, Holm 1 on both. On the long half its subunits track their mitochondrial genes **less** than the
+  cytosolic controls do, +0.0667 against +0.0879 — the wrong sign, as over all 46 in H44.
+- **The registered power caveat is largely retired by the control.** The entry said a null at n = 23 would be
+  weak against a bar of 0.54 sd. But complex IV's coupling is found at n = 23 twice, on the short branches as
+  well as the long. Twenty-three terminal branches are enough to see coupling of complex IV's size; what is
+  left open is only how much smaller complex I's would have to be to hide.
+- **Reading, by the entry's own table**: row two, "fails both". The entry wrote that row as a weak null; the
+  control's double pass makes it stronger than that, though still not a zero.
+- Nothing new was computed: 101 existing gene trees, 53 seconds, no cluster. The decomposition check passed
+  over all 46 before any subset was taken (176 correlations, largest difference 0.0005).

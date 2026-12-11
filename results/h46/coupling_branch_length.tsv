@@ -1,0 +1,4 @@
+subset	n	control_complex	control_p	control_median	control_vs	readable	test_complex	test_p	test_median	test_vs	test_p_holm
+long	23	IV	0.0061871	0.084848	-0.090909	True	I	0.83896	0.066667	0.087879	1
+short	23	IV	0.0097786	0.027273	-0.07197	True	I	0.61161	-0.010606	0.021212	1
+all	46	IV	0.00041177	0.040152	-0.072348	True	I	0.79018	0.02803	0.063636	
