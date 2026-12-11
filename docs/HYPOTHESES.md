@@ -4240,6 +4240,22 @@ lifespan number is read.**
 recorded, uncorrected over 12 tests, not claimed. The direct test of its shared factor was run, as the
 maintainer asked, and this data cannot answer it.
 
+**Re-read 2026-12-11 under H45's normalisation, where a control that can pass exists** (`results/h45/`,
+no new run: the per-protein slopes were already in that table). H42's own control was the ratio of the
+mitochondrial rate to the nuclear background against body mass, and `docs/METHOD_REVIEW.md` shows it could
+not have passed: both sides fall with mass by almost the same amount (-0.279 against -0.314), so their
+ratio is flat, and -0.279 - (-0.314) = +0.035 is the control value H42 saw.
+
+Measured instead as each gene's own time-controlled rate, on the same 45 mammals, with the nuclear mass
+slope as a control that passes at p = 3e-13: **no mitochondrial gene's rate tracks lifespan**. Cytochrome b
+is +0.691, p = 0.37 (and +0.394, p = 0.56 under the broad-denominator form); the smallest p among the
+thirteen is COX3's 0.16, which is nothing at thirteen tests. Note the sign: under absolute measurement CYTB
+is slightly *positive*, where H42's anomaly was negative against the mitochondrial mean.
+
+**So H42's conclusion stands and its status improves**: not "unreadable because a control failed", but
+read and null. The anomaly it was chasing is a property of the ratio against the cytochrome b series, and
+H45 shows where the real lifespan-related rate signal in that matrix lives - the nuclear proteins.
+
 ## H43. Does the mito-nuclear coupling of complexes I and V depend on lifespan? (RM11's last item)
 
 **Question.** H41 asked this of complex IV and answered it: the positive control passed and the primary was

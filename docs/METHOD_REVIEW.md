@@ -95,7 +95,7 @@ the model for what the others should look like.
 
 ## Order of work, cheapest first
 
-1. H42's primary under H45's normalisation — one script, no cluster. **(1)**
+1. ~~H42's primary under H45's normalisation~~ **done 2026-12-11**: no mitochondrial gene's rate tracks lifespan, CYTB +0.691 p = 0.37, smallest of thirteen 0.16. H42 moves from unreadable to read and null. It needed no new run: the slopes were already in `results/h45/`. **(1)**
 2. Read H37 part A's registered correction. **(4)**
 3. Restate H28, H31, H34 part B and H36 step 3 in the roadmap as instrument failures, not nulls. **(2)**
 4. State the detectable effect at n for any further cybrid work before proposing it. **(3)**
