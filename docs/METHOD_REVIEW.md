@@ -66,13 +66,23 @@ than by more data: the same question on a matrix built for one complex restored 
 **Fix:** before any further cybrid or per-complex work, state the detectable effect at the available n. If
 the answer is "only a large effect", say that instead of running it.
 
-## 4. Correction scope decided the verdict
+## 4. Correction scope decided the verdict, and the wider one was chosen afterwards
 
-H37 part A passed under the entry's own correction and failed under a correction over all 768 cells. Both
-are defensible; which one was registered in advance is what decides whether the result is null. The entry
-should be re-read to confirm the wider correction was the registered one and not chosen after the fact.
+**Checked 2026-12-11, in the entry's own words.** H37 registered "the family-wise correction is over the 24
+genes within each test". Under that bar, **tRNA-Thr of ray-finned fishes counts**: GC skew +0.47 SD per
+tenfold lifespan, Holm p 0.012 with λ estimated, 0.00006 with λ fixed at 1. The correction over all 768
+cells, under which nothing counts, was applied on the same day *after* those numbers existed (code 8ddbb66,
+no new job), for a stated and good reason: a within-test correction over 32 such tests holds its condition
+with probability about 0.81 by chance alone.
 
-**Fix:** read the entry's own words; one minute, and it either clears or changes a verdict.
+So the tightening is defensible and the entry is honest about it — it keeps both readings and says plainly
+that the narrow one "is what the entry's bar as written says". But it is still **a decision rule changed
+after seeing the result**, in the direction of nullity. That is the mirror image of the usual fault, and it
+deserves the same name.
+
+**What follows:** tRNA-Thr in ray-finned fishes should be carried as a flagged candidate that passed the
+registered bar, not as nothing. And the family-wise scope belongs in the entry before the run, which is
+what every entry since has done.
 
 ## 5. The instrument answered a different question
 
@@ -96,6 +106,6 @@ the model for what the others should look like.
 ## Order of work, cheapest first
 
 1. ~~H42's primary under H45's normalisation~~ **done 2026-12-11**: no mitochondrial gene's rate tracks lifespan, CYTB +0.691 p = 0.37, smallest of thirteen 0.16. H42 moves from unreadable to read and null. It needed no new run: the slopes were already in `results/h45/`. **(1)**
-2. Read H37 part A's registered correction. **(4)**
+2. ~~Read H37 part A's registered correction~~ **done 2026-12-11**: the registered bar was the within-test one, tRNA-Thr passed it, and the wider correction came after the numbers. Carry it as a flagged candidate. **(4)**
 3. Restate H28, H31, H34 part B and H36 step 3 in the roadmap as instrument failures, not nulls. **(2)**
 4. State the detectable effect at n for any further cybrid work before proposing it. **(3)**
