@@ -8,6 +8,17 @@ checks: 2026-11-14, dataset revision 6efa0959282e, on which `controls` and `comp
 genome and a maximum lifespan); the command that produces each table is named. "Lifespan" is maximum
 recorded lifespan, log10 years. Nothing here is peer reviewed.
 
+**Three things an entry registers before its run** (added 2026-12-11 from `docs/METHOD_REVIEW.md`, which says
+what each one cost us):
+
+- **The detectable effect at the available n.** A null at an n that could only have seen a large effect is a
+  power limit, not a result, and is written as one. `METHOD_REVIEW.md` §3 holds the numbers for the sets we
+  keep reusing.
+- **The family-wise correction's scope.** H37's was widened after the numbers existed — for a good and stated
+  reason, but still a decision rule changed in sight of the result.
+- **For a probe built on a learned model, the calibration set with known answers it must pass first.** A model
+  that cannot separate cases we already know the answer to is not pointed at cases we do not (H29).
+
 ## Data
 
 - The MitoAge build: species table, lifespans, alignments of the 13 mitochondrial proteins (amino acids and

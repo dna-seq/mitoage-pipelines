@@ -66,6 +66,25 @@ than by more data: the same question on a matrix built for one complex restored 
 **Fix:** before any further cybrid or per-complex work, state the detectable effect at the available n. If
 the answer is "only a large effect", say that instead of running it.
 
+**Done 2026-12-11: the numbers, so the rule has something to quote.** Smallest correlation detectable at
+alpha 0.05 two-sided and 80 % power, by Fisher's z (`r = tanh((z_0.975 + z_0.80) / sqrt(n-3))`):
+
+| set | n | smallest detectable \|r\| | share of variance |
+|---|---|---|---|
+| cybrids (H16, H36) | 29 | 0.50 | 0.25 |
+| complex I and IV terminal branches (H43, H44) | 46 | 0.40 | 0.16 |
+| complex IV species (H41) | 49 | 0.39 | 0.15 |
+| the wide matrix (H41, H42) | 56 | 0.37 | 0.13 |
+| H45, time-controlled | 62 | 0.35 | 0.12 |
+
+**These are upper bounds on our sensitivity, not estimates of it.** They assume independent observations;
+every test above is a phylogenetic regression, whose effective sample size is smaller than n, so the real
+detectable effect is *larger* than each row. The two usable cybrid hosts support no correlation at all.
+
+**What follows:** the cybrid set can see only an effect explaining a quarter of the variance in the trait.
+A mito-nuclear incompatibility of that size would not have needed a learned model to find. So H16's and
+H36's nulls are consistent with any real effect below a half correlation, and should be quoted that way.
+
 ## 4. Correction scope decided the verdict, and the wider one was chosen afterwards
 
 **Checked 2026-12-11, in the entry's own words.** H37 registered "the family-wise correction is over the 24
@@ -107,5 +126,5 @@ the model for what the others should look like.
 
 1. ~~H42's primary under H45's normalisation~~ **done 2026-12-11**: no mitochondrial gene's rate tracks lifespan, CYTB +0.691 p = 0.37, smallest of thirteen 0.16. H42 moves from unreadable to read and null. It needed no new run: the slopes were already in `results/h45/`. **(1)**
 2. ~~Read H37 part A's registered correction~~ **done 2026-12-11**: the registered bar was the within-test one, tRNA-Thr passed it, and the wider correction came after the numbers. Carry it as a flagged candidate. **(4)**
-3. Restate H28, H31, H34 part B and H36 step 3 in the roadmap as instrument failures, not nulls. **(2)**
-4. State the detectable effect at n for any further cybrid work before proposing it. **(3)**
+3. ~~Restate H28, H31, H34 part B and H36 step 3 in the roadmap as instrument failures, not nulls~~ **done 2026-12-11**: RM11 in `dna-seq/mitoage` now carries them as one item that says they carry no information about incompatibility either way, with H29 named as the calibration that shows it. **(2)**
+4. ~~State the detectable effect at n for any further cybrid work before proposing it~~ **done 2026-12-11**: the table is in §3 above, and the rule is registered in the preamble of `docs/HYPOTHESES.md`. **(3)**
