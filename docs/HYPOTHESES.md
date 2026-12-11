@@ -4542,3 +4542,57 @@ slow-fast axis carries the composition signal better than lifespan alone).
 its first test. Theory 3, the replication-regime account, gains: composition follows life history while the
 mitochondrial *rate* does not, which is what a mutation-spectrum mechanism predicts and a rate mechanism
 does not.
+
+## H46. Is complex I's coupling absent, or only unmeasurable on short branches? (THEORIES.md theory 4)
+
+**Registered 2026-12-11, before any code.**
+
+**Hypothesis.** H43 found complex I's nuclear subunits following their own mitochondrial genes over 80
+branches (median +0.12 against the cytosolic controls, p = 0.0032) and H44 found the same test failing over
+the 46 terminal branches of a matrix built for complex I (p = 0.7902), on a matrix demonstrably sound because
+complex IV recovers on it at p = 0.0004. `docs/THEORIES.md` theory 4 says the difference is **how much
+substitution a branch carries, not what kind of branch it is**: a terminal branch is short, a coupling score
+is a correlation of rates, and a correlation of two noisy rates is attenuated towards zero. If that is the
+whole story, complex I's coupling should reappear on the terminal branches that carry the most substitution.
+
+**The competing account**, which the same test separates: complex I's coupling is simply absent among living
+species and present only deeper in the tree. Then no subset of terminal branches recovers it.
+
+**Test.** On the complex-I matrix of H44 (101 genes, 51 species, 46 with a terminal branch; branch lengths
+from job 6810674, `erc` from the same):
+
+1. Each species' terminal branch gets a **substitution load**: the mean of its raw terminal branch lengths
+   over the 101 proteins, the same quantity H45's normalisation (B) divides by. Spearman of each group's
+   per-species coupling score (`species_scores`) against it, over the 46.
+2. The H44 group test rerun on the species with the **longest half** of those loads (23), and separately on
+   the **shortest half** (23). The test itself is unchanged: Mann-Whitney, one-sided, complex I's 35 nuclear
+   subunits against the 22 cytosolic controls, each gene's value its coupling correlation computed over the
+   species of that subset only.
+
+**Positive control, read before anything else.** Complex IV on the same matrix and the same subsets. H44
+established that it passes over all 46 (p = 0.0004); if it fails on the *long* half, the subset is too small
+to carry the test and **no complex I number is read** from that half.
+
+**What each outcome means, written before the numbers exist.**
+
+| complex IV | complex I | reading |
+|---|---|---|
+| passes long and short | passes long, fails short | theory 4 holds: it is attenuation, and the signal is there |
+| passes long and short | fails both | theory 4 dies: complex I's terminal coupling is absent, not hidden |
+| passes long, fails short | fails both | undecidable at this n; the short half is uninformative either way |
+| fails long | — | not assessed; the subsets are too small |
+
+**Detectable effect at n** (the preamble's rule). The group test's n does not change across the splits — 35
+subunits against 22 controls throughout — so its power is the same in all three: by simulation it sees a
+shift of about **0.7 sd** at 80 % power, one-sided. What the split costs is the precision of each gene's
+correlation, computed over 23 species instead of 46, which attenuates a real shift rather than widening the
+test. The per-species Spearman of step 1 is over 46 and sees **|r| ≥ 0.40**; the halves are not used for it.
+So a failure on the short half is weak evidence by construction, and only the long half can carry a positive.
+
+**Correction scope.** Holm over the **two** group tests that have a readable control (long half, short half);
+step 1's Spearman is descriptive and is reported uncorrected, labelled as such.
+
+**Limit, stated in advance.** Splitting by substitution load splits by rate, and rate correlates with body
+size and with lifespan (H45: nuclear mass slope −0.314, 60 of 66 negative). A difference between the halves
+is therefore confounded with life history, and this test cannot separate them. It can only say whether the
+signal reappears anywhere among terminal branches — which is what theory 4 asks.
