@@ -72,6 +72,21 @@ alone.
 
 **Kill it with:** no correlation with branch length, and complex I still failing on its longest branches.
 
+> **Dead, 2026-12-11 (H46, `results/h46/`).** Both halves of the kill condition happened. The coupling score
+> does not track substitution load at all — `complex I nuclear / mt I` gives rho **+0.016, p = 0.92**, the
+> flattest of fourteen scores, and nothing in that table reaches p < 0.05. And complex I still fails on its
+> longest terminal branches (p = 0.839), where its subunits track their mitochondrial genes *less* than the
+> cytosolic controls do, +0.0667 against +0.0879.
+>
+> **The control is what makes this more than a null.** Complex IV's coupling is recovered at n = 23 on the
+> long half *and* on the short half (p = 0.0062 and 0.0098). So short terminal branches are not too noisy to
+> carry a coupling signal: complex IV's shows up in them. The attenuation account is refuted on its own
+> ground, not merely unsupported.
+>
+> What survives: the difference between complex I's 80-branch result (H43, +0.12, p = 0.0032) and its
+> terminal-branch failure is real and still unexplained — but it is **not** a matter of how much substitution
+> a branch carries. A theory of it has to say what is different about terminal branches other than length.
+
 ## 5. The longevity signal sits in our control set
 
 In the coupling matrix the strongest lifespan-related signal is not in any mitochondrial group: it is in the
@@ -113,3 +128,17 @@ clearly non-null life-history rate signal we have is **in the nuclear control se
 Three of the six (2, 4, 5) can be tested this week on data already committed, and none needs the cluster.
 Theory 5 is the one that would change what the paper is about, and it is also the one most likely to die at
 its first test, which is why it is worth running first.
+
+## Where the six stand, 2026-12-11
+
+| theory | tested | outcome |
+|---|---|---|
+| 1. Composition without machinery | not yet | stands; no protein-level test has passed with its control intact |
+| 2. The slow-fast axis is the predictor | not yet | its screen is the cheapest test left |
+| 3. Replication regime | not yet | gained indirectly from H45: composition follows life history, mitochondrial *rate* does not |
+| 4. Coupling is branch length, not lifespan | **H46** | **dead**, on both halves of its own kill condition |
+| 5. The longevity signal is in our control set | **H45** | stood at its first test |
+| 6. A mammalian regime, not a vertebrate law | not yet | its sign-flip reading is already computed and unread |
+
+Two down, and the two that were run are the two the file called most likely to die first. Theory 4 died;
+theory 5, the one that would change what the paper is about, did not.
