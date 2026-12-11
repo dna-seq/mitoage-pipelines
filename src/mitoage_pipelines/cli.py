@@ -1048,6 +1048,23 @@ def mitoport_complexes_lifespan(
     complexes_lifespan.main(genes, bl_dir, erc_file, composition, tree, out, quality, cx)
 
 
+@mitoport_app.command("rate-lifespan")
+def mitoport_rate_lifespan(
+    genes: GenesFile = paths.MITOPORT_GENES, bl_dir: BlDir = paths.MITOPORT_BL,
+    composition: Composition = COMPOSITION,
+    tree: Annotated[Path, typer.Option("--tree", help="the dated species tree, from `longevity dated-tree`")] = paths.DATED_TREE,
+    quality: Annotated[Optional[Path], typer.Option("--quality", help="species whose lifespan record is of high or acceptable quality")] = paths.QUALITY_OK,
+    out: Annotated[Path, typer.Option("--out", help="the table to write")] = paths.MITOPORT_OUT / "rate_lifespan.tsv",
+) -> None:
+    """H45: each protein's own terminal rate against lifespan, time-controlled and ratio-free.
+
+    Tests whether H41's control-set anomaly survives when the rate is measured against time rather
+    than against one gene's series. Reads nothing new: the branch lengths of an existing run.
+    """
+    from .mitoport import rate_lifespan
+    rate_lifespan.main(genes, bl_dir, composition, tree, out, quality)
+
+
 @mitoport_app.command("cytb-lifespan")
 def mitoport_cytb_lifespan(
     genes: GenesFile = paths.MITOPORT_GENES, bl_dir: BlDir = paths.MITOPORT_BL,
