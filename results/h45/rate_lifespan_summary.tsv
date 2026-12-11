@@ -1,0 +1,3 @@
+normalisation	n_species	control_mass_median	control_mass_p	control_passed	cytosolic_median	cytosolic_p	n_cytosolic	mitochondrial_median	mitochondrial_p	n_mitochondrial	cytosolic_below_mitochondrial_p	cytosolic_p_holm
+time_controlled	45	-0.272749	2.9572e-13	True	-0.926511	0.00516224	22	0.29426	0.936401	13	0.0049755	0.00516224
+broad_denominator	45	-0.0419757	0.0229011	True	-1.32372	0.00142574	22	-0.00328447	0.393433	13	0.00604941	0.00285149

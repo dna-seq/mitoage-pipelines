@@ -4484,3 +4484,34 @@ genome-wide rate–longevity relationship as contamination.
 - *Scope.* The matrix was built to test mito-nuclear coupling and its species set is small (46 terminal
   branches, 45 with a lifespan and a mass) and its proteins were chosen for that question. A positive
   result here is a lead for a gene set chosen for this question, not a genome-wide claim.
+
+**Result, 2026-12-11: the signal survives, and it is nuclear** (`results/h45/`; code and tests bc68c1f, run
+from a fresh clone of `main` on the login node over the H44 matrix, 45 mammals, 101 proteins).
+
+**The positive control passes under both normalisations** — the established decline of substitution rate
+with body size is present in this matrix's nuclear proteins (median mass slope −0.273, p = 3.0e-13 under
+(A); −0.042, p = 0.023 under (B)). H42 failed the same kind of control on the *mitochondrial* side of this
+same matrix, so the difference between the two sides is itself part of the answer.
+
+- **(A) time-controlled, the real test:** cytosolic lifespan slopes median **−0.927, p = 0.0052** (Holm
+  0.0052), 17 of 22 negative. Mitochondrial genes: median **+0.294, p = 0.94**, only 3 of 13 negative.
+  Cytosolic below mitochondrial, p = 0.0050.
+- **(B) broad denominator:** cytosolic median −1.324, p = 0.0014 (Holm 0.0029); mitochondrial −0.003,
+  p = 0.39; cytosolic below mitochondrial p = 0.0061.
+- Other nuclear proteins sit with the cytosolic ones (43 of 66 negative under (A)).
+
+**Reading.** H41's anomaly was not the ratio. With no ratio and time divided out, nuclear substitution
+rates decline with lifespan in these mammals and mitochondrial ones do not. Two things follow, and only the
+second is new: the first is that **our matrix reproduces the established nuclear rate–life-history effect**,
+on the very proteins the coupling tests treat as a nuisance background; the second is that **the
+mitochondrial genes are decoupled from it** — flat, and tilted the other way under (A).
+
+**What this is not.** Not a genome-wide claim: 45 mammals, and 101 proteins chosen to test mito-nuclear
+coupling rather than this. Not a discovery of the nuclear effect, which is established. Not a statement
+about lifespan rather than generation time, which these data cannot separate (H11 already shows the
+slow-fast axis carries the composition signal better than lifespan alone).
+
+**What it does to the theories.** `docs/THEORIES.md` theory 5 predicted exactly this pattern and stands at
+its first test. Theory 3, the replication-regime account, gains: composition follows life history while the
+mitochondrial *rate* does not, which is what a mutation-spectrum mechanism predicts and a rate mechanism
+does not.
