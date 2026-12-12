@@ -71,9 +71,24 @@ def diagnose(own: dict, other: dict, tier: str) -> tuple[str, str]:
         return "reversed deposit", "the family's arrangement read from the other strand: the record is the other strand"
     ca, cb = Counter(_names(a)), Counter(_names(b))
     if ca != cb:
-        lost = sorted((cb - ca).elements()); extra = sorted((ca - cb).elements())
-        return "gene content", "; ".join(x for x in (f"absent here: {', '.join(lost)}" if lost else "",
-                                                       f"extra here: {', '.join(extra)}" if extra else "") if x)
+        # Presence is a question about the SET of genes, not about how many times each is annotated.
+        # Subtracting the two multisets conflates them: where the family's record annotates a gene twice
+        # and this one annotates it once, `cb - ca` yields that gene and the record is reported as
+        # missing a gene it has. That is not hypothetical -- it put *Phalacrocorax auritus* NC_052822.1
+        # in the published supplement as lacking ND6 (v0.3 to v0.5), when the record annotates ND6 once
+        # and its two Phalacrocoracidae relatives annotate it twice each. The duplicate is the anomaly,
+        # and it is in the other record.
+        sa, sb = set(ca), set(cb)
+        lost, extra = sorted(sb - sa), sorted(sa - sb)
+        if lost or extra:
+            return "gene content", "; ".join(x for x in (f"absent here: {', '.join(lost)}" if lost else "",
+                                                         f"extra here: {', '.join(extra)}" if extra else "") if x)
+        twice_there = sorted(g for g in cb if cb[g] > ca[g])
+        twice_here = sorted(g for g in ca if ca[g] > cb[g])
+        return "duplicate annotation", "; ".join(x for x in (
+            f"annotated more than once here: {', '.join(twice_here)}" if twice_here else "",
+            f"annotated more than once in the family's record: {', '.join(twice_there)}" if twice_there else "",
+        ) if x)
     if canonical(["+" + x for x in _names(a)]) == canonical(["+" + x for x in _names(b)]):
         sa = {t[1:]: t[0] for t in a.split(" ")}; sb = {t[1:]: t[0] for t in b.split(" ")}
         diff = sorted(x for x in sa if sa[x] != sb.get(x))

@@ -425,3 +425,4 @@ def test_warnings_are_counted_by_reason():
         w.add("same reason", s)
     w.add("another")
     assert w.lines() == ["step: another: 1", "step: same reason: 2 (first: x)"]
+
