@@ -44,7 +44,7 @@ echo "selections: $(ls "$WIDEN_SEL"/*.faa | wc -l)"
 run () {   # core_share drop_share reuse
   echo "=== core-share $1 drop-share $2 ==="
   uv run --frozen mitoage mitoport align \
-    --data "$WIDEN_BUILD" --sel "$WIDEN_SEL" --tree "$WIDEN_TREE" \
+    --build "$WIDEN_BUILD" --sel "$WIDEN_SEL" --tree "$WIDEN_TREE" \
     --mafft-dir out/widen/mafft --aln-dir out/widen/aln \
     --topology "out/widen/topology-$1-$2.nwk" --genes "out/widen/genes-$1-$2.txt" \
     --species "out/widen/species-$1-$2.txt" --threads "$SLURM_CPUS_PER_TASK" \
