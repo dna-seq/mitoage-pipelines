@@ -4782,6 +4782,14 @@ and the two are reported side by side, as this entry said in advance they would 
 **Complexes I and V: still not assessed**, their own controls failing at p = 0.093 and p = 0.920. Complex
 III, read uncorrected beside IV as H41 read it, gives +0.193 [−0.504, +0.890], p = 0.583.
 
+**Which kind of "not assessed" complex I's is, checked rather than assumed.** The run prints the two score
+distributions' medians, not the paired difference the test is on; rebuilding the per-species scores shows a
+median paired difference of **+0.048 against a spread of 0.51**, with 51 of 89 species on the right side.
+The statistic is behaving correctly and the effect is simply small relative to its noise. Complex I's
+control also improves with the matrix — p = 0.221 at 70 species, p = 0.093 at 89 — so on the evidence here
+complex I's coupling is **not yet measurable at these species counts**, rather than shown to be absent. No
+rung of this ladder can settle it: the one below the one used leaves 21 nuclear genes of 114.
+
 **Said beside those numbers, because the entry requires it.** A negative control rejects where the primary
 does not (cytochrome c against complex IV's mitochondrial genes, slope −0.892, p = 0.015) — with the
 opposite sign, so it is not the entry's "not specific to coupling" case, but it is the anomaly H41

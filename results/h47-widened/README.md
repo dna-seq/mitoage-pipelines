@@ -68,6 +68,33 @@ passes. Whether the first fact causes the second is not shown by this run and is
 reader is entitled to the possibility, and no rung of this ladder can separate "complex I's coupling is not
 there" from "complex I's coupling was measured on what was left of complex I".
 
+## The look the ladder's middle rung asked for, now taken
+
+Rung 0.05 was flagged with a question rather than an answer: complex I's two medians sat on the right side
+of each other (0.179 against 0.021) and the test still did not reject at 70 species, and that looked odd
+enough to check before the ladder's verdict was written. It was checked by rebuilding the per-species
+scores from the run's own `erc.tsv` and branch lengths.
+
+**There is nothing wrong with the statistic.** The two numbers the run prints are the medians of the two
+score distributions *separately*; the test is on the **paired** difference, and that difference is wide:
+
+| complex | n | median paired difference | spread (sd) | species on the right side | p |
+|---|---:|---:|---:|---:|---:|
+| I | 89 | **+0.048** | 0.51 | 51 of 89 (57%) | 0.093 |
+| V | 89 | −0.050 | 0.49 | 38 of 89 (43%) | 0.920 |
+
+The two scores correlate +0.62 across species, with large residual scatter, so a gap of 0.14 between the
+marginal medians is a per-species advantage of about 0.05 against a spread of half a unit. A one-sided
+Wilcoxon on that is exactly where it should be. **Complex I's control is an honest underpowered negative,
+not an artefact of the test.**
+
+**And it is moving with the species count.** Complex I's control gave p = 0.221 at 70 species and p = 0.093
+at 89 — the same direction, half the p value, for 19 more species. That is two points and not a trend worth
+extrapolating from, but it is enough to say which of the two readings of "not assessed" this run supports:
+complex I's coupling is **not yet measurable here**, rather than demonstrably absent. The ladder cannot
+settle it, because its bottom rung is the one that was just used and the rung below it leaves 21 nuclear
+genes of 114, which is not a matrix for this question at all.
+
 ## One deviation from the registered entry
 
 The entry said Holm across **four** complexes' primaries. The run corrects across **two** — complexes I and
