@@ -556,10 +556,12 @@ until it is done H7 is neither confirmed nor labelled inconclusive.
   are stated rather than tested here. And nothing in it addresses the normalisation question that the
   published disagreement is really about — H7 already answers that by using cherries.
 
-**Sizing, from the measurement above and not invented.** 339 cherries x 13 genes = 4,407 SLAC runs at about
-11 seconds each is roughly 13 CPU-hours, trivially parallel as a Slurm array over genes. The concatenated
-run is 13 times longer per trio and is sized from its own measurement before it is submitted, not from this
-one.
+**Sizing, from a measurement and not invented, corrected once.** The first estimate here took the smoke
+test's 10.6 seconds as the rate. That run asked SLAC for 100 ancestor samples, which this one does not; with
+`--samples 0` a trio takes **2.37 seconds for one gene and 2.54 seconds for all thirteen concatenated**, the
+cost being process start-up rather than alignment length. So 339 cherries x 14 columns (the 13 genes and the
+concatenation) is about **3.3 CPU-hours**, which is one ordinary job rather than an array, and avoids a
+merge step that would be a second code path for the control and the tests to go wrong in.
 
 **Result.** Not run yet.
 
