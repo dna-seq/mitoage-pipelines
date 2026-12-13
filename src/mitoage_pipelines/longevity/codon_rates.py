@@ -41,7 +41,7 @@ from Bio import Phylo
 from ..genes import MT_GENES
 from ..seqio import read_fasta
 from .rates import (
-    CONCAT, MIN_CODONS, SATURATED_DS, cherries, code_tables, outgroup_for, parent_map, select, test_contrasts,
+    CONCAT, MIN_CODONS, SATURATED_DS, cherries, code_tables, outgroup_for, parent_map, run_tests, select,
 )
 
 # MIN_CODONS, SATURATED_DS and CONCAT are H7's own, imported rather than restated: a threshold of this
@@ -292,17 +292,9 @@ def main(data: Path, composition: Path, fourfold: Path, tree_file: Path, out: Pa
     # From here the frame carries H7's saturation flag, so "with and without saturated pairs" means the
     # same set of pairs in both runs.
     flagged = with_h7_flag(c, old)
-    tests = []
-    for scope, frame in [("all", flagged), *[(k, g) for k, g in flagged.groupby("class")]]:
-        for saturated in (True, False):
-            sub = frame if saturated else frame[~frame.saturated]
-            for y, per_time, cov in [("d_dS", False, None), ("d_dS", True, None), ("d_dN", False, None),
-                                     ("d_dN", True, None), ("d_w", False, None), ("d_dS", False, ["d_lm"]),
-                                     ("d_dN", False, ["d_lm"])]:
-                for gene, g in sub.groupby("gene"):
-                    r = test_contrasts(g, y, per_time=per_time, covariates=cov)
-                    if r is not None:
-                        tests.append({"scope": scope, "gene": gene, "y": y, "per_time": per_time,
-                                      "covariates": ",".join(cov or []), "with_saturated": saturated, **r})
-    pd.DataFrame(tests).to_csv(out / "codon_rates.tsv", sep="\t", index=False, float_format="%.6g")
+    # H7's own test stage, called rather than restated: the same scopes, the same five normalisations and
+    # the same false-discovery correction within the same blocks. The first version of this file looped
+    # over its own list of seven and applied no correction at all, which would have made the two runs
+    # incomparable in the one way this entry says they are comparable.
+    run_tests(flagged).to_csv(out / "codon_rates.tsv", sep="\t", index=False, float_format="%.5g")
     return c

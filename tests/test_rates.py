@@ -185,3 +185,47 @@ class TestContrastTest:
         df.loc[:4, "d_lm"] = np.nan
         assert rates.test_contrasts(df, "d_dS")["n"] == 30
         assert rates.test_contrasts(df, "d_dS", covariates=["d_lm"])["n"] == 25
+
+
+class TestTheSharedTestStage:
+    """`run_tests` is called by both H7 and H48, so a difference between the two runs is the estimator."""
+
+    @staticmethod
+    def _contrasts(n=40, seed=3):
+        import numpy as np
+        import pandas as pd
+        rng = np.random.default_rng(seed)
+        rows = []
+        for gene in ["ND6", "CYTB", rates.CONCAT]:
+            for i in range(n):
+                rows.append({"class": "Mammalia" if i % 2 else "Aves", "gene": gene,
+                             "d_ll": rng.normal(), "d_lm": rng.normal(), "time_my": abs(rng.normal()) + 1,
+                             "d_dS": rng.normal(0.01, 0.05), "d_dN": rng.normal(0, 0.02),
+                             "d_w": rng.normal(0, 0.1), "saturated": i >= n - 2})
+        return pd.DataFrame(rows)
+
+    def test_it_reports_every_normalisation_in_every_scope_both_ways(self):
+        res = rates.run_tests(self._contrasts())
+        assert set(res.normalisation) == set(rates.NORMALISATIONS)
+        assert set(res["class"]) == {"all", "Mammalia", "Aves"}
+        assert set(res.includes_saturated) == {True, False}
+        assert {"p", "q", "slope", "n"} <= set(res.columns)
+
+    def test_the_correction_is_applied_within_a_block_and_blocks_are_not_pooled(self):
+        from statsmodels.stats.multitest import multipletests
+        res = rates.run_tests(self._contrasts())
+        for key, block in res.groupby(["class", "normalisation", "includes_saturated"]):
+            expected = multipletests(block.p.to_numpy(), method="fdr_bh")[1]
+            assert block.q.to_numpy() == pytest.approx(expected, rel=1e-12), key
+        # Pooling every test into one family would give different q values, which is what this guards.
+        pooled = multipletests(res.p.to_numpy(), method="fdr_bh")[1]
+        assert not np.allclose(sorted(pooled), sorted(res.q.to_numpy()))
+
+    def test_q_is_never_below_its_own_p(self):
+        res = rates.run_tests(self._contrasts())
+        assert (res.q >= res.p - 1e-12).all()
+
+    def test_an_empty_frame_gives_an_empty_table_rather_than_raising(self):
+        import pandas as pd
+        empty = self._contrasts().iloc[0:0]
+        assert rates.run_tests(empty).empty

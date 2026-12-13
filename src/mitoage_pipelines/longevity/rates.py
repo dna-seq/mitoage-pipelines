@@ -279,19 +279,17 @@ def select(data: Path, composition: Path, fourfold: Path, tree_file: Path) -> pd
     return sp[sp.slug.isin(present)].reset_index(drop=True)
 
 
-def main(data: Path, composition: Path, fourfold: Path, tree_file: Path, out: Path) -> pd.DataFrame:
-    """Writes rate_contrasts.tsv (one row per cherry and gene) and rates.tsv (the tests)."""
-    out.mkdir(parents=True, exist_ok=True)
-    sp = select(data, composition, fourfold, tree_file)
-    print(f"default dataset with a tip in the dated tree: {len(sp)} species")
-    contrasts = build_contrasts(data, sp, tree_file)
-    if contrasts.empty:
-        raise SystemExit("no cherry of the dated tree has two species of the default dataset")
-    contrasts.to_csv(out / "rate_contrasts.tsv", sep="\t", index=False, float_format="%.6g")
-    concat = contrasts[contrasts.gene == CONCAT]
-    print(f"cherries: {concat.shape[0]} pairs; rows {len(contrasts)}; "
-          f"dS > {SATURATED_DS} in {concat.saturated.mean():.1%} of concatenated pairs")
+def run_tests(contrasts: pd.DataFrame) -> pd.DataFrame:
+    """Every test of H7, over its scopes, genes and normalisations, with its false-discovery correction.
 
+    Pulled out of `main` so that H48 (`codon_rates.py`), which changes the estimator and nothing else, runs
+    the same tests in the same scopes under the same correction by calling this rather than by restating
+    it. A second copy of this loop would be a second thing that could differ, and then a moved answer could
+    not be blamed on the estimator.
+
+    The correction is applied within each (class, normalisation, saturated-or-not) block, as H7 applies it:
+    the tests of one block are one family, and the blocks are not pooled.
+    """
     rows = []
     for cls in [*sorted(contrasts["class"].dropna().unique()), "all"]:
         by_class = contrasts if cls == "all" else contrasts[contrasts["class"] == cls]
@@ -310,9 +308,27 @@ def main(data: Path, composition: Path, fourfold: Path, tree_file: Path, out: Pa
                         rows.append({"class": cls, "gene": gene, "normalisation": label,
                                      "includes_saturated": with_saturated, **r})
     res = pd.DataFrame(rows)
+    if res.empty:
+        return res
     res["q"] = res.groupby(["class", "normalisation", "includes_saturated"]).p.transform(
         lambda p: pd.Series(multipletests(p, method="fdr_bh")[1], index=p.index))
-    res = res.sort_values("p").reset_index(drop=True)
+    return res.sort_values("p").reset_index(drop=True)
+
+
+def main(data: Path, composition: Path, fourfold: Path, tree_file: Path, out: Path) -> pd.DataFrame:
+    """Writes rate_contrasts.tsv (one row per cherry and gene) and rates.tsv (the tests)."""
+    out.mkdir(parents=True, exist_ok=True)
+    sp = select(data, composition, fourfold, tree_file)
+    print(f"default dataset with a tip in the dated tree: {len(sp)} species")
+    contrasts = build_contrasts(data, sp, tree_file)
+    if contrasts.empty:
+        raise SystemExit("no cherry of the dated tree has two species of the default dataset")
+    contrasts.to_csv(out / "rate_contrasts.tsv", sep="\t", index=False, float_format="%.6g")
+    concat = contrasts[contrasts.gene == CONCAT]
+    print(f"cherries: {concat.shape[0]} pairs; rows {len(contrasts)}; "
+          f"dS > {SATURATED_DS} in {concat.saturated.mean():.1%} of concatenated pairs")
+
+    res = run_tests(contrasts)
     res.to_csv(out / "rates.tsv", sep="\t", index=False, float_format="%.5g")
     head = res[(~res.includes_saturated) & (res.gene == CONCAT)].sort_values("p")
     with pd.option_context("display.width", 220):
