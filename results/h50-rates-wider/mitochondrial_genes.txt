@@ -1,0 +1,36 @@
+== time_controlled: the thirteen mitochondrial genes on lifespan, mass in the model
+  MT-ATP8    -1.2544  [-2.427, -0.082]  p=0.0390  q=0.508
+  MT-ATP6    +0.3026  [-0.338, +0.943]  p=0.3570  q=0.960
+  MT-ND4L    -0.6122  [-1.977, +0.753]  p=0.3819  q=0.960
+  MT-ND6     +0.3787  [-0.857, +1.615]  p=0.5498  q=0.960
+  MT-COX1    +0.4406  [-0.998, +1.879]  p=0.5499  q=0.960
+  MT-ND5     -0.1514  [-0.693, +0.390]  p=0.5852  q=0.960
+  MT-ND3     +0.2980  [-1.232, +1.828]  p=0.7036  q=0.960
+  MT-ND2     -0.0993  [-0.757, +0.558]  p=0.7679  q=0.960
+  MT-ND1     +0.1105  [-0.761, +0.982]  p=0.8043  q=0.960
+  MT-ND4     -0.0851  [-0.977, +0.806]  p=0.8519  q=0.960
+  MT-CYTB    +0.0506  [-0.736, +0.837]  p=0.8999  q=0.960
+  MT-COX3    +0.0400  [-1.141, +1.221]  p=0.9472  q=0.960
+  MT-COX2    +0.0432  [-1.657, +1.743]  p=0.9604  q=0.960
+  median mass slope: mitochondrial -0.1395, cytosolic -0.1329, other nuclear -0.2676, all nuclear -0.2540
+  H42's control in METHOD_REVIEW's closed form (mitochondrial - all nuclear): +0.1145
+  mitochondrial mass slopes below zero: 13 of 13
+
+== broad_denominator: the thirteen mitochondrial genes on lifespan, mass in the model
+  MT-ATP6    +0.5291  [+0.026, +1.032]  p=0.0423  q=0.451
+  MT-ATP8    -1.0279  [-2.123, +0.068]  p=0.0694  q=0.451
+  MT-CYTB    +0.3687  [-0.151, +0.889]  p=0.1682  q=0.719
+  MT-ND6     +0.5515  [-0.556, +1.659]  p=0.3318  q=0.719
+  MT-COX1    +0.6671  [-0.678, +2.013]  p=0.3340  q=0.719
+  MT-ND1     +0.3369  [-0.353, +1.027]  p=0.3411  q=0.719
+  MT-ND5     +0.0810  [-0.127, +0.289]  p=0.4480  q=0.719
+  MT-ND3     +0.5245  [-0.940, +1.989]  p=0.4845  q=0.719
+  MT-ND4L    -0.3858  [-1.617, +0.845]  p=0.5407  q=0.719
+  MT-ND2     +0.1271  [-0.347, +0.601]  p=0.6003  q=0.719
+  MT-COX3    +0.2665  [-0.750, +1.283]  p=0.6088  q=0.719
+  MT-ND4     +0.1413  [-0.577, +0.860]  p=0.7009  q=0.741
+  MT-COX2    +0.2697  [-1.323, +1.862]  p=0.7408  q=0.741
+  median mass slope: mitochondrial -0.0554, cytosolic -0.0581, other nuclear -0.1900, all nuclear -0.1731
+  H42's control in METHOD_REVIEW's closed form (mitochondrial - all nuclear): +0.1177
+  mitochondrial mass slopes below zero: 10 of 13
+

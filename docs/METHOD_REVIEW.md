@@ -39,6 +39,14 @@ species.
 **Fix, cheap:** re-read H42's primary under the H45 normalisation, where a working control exists. One
 script, no cluster.
 
+**Done, twice, and this section's arithmetic was then checked on a second matrix.** The re-read on H45's
+own 45 mammals is in H42's entry (2026-12-11). H50 ran the same readout on H47's widened matrix, 87
+species: the nuclear mass control passes at p = 3.9e-13, no mitochondrial gene's rate tracks lifespan
+(cytochrome b +0.051, 95% interval [−0.736, +0.837]), and **the closed form above — the difference of the
+two median mass slopes — is +0.115 at 87 species against H42's +0.035 at 49**, still positive where the
+control required negative, while 13 of 13 mitochondrial mass slopes are themselves negative. The ratio
+cancels the effect at either species count, which is what this section claimed.
+
 ---
 
 ## 2. "The model loses to a simpler baseline" is not a result about mitochondria

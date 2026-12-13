@@ -725,6 +725,39 @@ measurement that answered H42, on twice as many of them.
   lifespan and one adult mass per species. (5) The widening gave up 23 nuclear genes, so the control and
   other-nuclear sets are not the sets H45 used; their sizes are reported beside every slope.
 
+**Result** (2026-12-14, login node, fresh clone of `main` at `a938934`, reading H47's rung-0.02 branch
+lengths from Slurm job 6849697 and that run's controls table; `results/h50-rates-wider/`). **91 proteins —
+13 mitochondrial, 13 cytosolic controls, 65 other nuclear — over 89 terminal branches, of which 87 species
+are read.** H45 read 45 species, 22 cytosolic controls and 66 other nuclear: the widening nearly doubles
+the species and takes away nine of the twenty-two controls.
+
+- *The positive control passes* on both normalisations: the nuclear mass slope is −0.254 (p = 3.9e-13)
+  under (A) and −0.173 (p = 1.5e-10) under (B). The lifespan numbers are read.
+- *The cytosolic finding replicates under (A), the test this entry named as the real one*: **−0.487,
+  p = 0.016**, Holm 0.033, against H45's −0.927 at p = 0.0052 on 45 species. Under **(B) it does not**
+  (−0.222, p = 0.137), and (B) is the normalisation the entry said in advance is not comparable term by
+  term, its denominator being a mean over 91 proteins here against 101 there.
+- *H45's sharpest statement loses its significance*: cytosolic below mitochondrial was p = 0.0050 and
+  0.0061, and is **0.076 and 0.062** here, the same direction both times. That comparison is 13 proteins
+  against 13 where H45 had 22 against 13, and it is the clearest cost of the widening.
+- *H42's question: the null holds, with a narrower interval.* **No mitochondrial gene's rate tracks
+  lifespan** — the smallest p over the thirteen is 0.039 under (A) and 0.042 under (B), which are q = 0.51
+  and q = 0.45 at thirteen tests. **Cytochrome b is +0.051, 95% interval [−0.736, +0.837], p = 0.90**,
+  where H45 read +0.691 at p = 0.37 on 45 species. By this entry's rule that is H42's null confirmed on the
+  wider matrix, and it is the strongest form the answer has had: a bounded no, not an unreadable test.
+- *The prediction this entry made held.* H42's own control, in METHOD_REVIEW §1's closed form (the
+  difference of the two median mass slopes), is **+0.115** under (A) and +0.118 under (B) — positive where
+  it required negative, at 87 species as at 49. That form is a difference of medians read off this run's
+  table, not H42's regression refitted, and is reported as the check on §1's arithmetic and nothing else.
+  Beside it: **13 of 13 mitochondrial genes have a negative mass slope** under (A). The mitochondrial rate
+  does fall with body size; it is the ratio that cancels it, as §1 said.
+
+**Reading.** The lifespan-related rate signal is nuclear and survives the widening; the mitochondrial rates
+stay flat, cytochrome b's most tightly of all. **H45's verdict stands with one qualifier** — its contrast
+against the mitochondrial genes is no longer significant on a matrix with nine fewer control proteins.
+**H42's question is answered and closed.** Neither result is new biology: the nuclear rate falling with
+longevity is established, and what this shows is that our own matrix reproduces it on a second gene set.
+
 ## H8. mtDNA motifs, repeats and the deletion contact zones follow lifespan
 
 **Hypothesis.** Non-B DNA motif counts per mitogenome were proposed as longevity features by the MitoAge
