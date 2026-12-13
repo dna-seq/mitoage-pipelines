@@ -51,8 +51,11 @@ echo "commit $(cat .git/refs/heads/main 2>/dev/null || cat .git/HEAD)"
 echo "hyphy: $("$H48_HYPHY" --version 2>&1 | head -1)"
 
 # The tests of the estimator run first: a run whose own tests fail is not a run whose numbers are read.
-MITOAGE_HYPHY="$H48_HYPHY" MITOAGE_HYPHY_CODE_DEF="$H48_CODE_DEF" \
-  uv run --frozen pytest -q -p no:cacheprovider tests/test_codon_rates.py tests/test_rates.py
+# MITOAGE_SLOW=1 because the one test that fits a codon model on real sequence is marked slow, and a run
+# that skipped it would have tested everything about the estimator except the estimator. A skipped test is
+# not a passed one.
+MITOAGE_SLOW=1 MITOAGE_HYPHY="$H48_HYPHY" MITOAGE_HYPHY_CODE_DEF="$H48_CODE_DEF" \
+  uv run --frozen pytest -q -p no:cacheprovider -rs tests/test_codon_rates.py tests/test_rates.py
 
 # The dated tree, if this clone has not built it yet; a no-op where it has.
 uv run --frozen mitoage longevity dated-tree
