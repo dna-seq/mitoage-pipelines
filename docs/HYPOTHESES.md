@@ -595,6 +595,44 @@ false discovery rate is still what the correction allows, so neither is read as 
 but the method can no longer be offered as the explanation of the pattern. **H7 is no longer waiting on a
 method question, and this entry is closed.**
 
+## H49. Does the one positive finding of the mito-nuclear line survive the widened gene set? (RM11)
+
+**Question.** Everything this line produced about lifespan is null or not assessable. One thing in it is
+positive and is not about lifespan: **over the branches of the tree, rather than the terminal ones that
+carry a lifespan, complex I's nuclear subunits follow their own mitochondrial genes** — median +0.12 against
+the cytosolic controls, p = 0.0032 over 80 branches (H43, restated unchanged by H44). H47 then widened the
+matrix, from 46 species and 101 nuclear genes to 100 and 78, and gave up eight of complex I's own subunits
+to do it. **A finding that rests on a gene set has to be asked again when the gene set changes**, and that
+is the open part of RM11. This entry asks it.
+
+**Fixed before the data were looked at.** Written and committed first; the numbers below were not seen when
+this was written.
+
+- *The quantity, unchanged.* Per branch of the matrix's tree, each protein's contribution c(p, b) to the
+  rate covariation of that protein with complex I's mitochondrial genes, exactly as `mitoport`'s
+  `contributions` computes it for H41, H43 and H44. The test is the one H43 used: a one-sided Wilcoxon
+  signed-rank per branch, complex I's nuclear subunits against the cytosolic controls, the complex greater.
+- *The matrix.* H47's rung 0.02, which is the only widened matrix whose method control passes
+  (complex IV, p = 0.030): 78 nuclear genes, 100 species. The branch count that matrix gives is itself a
+  number this entry reports rather than assumes.
+- *Why this can fail, and what each outcome means.* **Reproduces** (same sign, p < 0.05): the finding is a
+  property of the coupling and not of the 101-gene set that first showed it, and it stands as the line's one
+  positive result. **Fails** (p >= 0.05 or the sign reverses): the one positive result of this line is
+  sensitive to which genes are in the matrix, and it is reported as sensitive — which weakens it, and is
+  worth more than leaving it unasked. **Neither is a lifespan result either way**: the branches here are
+  mostly internal and carry no lifespan, which is H41's third stated weakness and the reason this finding
+  was never read as one.
+- *The control.* The same run must recover complex IV's branch-level coupling, which H43 also reported
+  (+0.06, p = 0.19 — not significant there, so it is **not** used as a pass/fail gate; it is reported beside
+  complex I so the two matrices can be compared on the same two numbers). The gate that matters is already
+  passed: this is the matrix whose complex IV lifespan control passed in H47.
+- *The honest limit, stated before the answer.* The two matrices share most of their species but not their
+  genes, and the branch counts differ, so this is not a repeat measurement of one quantity. It asks whether
+  the same comparison, made the same way, points the same way on a gene set chosen for a different reason.
+  A difference between them is not decomposable into "the genes" and "the branches" by this run.
+
+**Result.** Not run yet.
+
 ## H8. mtDNA motifs, repeats and the deletion contact zones follow lifespan
 
 **Hypothesis.** Non-B DNA motif counts per mitogenome were proposed as longevity features by the MitoAge
