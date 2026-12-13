@@ -916,10 +916,14 @@ def mitoport_align(
     genes: GenesFile = paths.MITOPORT_GENES,
     species: Annotated[Path, typer.Option(help="the species of the matrix, one per line")] = paths.MITOPORT_SPECIES,
     threads: Annotated[int, typer.Option(help="MAFFT --thread; 4 as in the published run, 1 for a repeatable alignment")] = 4,
+    core_share: Annotated[float, typer.Option("--core-share", help="a species is in the core when it has at least this share of the nuclear genes; 0.9 in every published run")] = 0.9,   # align.CORE_SHARE; a test keeps the two equal, and align's import stays lazy
+    drop_share: Annotated[float, typer.Option("--drop-share", help="a gene is dropped when it is missing more than this share of the core; 0.12 in every published run")] = 0.12,  # align.DROP_SHARE; likewise
+    reuse_mafft: Annotated[bool, typer.Option("--reuse-mafft/--realign", help="reuse an alignment already in --mafft-dir when it holds the same sequences, instead of running MAFFT again; for measuring what a threshold buys without realigning")] = False,
 ) -> None:
     """Align the nuclear proteins (MAFFT L-INS-i, from PATH or $MAFFT), filter, complete matrix, fixed topology."""
     from .mitoport import align
-    align.main(data, sel, tree, outgroup, mafft_dir, aln_dir, topology, genes, species, threads)
+    align.main(data, sel, tree, outgroup, mafft_dir, aln_dir, topology, genes, species, threads,
+               core_share, drop_share, reuse_mafft)
 
 
 @mitoport_app.command("branch-lengths")
