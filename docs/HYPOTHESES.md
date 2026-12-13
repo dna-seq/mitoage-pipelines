@@ -563,7 +563,37 @@ cost being process start-up rather than alignment length. So 339 cherries x 14 c
 concatenation) is about **3.3 CPU-hours**, which is one ordinary job rather than an array, and avoids a
 merge step that would be a second code path for the control and the tests to go wrong in.
 
-**Result.** Not run yet.
+**Result.** Run 2026-12-13, job 6853218 from `cc0e8cb`, 58 minutes on one CPU. Full write-up with every
+table: `results/h48-codon-rates/README.md`.
+
+**The control passed, thinly:** the two estimators' dS contrasts correlate **r = 0.904** over 3,406
+unsaturated cherries, against the 0.9 fixed before the run. Four thousandths, and said to be four
+thousandths.
+
+**H7's headline is confirmed.** On the 13 genes concatenated, nothing comes near q < 0.05 in any class
+under any of the five normalisations; the smallest is the birds' dS per million years at q = 0.37.
+
+**Two single-gene tests pass, and both are H7's own**, with the same sign and nearly the same slope: avian
+CYTB per million years (−0.0200, q = 0.0117, 99 cherries, against H7's −0.022, q = 0.0081) and mammalian ND2
+on dN (−0.0148, q = 0.045, 164, against H7's −0.017, q = 0.039). Of H7's other two, ND6 across all species
+just misses (−0.095, q = 0.060, where H7 had −0.197, q = 0.0075) and **mammalian ND5 disappears entirely**
+(−0.004, q = 0.98, where H7 had +0.220, q = 0.010). The one of H7's four that vanishes is the one that
+pointed the other way: the sign discordance H7 reported among its four was in the estimator. Slopes shrink
+by about half throughout, as the trios measured while this entry was written said they would.
+
+**The fourth reading applies, and it is the sharpest thing here.** With H7's saturated pairs excluded
+nothing reaches q < 0.05 anywhere — 304 tests, smallest q = 0.064 — so every pass above rests on cherries
+H7 flagged as beyond its own estimator's range. Whether that means the deeper cherries carry the signal, or
+that a result living only there should be held lightly, this run does not settle, and it says so rather
+than picking. Some of the gap is sample size: excluding them takes avian CYTB from 99 cherries to 94 and
+mammalian ND2 from 164 to 120.
+
+**What it does to H7's verdict.** H7's answer stands for the genes taken together and is weaker for single
+genes than H7's own wording implied. Two of its four single-gene passes are not artefacts of Nei-Gojobori
+counting; they survive an estimator without Nei-Gojobori's saturation problem. Two of 654 tests at a 5%
+false discovery rate is still what the correction allows, so neither is read as a finding about lifespan —
+but the method can no longer be offered as the explanation of the pattern. **H7 is no longer waiting on a
+method question, and this entry is closed.**
 
 ## H8. mtDNA motifs, repeats and the deletion contact zones follow lifespan
 

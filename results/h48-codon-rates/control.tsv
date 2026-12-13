@@ -1,0 +1,2 @@
+n_pairs	r	passed	reading
+3406	0.904243	True	the two estimators agree on the unsaturated pairs (r = 0.904): the comparison of their verdicts means something
