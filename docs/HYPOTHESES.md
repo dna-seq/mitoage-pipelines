@@ -661,6 +661,70 @@ complex I's control in H47, which is why both are in the table.
 Neither number is a lifespan result: these branches are mostly internal and carry no lifespan, which is
 H41's third stated weakness.
 
+## H50. Do the absolute rate results hold on the widened matrix? (RM11's last recheck)
+
+**Question.** H45 measured each protein's own terminal rate, with time divided out, and found two things on
+45 mammals of the 101-gene matrix: the **cytosolic control proteins' rates fall with lifespan** (−0.927,
+p = 0.0052), and **no mitochondrial gene's rate does** — cytochrome b +0.691, p = 0.37, which is the answer
+to H42's question under a control that can pass. H47 then built a matrix with 78 nuclear genes and 100
+species, and it is the only widened matrix whose method control passes. **Both of those readings rest on 45
+species and on a gene set that has since changed**, and asking them again costs one command: the readout
+needs no new code and no cluster, only H47's own branch lengths. That is what RM11 still owes.
+
+**It is the recheck RM11 owes, for the reason stated here and not the one the roadmap first gave.** RM11
+named H42 because its positive control failed and no lifespan number was read. That was true of H42's own
+primary, whose control was the ratio of the mitochondrial rate to the nuclear background against body mass;
+`docs/METHOD_REVIEW.md` §1 then showed that control **could not have passed** — both sides fall with mass by
+nearly the same amount, so their ratio is flat by construction, and more species cannot fix it. H42's
+question was answered instead on 2026-12-11 by re-reading it under H45's normalisation, where a control that
+passes exists. So this entry does not rerun H42's ratio, which is not worth more species; it reruns the
+measurement that answered H42, on twice as many of them.
+
+**Fixed before the data were looked at.** Written and committed first; nothing below was read from the run.
+
+- *The quantity, unchanged.* `mitoport rate-lifespan`, the H45 readout exactly as it stands, under both of
+  its pre-specified normalisations: **(A) time-controlled**, each terminal branch length divided by that
+  branch's duration in the dated tree, which is the real test; **(B) broad denominator**, divided by that
+  species' mean branch length over every protein in the matrix. No code is written for this entry. If any
+  change to the readout turns out to be needed, that fact is reported and the change is named.
+- *The matrix.* H47's rung 0.02 (`data/interim/mitoport/h47-0.02` of the run of Slurm job 6849697, at the
+  commit H47 names): 91 proteins over 100 mammals, of which 89 have a terminal branch. The species actually
+  read — a terminal branch, a lifespan of high or acceptable quality, an adult mass and a tip in the dated
+  tree — are a number this entry **reports rather than assumes**, as are the sizes of the cytosolic control
+  set and of the other-nuclear set after the widening.
+- *The positive control, and nothing is read if it fails.* Across the nuclear proteins the **mass** slope
+  must be negative at p < 0.05: the established decline of substitution rate with body size, stated against
+  mass and not against lifespan so that the control is not drawn from the relationship under test. It is the
+  control H45 passed at p = 3e-13 on the narrower matrix. If it fails here, no lifespan number is read and
+  the failure is the result.
+- *H42's own control is reported, and is not a gate.* The mitochondrial rate against the nuclear background
+  on mass is computed and printed on this matrix for the record, because METHOD_REVIEW §1 predicts it will
+  sit near zero again whatever the species count. **A prediction of this entry:** it stays short of p < 0.05.
+  That is a check on the §1 arithmetic, not a gate on anything.
+- *Two readouts, fixed in advance.* (1) **The cytosolic control set's lifespan slope**, H45's positive
+  finding, which either replicates on the wider species set or does not. (2) **Each mitochondrial gene's own
+  lifespan slope**, cytochrome b the one named in advance, with Benjamini–Hochberg q over the thirteen, which
+  is H42's question. Both carry log10 adult mass in the model, phylogenetic, Pagel's λ by maximum likelihood.
+- *Predicted, and only where a prediction is honest.* The cytosolic result is **expected to replicate**: it
+  is a known effect (nuclear substitution rate falls with longevity, which tracks generation time), H45
+  reproduced it, and more species of the same kind should not remove it — so a failure to replicate would be
+  the informative outcome, and would point at the gene set rather than at the biology. For cytochrome b and
+  the other twelve **no direction is predicted**: H45 read +0.691 at p = 0.37, which fixes nothing.
+- *Reading.* Control failed: "not assessed", with the control's number, and H45's and H42's readings stand as
+  they are. Control passed and the cytosolic slope is negative at p < 0.05: **replicated on 2× the species**,
+  with the interval. Control passed and it is not: the lifespan rate signal is sensitive to the gene set, and
+  that is reported as such against H45, whose verdict then needs the qualifier. Control passed and no
+  mitochondrial gene reaches q < 0.05: **H42's null is confirmed on the wider matrix**, with cytochrome b's
+  95% interval, which is what the result is. Control passed and some mitochondrial gene does: it is named
+  with its sign, and read as one pass among thirteen tests unless cytochrome b is that gene.
+- *Known weaknesses, said in advance.* (1) The two matrices share most of their species, so this is **not an
+  independent replication**: it is the same comparison on a wider species set and a gene set chosen for a
+  different reason. (2) Normalisation (B)'s denominator is a mean over 91 proteins here against 101 there, so
+  its numbers are not comparable across the two matrices term by term; (A) is the test. (3) A terminal branch
+  averages its rate over the whole branch while the lifespan is today's — H3's objection, unchanged. (4) One
+  lifespan and one adult mass per species. (5) The widening gave up 23 nuclear genes, so the control and
+  other-nuclear sets are not the sets H45 used; their sizes are reported beside every slope.
+
 ## H8. mtDNA motifs, repeats and the deletion contact zones follow lifespan
 
 **Hypothesis.** Non-B DNA motif counts per mitogenome were proposed as longevity features by the MitoAge
