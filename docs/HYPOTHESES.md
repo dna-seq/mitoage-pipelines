@@ -4695,4 +4695,25 @@ once.
   matrix is a different gene set from H41's, so its complex IV number is not H41's number re-read, and the
   two are reported side by side rather than one called a replication of the other.
 
-**Result.** Not run yet.
+**Result.** The ladder is on its last rung. Two of the three settings have run, and **the control fails on
+both**, so no lifespan number has been read from either.
+
+| rung | species | job | complex IV's control | complex I's | complex V's |
+|---:|---:|---|---|---|---|
+| 0.08 | 55 | 6848268 | p = 0.153 | — | — |
+| 0.05 | 70 (68 with a lifespan) | 6848392 | p = 0.152, medians −0.0237 against +0.0008 | p = 0.221, medians 0.179 against 0.021 | p = 0.970 |
+| 0.02 | 100 expected | 6849697, running | | | |
+
+Widening does not buy the control back. At 0.05 complex IV's nuclear subunits track their own
+mitochondrial genes **below** the cytosolic controls, not above them: the median is on the wrong side of
+zero, so this is not a test that fell short of significance but one pointing the other way. Complex I's
+medians are on the right side and still do not reject at n = 70, which is a question about their spread and
+is worth one look before the ladder's verdict is written.
+
+A thing that was flagged and is now checked: at rung 0.08 the control's two medians both printed as 0.0000,
+which would have meant a degenerate score. They do not at rung 0.05 (−0.0237 and +0.0008), and that rung's
+`erc.tsv` holds ordinary correlations with no exact zeros among its 92 rows, so the 0.08 printout was
+rounding and not a broken statistic.
+
+The genes the widening gave up at 0.05 are in the run's log and go into the result README per complex, as
+this entry requires, when the ladder's verdict is written.
