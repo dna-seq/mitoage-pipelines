@@ -4788,6 +4788,15 @@ size and with lifespan (H45: nuclear mass slope −0.314, 60 of 66 negative). A 
 is therefore confounded with life history, and this test cannot separate them. It can only say whether the
 signal reappears anywhere among terminal branches — which is what theory 4 asks.
 
+**What H49 did to this entry's premise** (added 2026-12-13). H46 exists to refute an explanation for a
+*gap*: complex I's subunits follow their mitochondrial genes over 80 branches but not over the terminal
+ones that carry a lifespan, and the obvious account was that terminal branches are short and a correlation
+of noisy rates is attenuated. H49 asked the 80-branch half of that gap again on H47's widened matrix and
+got p = 0.063 over 177 branches, against p = 0.0032 over 80 on the narrower one. **The positive half of
+the gap this entry explains is itself not robust to the gene set**, so H46's refutation now matters less
+than it did. Its own findings are unaffected and stand on their own: the coupling score does not track
+substitution load, and complex I fails against the controls on both halves. Nothing here is withdrawn.
+
 **Result (run 2026-12-11, code `cda5b48`, numbers in `results/h46/`). Both halves readable; complex I fails
 on both; theory 4 dies on both of its named tests.**
 
