@@ -491,6 +491,61 @@ clades this build barely covers; it says the effect is not general across verteb
 appropriate for close pairs and strained at the divergences a quarter of these cherries reach, which is why
 the saturated flag exists rather than a silent filter.
 
+## H48. Does H7's answer survive a codon model, where Nei-Gojobori counting is strained? (D26)
+
+**Question.** H7 found that lifespan does not predict the mitochondrial substitution rate, under all four
+normalisations, and its own stated limit is the method: dN and dS are Nei-Gojobori counts, and dS exceeds 1
+in 24.2% of the concatenated cherry pairs. One of the papers H7 contradicts explains earlier opposite
+results by exactly such methods. The maintainer, asked whether to spend the cluster time and set up a tool
+this machine has never run, answered "**fine**" (D26 in `dna-seq/mitoage`). H7's verdict waits for this run:
+until it is done H7 is neither confirmed nor labelled inconclusive.
+
+**Fixed before any code is written, and before any lifespan number is read.**
+
+- *The design is H7's, unchanged.* The same cherries of the same dated tree, the same outgroup rule, the
+  same four normalisations (raw difference, per million years of the cherry's depth, the dN/dS ratio, the
+  raw difference with the body-mass contrast in the model), the same sign test, the same regression through
+  the origin per gene and over the concatenated 13. **Only the estimator of dN and dS changes.** If the
+  answer moves, the method is what moved it, and nothing else can be blamed.
+- *The estimator.* HyPhy's SLAC (Kosakovsky Pond & Frost 2005, Mol Biol Evol 22:1208), which fits an
+  MG94xREV codon model with a GTR nucleotide component by maximum likelihood, reconstructs the trio's
+  ancestor, and counts synonymous and non-synonymous substitutions on each branch against it. The two
+  sisters' counts against their reconstructed ancestor replace H7's two pairwise Nei-Gojobori distances to
+  the outgroup. Multiple hits are handled by the model rather than by averaging pathways, which is the whole
+  point of the change.
+- *The tool is on this machine and has been run.* HyPhy 2.5.104 in `mitoage-msa`. A smoke test on a real
+  trio — human, chimpanzee, rhesus macaque, CYTB, 380 codons resolved in all three — fits in **10.6 seconds**
+  and returns per-branch synonymous and non-synonymous counts. Nothing was read from it: it was run to find
+  out whether the tool works here, and it is reported as that.
+- *The genetic code, which is where this estimator and H7 differ in what they can do.* H7 uses **each
+  species' own** mitochondrial code. HyPhy fits **one code per alignment**. So the trios are grouped by
+  code: a trio whose three species share a code is run under it; a trio where only the two sisters agree is
+  run under the sisters' code, because the contrast is between them; a trio where the sisters themselves
+  disagree is **excluded and counted**, and that count is reported beside every result rather than folded
+  away. How many trios each case holds is not known yet and is not guessed here.
+- *The control that decides whether anything is read.* The two estimators must agree where they should: on
+  the cherries H7 flags **unsaturated** (dS <= 1), the codon-model dS and the Nei-Gojobori dS must correlate
+  above 0.9 across pairs. Below that, the two are not measuring the same thing and no comparison of their
+  verdicts means anything; the run reports the correlation and stops. This can fail.
+- *The reading, fixed now.* (1) Control fails: "not comparable", with the correlation, and H7 keeps its
+  verdict with its stated limit. (2) Control passes and nothing reaches q < 0.05 under any normalisation:
+  **H7's negative is confirmed, and its method limit is answered rather than merely stated**. (3) Control
+  passes and something reaches q < 0.05: reported with its sign, its normalisation and whether it is one of
+  the four single genes H7 already found, and H7's verdict is revised, not quietly replaced. (4) The answer
+  differs between the saturated and unsaturated halves: that is itself the finding, and both are given.
+- *What this cannot do.* It changes the estimator, not the design. A cherry still gives one contrast, so
+  this still uses 339 of 1,371 species, and the power is H7's power. A codon model with one omega over the
+  alignment is still a model; it removes the saturation objection and introduces its own assumptions, which
+  are stated rather than tested here. And nothing in it addresses the normalisation question that the
+  published disagreement is really about — H7 already answers that by using cherries.
+
+**Sizing, from the measurement above and not invented.** 339 cherries x 13 genes = 4,407 SLAC runs at about
+11 seconds each is roughly 13 CPU-hours, trivially parallel as a Slurm array over genes. The concatenated
+run is 13 times longer per trio and is sized from its own measurement before it is submitted, not from this
+one.
+
+**Result.** Not run yet.
+
 ## H8. mtDNA motifs, repeats and the deletion contact zones follow lifespan
 
 **Hypothesis.** Non-B DNA motif counts per mitogenome were proposed as longevity features by the MitoAge
