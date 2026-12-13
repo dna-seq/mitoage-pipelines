@@ -509,10 +509,23 @@ until it is done H7 is neither confirmed nor labelled inconclusive.
   answer moves, the method is what moved it, and nothing else can be blamed.
 - *The estimator.* HyPhy's SLAC (Kosakovsky Pond & Frost 2005, Mol Biol Evol 22:1208), which fits an
   MG94xREV codon model with a GTR nucleotide component by maximum likelihood, reconstructs the trio's
-  ancestor, and counts synonymous and non-synonymous substitutions on each branch against it. The two
-  sisters' counts against their reconstructed ancestor replace H7's two pairwise Nei-Gojobori distances to
-  the outgroup. Multiple hits are handled by the model rather than by averaging pathways, which is the whole
-  point of the change.
+  ancestor, and counts synonymous and non-synonymous substitutions on each branch against it. Multiple hits
+  are handled by the model rather than by averaging pathways, which is the whole point of the change.
+- *What the two estimators share, and what they do not.* **Corrected before the run, from a measurement.**
+  This bullet first said the sisters' branch counts "replace H7's two pairwise distances to the outgroup".
+  They do not: H7's `dS_a` is sister A's distance to the outgroup, SLAC's is the branch from the trio's
+  ancestor to A, and on the human/chimpanzee/macaque trio those are 0.944 and 0.202. **Only the contrast is
+  comparable**, because the path the two sisters share cancels out of it — and even the contrast is not
+  identical, because H7's Jukes-Cantor correction is applied to the whole path and is nonlinear, so the
+  shared part does not cancel exactly. On that trio the dS contrast is 0.098 by H7's estimator and 0.023 by
+  this one; the dN contrasts, where the correction barely bites, are 0.011 and 0.013. **That gap is what
+  H48 is for**: it is largest where Nei-Gojobori is most strained, which is H7's own stated limit. So the
+  comparison between the two runs is of `d_dS` and `d_dN`, never of a single sister's rate, and the control
+  below correlates the contrast.
+- *The saturation flag is H7's, joined in rather than recomputed.* `dS > 1` means one thing for a distance
+  to an outgroup and another for a branch length, so a flag computed on this run's own numbers would silently
+  be a different filter. The rows this run reports with and without saturated pairs are the rows H7 calls
+  saturated.
 - *The tool is on this machine and has been run.* HyPhy 2.5.104 in `mitoage-msa`. A smoke test on a real
   trio — human, chimpanzee, rhesus macaque, CYTB, 380 codons resolved in all three — fits in **10.6 seconds**
   and returns per-branch synonymous and non-synonymous counts. Nothing was read from it: it was run to find
@@ -527,9 +540,10 @@ until it is done H7 is neither confirmed nor labelled inconclusive.
   codes, rather than transcribed by hand. A trio whose table HyPhy does not offer is **skipped and counted**,
   and that count is reported beside every result.
 - *The control that decides whether anything is read.* The two estimators must agree where they should: on
-  the cherries H7 flags **unsaturated** (dS <= 1), the codon-model dS and the Nei-Gojobori dS must correlate
-  above 0.9 across pairs. Below that, the two are not measuring the same thing and no comparison of their
-  verdicts means anything; the run reports the correlation and stops. This can fail.
+  the cherries H7 flags **unsaturated** (dS <= 1), where its correction is mild, the two estimators'
+  **dS contrasts** must correlate above 0.9. Below that they are not ordering the cherries the same way and
+  no comparison of their verdicts means anything; the run reports the correlation and stops. This can fail,
+  and on the two near-saturated trios measured while the entry was written it would have.
 - *The reading, fixed now.* (1) Control fails: "not comparable", with the correlation, and H7 keeps its
   verdict with its stated limit. (2) Control passes and nothing reaches q < 0.05 under any normalisation:
   **H7's negative is confirmed, and its method limit is answered rather than merely stated**. (3) Control

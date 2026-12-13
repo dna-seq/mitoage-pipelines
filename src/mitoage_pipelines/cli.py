@@ -415,6 +415,22 @@ def longevity_rates(
     rates.main(data, composition, fourfold, tree, out)
 
 
+@longevity_app.command("codon-rates")
+def longevity_codon_rates(
+    data: Build = paths.BUILD, composition: Composition = COMPOSITION, fourfold: Fourfold = FOURFOLD,
+    tree: Annotated[Path, typer.Option("--tree", help="the dated species tree, from `longevity dated-tree`")] = paths.DATED_TREE,
+    out: Out = paths.LONGEVITY_OUT,
+    hyphy: Annotated[Path, typer.Option("--hyphy", help="the hyphy binary; it is not on the path of every machine")] = Path("hyphy"),
+    code_def: Annotated[Path, typer.Option("--code-def", help="HyPhy's chooseGeneticCode.def, which states each code's transl_table")] = Path("chooseGeneticCode.def"),
+    nei: Annotated[Optional[Path], typer.Option("--nei", help="H7's own rate_contrasts.tsv; the control and the saturation flag come from it")] = None,
+    genes: Annotated[Optional[str], typer.Option("--genes", help="a comma-separated subset of genes, for a slice of the array job")] = None,
+) -> None:
+    """H48: H7's relative-rate test again, with dN and dS from a codon model instead of Nei-Gojobori counting."""
+    from .longevity import codon_rates
+    codon_rates.main(data, composition, fourfold, tree, out, hyphy, code_def, nei,
+                     [g.strip() for g in genes.split(",")] if genes else None)
+
+
 RnaOut = Annotated[Path, typer.Option("--out", help="folder of H37 part A: the RNA genes' alignments and every table of the part")]
 
 
