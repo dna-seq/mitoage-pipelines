@@ -4636,3 +4636,63 @@ on both; theory 4 dies on both of its named tests.**
   control's double pass makes it stronger than that, though still not a zero.
 - Nothing new was computed: 101 existing gene trees, 53 seconds, no cluster. The decomposition check passed
   over all 46 before any subset was taken (176 correlations, largest difference 0.0005).
+
+## H47. Does the mito-nuclear coupling of any complex depend on lifespan, on a matrix widened by giving up three genes? (RM11, desk #182)
+
+**Question.** H43 could not assess complexes I and V because its matrix fell to 46 species and complex IV's
+coupling — the control that says the matrix can see coupling at all — failed on it at p = 0.18, where H41
+had it at p = 0.0021 on 56. H44 showed a per-complex matrix restores that control (51 species, p = 0.0004)
+but complex I's own control failed there. The maintainer answered on desk #182 to write up what we have and
+then widen the species set, and on 2026-12-13, shown the measurement below, said "so looks widenening is
+cheap to do, do it". This entry asks H41's question again on the widened matrix, for all four complexes at
+once.
+
+**Fixed before any code was written.** Committed before the run, as H41's, H42's and H43's entries were.
+
+- *The matrix, chosen before the run from a measurement that read nothing* (`results/rm11-widen/`, job
+  6841022). `mitoport align` drops a gene missing more than 12 % of the core species, and that threshold
+  costs species: at 0.12 the matrix is 101 nuclear genes and **46** species, at 0.08 it is 98 genes and
+  **60**, at 0.05 it is 92 and **77**, at 0.02 it is 78 and 100, at 0.0 it is 21 and 154. **This run uses
+  0.08**, the cheapest setting that clears the 56 species at which the control last passed. The core share
+  stays at 0.9: loosening it buys nine species and below 0.8 buys none.
+- *The ladder, fixed here so that nothing is chosen after seeing an answer.* If complex IV's control fails
+  at 0.08, the run is repeated at 0.05 and then at 0.02, stopping at the first whose control passes, and
+  **every step is reported with its control's number**. The lifespan tests are run once, on that matrix
+  only, so the ladder costs nothing in multiplicity; if no step passes, the reading is "not assessable" for
+  every complex, with the three control numbers given.
+- *The quantity, unchanged from H41.* Per nuclear protein and complex, the per-branch contribution to the
+  rate covariation of that protein with the complex's mitochondrial genes, on the terminal branches that
+  carry a lifespan; the primary is the phylogenetic regression of that score on log10 maximum lifespan with
+  log10 adult body mass in the model. The decomposition is checked against `erc.tsv` as H41 checks it, and
+  the run fails if it does not reproduce it.
+- *The control that decides whether anything is read.* Complex IV's nuclear subunits must track their own
+  mitochondrial genes above the cytosolic controls on this matrix, one-sided Wilcoxon signed-rank, p < 0.05.
+  Complex by complex, each complex's own such control is reported beside its primary, as H44 reported
+  complex I's.
+- *The correction's scope.* Holm across the four complexes' primaries, as H43 fixed it. The controls are not
+  in the family: they are preconditions, not findings.
+- *The detectable effect at this n, stated before the run.* By Fisher's z at alpha 0.05 two-sided and 80 %
+  power, 60 species detect a correlation of **0.355** (13 % of the variance), against 0.403 at H43's 46 and
+  0.367 at H41's 56. At 77 it would be 0.315 and at 100, 0.277. **These are upper bounds on sensitivity,
+  not estimates of it**: a phylogenetic regression has a smaller effective sample size than n, so the real
+  detectable effect is larger. Widening from 46 to 60 therefore buys about a tenth off the smallest effect
+  this design can see — it does not turn an underpowered test into a powered one, and a null here is still
+  reported with its interval and read as bounded, not as absence.
+- *What the wider matrix costs, to be read off before the numbers.* Three more nuclear genes are given up
+  than at 0.12, on top of the 13 already dropped there (among them complex I's NDUFA11 and NDUFB5). The
+  dropped list is printed by `align`, and **this entry requires it to be recorded per complex in the result
+  README**: a complex that loses a subunit to the widening has that said beside its number.
+- *Reading, per complex.* Control failed: "not assessed", with the control's number. Control passed,
+  Holm-adjusted p < 0.05, and the negative controls do not carry the same slope: "the coupling of this
+  complex changes with lifespan", with sign and slope. Control passed, p < 0.05, but a negative control
+  carries the same slope: "not specific to coupling", reported as H41 reported its anomaly. Control passed,
+  Holm-adjusted p >= 0.05: "no dependence detected", **with the 95 % interval**, so the effect size excluded
+  is stated.
+- *Known weaknesses, said in advance.* (1) Sixty species is still underpowered for anything but a large
+  effect, which is why the interval is part of the reading. (2) A terminal branch averages its rate over the
+  whole branch while the lifespan is today's. (3) Only terminal branches carry a lifespan, and H44 showed
+  complex I's coupling lives on the internal ones; H46 showed that is not branch length. (4) The widened
+  matrix is a different gene set from H41's, so its complex IV number is not H41's number re-read, and the
+  two are reported side by side rather than one called a replication of the other.
+
+**Result.** Not run yet.
