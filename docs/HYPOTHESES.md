@@ -517,12 +517,15 @@ until it is done H7 is neither confirmed nor labelled inconclusive.
   trio — human, chimpanzee, rhesus macaque, CYTB, 380 codons resolved in all three — fits in **10.6 seconds**
   and returns per-branch synonymous and non-synonymous counts. Nothing was read from it: it was run to find
   out whether the tool works here, and it is reported as that.
-- *The genetic code, which is where this estimator and H7 differ in what they can do.* H7 uses **each
-  species' own** mitochondrial code. HyPhy fits **one code per alignment**. So the trios are grouped by
-  code: a trio whose three species share a code is run under it; a trio where only the two sisters agree is
-  run under the sisters' code, because the contrast is between them; a trio where the sisters themselves
-  disagree is **excluded and counted**, and that count is reported beside every result rather than folded
-  away. How many trios each case holds is not known yet and is not guessed here.
+- *The genetic code.* **Corrected on the day the entry was written, before any code was run against it.**
+  The first draft of this bullet invented a scheme for grouping trios by code, on the belief that HyPhy's
+  one-code-per-alignment limit forced one. It does not: H7 already settles this, and settles it per trio —
+  the three species' own `transl_table` where they agree, table 2 where they disagree (`rates.py`,
+  `build_contrasts`). Since this entry's whole claim is that only the estimator changes, **H7's rule is used
+  unchanged**, one HyPhy run per trio under that trio's table. The table-number-to-HyPhy-name mapping is
+  read out of HyPhy's own `chooseGeneticCode.def`, which states the GenBank `transl_table` of each of its
+  codes, rather than transcribed by hand. A trio whose table HyPhy does not offer is **skipped and counted**,
+  and that count is reported beside every result.
 - *The control that decides whether anything is read.* The two estimators must agree where they should: on
   the cherries H7 flags **unsaturated** (dS <= 1), the codon-model dS and the Nei-Gojobori dS must correlate
   above 0.9 across pairs. Below that, the two are not measuring the same thing and no comparison of their
