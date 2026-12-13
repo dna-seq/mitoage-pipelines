@@ -631,7 +631,35 @@ this was written.
   the same comparison, made the same way, points the same way on a gene set chosen for a different reason.
   A difference between them is not decomposable into "the genes" and "the branches" by this run.
 
-**Result.** Not run yet.
+**Result.** Run 2026-12-13 on H47's rung-0.02 branch lengths; `results/h49-branch-wider/`. The matrix gives
+**177 branches, 89 terminal and 88 internal**, against H43's 80.
+
+| complex | subunits | median, complex | median, controls | median paired difference | right side | p |
+|---|---:|---:|---:|---:|---:|---:|
+| I | 29 | +0.1314 | +0.0368 | +0.0276 | 96 of 177 | **0.063** |
+| IV | 8 | −0.0027 | +0.0000 | +0.0326 | 101 of 177 | **0.026** |
+| V | 10 | −0.0651 | −0.0349 | −0.0172 | 81 of 177 | 0.737 |
+
+**It fails, by this entry's own rule.** Complex I keeps the sign and lands at p = 0.063, and 0.05 was fixed
+before the run. So: **the one positive result of this line is sensitive to which genes are in the matrix**,
+and that is how it is now reported.
+
+**Not for want of power.** 177 branches here against H43's 80. What shrank is the primary's gene set:
+complex I keeps 29 subunits after the widening gave eight away.
+
+**And the picture inverts.** H43 had complex I positive and complex IV short of significance (+0.06,
+p = 0.19). Here complex IV passes (p = 0.026) and complex I does not. Complex IV is the complex whose
+coupling is independently established and is the control this whole line uses, so a matrix that recovers
+complex IV at the branch level and loses complex I is not obviously the worse matrix. That is the
+uncomfortable reading and it is the one the numbers support.
+
+**Stated rather than buried:** complex IV's two marginal medians run the wrong way (−0.0027 against
++0.0000) while its paired test passes on 101 of 177 branches — the medians are of the two distributions,
+the test is on the paired difference, and they need not agree in direction. The same distinction explains
+complex I's control in H47, which is why both are in the table.
+
+Neither number is a lifespan result: these branches are mostly internal and carry no lifespan, which is
+H41's third stated weakness.
 
 ## H8. mtDNA motifs, repeats and the deletion contact zones follow lifespan
 

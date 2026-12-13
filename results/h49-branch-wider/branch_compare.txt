@@ -1,0 +1,5 @@
+branches used: 177  (89 terminal, 88 internal)
+complex   subunits  branches  med primary  med control   med diff   positive         p
+I               29       177      +0.1314      +0.0368    +0.0276    96/177    0.06332
+IV               8       177      -0.0027      +0.0000    +0.0326   101/177    0.02637
+V               10       177      -0.0651      -0.0349    -0.0172    81/177    0.73744
