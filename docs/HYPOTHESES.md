@@ -758,6 +758,87 @@ against the mitochondrial genes is no longer significant on a matrix with nine f
 **H42's question is answered and closed.** Neither result is new biology: the nuclear rate falling with
 longevity is established, and what this shows is that our own matrix reproduces it on a second gene set.
 
+## H51. Could our retests have seen the effects the papers they retest reported? (review plan B3)
+
+**Question.** The manuscript retests five published relationships — cysteine, methionine and threonine
+content, the rate at which the mitochondrial proteins evolve, and inverted repeats — and reports that four
+of them do not hold on the dated tree. A reader cannot tell from that whether the retest refutes the claim
+or merely could not have seen it. For each claim this entry asks: **what is the smallest effect our own
+test could detect with 80 % power, and where does the published effect sit against it?** It is plan item B3
+of `docs/REVIEW_ANALYSES_PLAN.md` in the site repository, whose reading rules were fixed there on
+2026-12-12 and are repeated below unchanged.
+
+**Fixed before any code was written.** Committed before the run, as H41's, H47's and H50's entries were.
+
+- *The tables, named before they are read.* `results/nd6-patch/` of this repository (Slurm job 6490079,
+  code at 2ee27a1, build 03c0949 of the site repository): `aa_pgls.Mammalia.tsv` for the three amino acids,
+  `rates.tsv` for the rate, `motif_pgls.tsv` for the inverted repeats, and `structure_pgls.tsv` for the
+  structural features that no source paper of this list claims. The plan named `results/euring/`, which is
+  the same code on the build before the parrot's ND6 patch; **this run reads nd6-patch, because that is the
+  run the manuscript reports**, and the euring table is read beside it, with any claim whose numbers differ
+  between the two said outright rather than silently taken from one.
+- *The unit both sides are put in: a partial correlation.* Our tests report a slope and its standard error
+  in units nobody else uses (percentage points of an amino acid per tenfold lifespan, a slope per standard
+  deviation, a rate contrast through the origin), and the papers report correlation coefficients. A slope
+  and its t statistic give the partial correlation exactly, r = t / sqrt(t² + df), so every one of our
+  effects is restated as the correlation between the feature and lifespan with the model's other terms held
+  fixed, and compared against the published correlation. **No published effect is converted into our slope
+  units**, because that conversion would need their data's spread, which we do not have.
+- *The smallest detectable effect.* At two-sided α and residual degrees of freedom df, the effect at which
+  the test rejects with probability 0.8 is t\* = t(1 − α/2, df) + t(0.8, df) in t units, which is
+  r\* = t\* / sqrt(t\*² + df) in partial-correlation units. **The primary α is 0.05**, because each of the
+  five claims names its test in advance and is not one of a screen; the Benjamini-Hochberg α its own family
+  would impose (0.05 k/m for the first discovery among m tests) is printed beside it, and where the two
+  readings differ, both are given.
+- *Our own effect's interval*, needed by the reading rules below: Fisher's z on the partial correlation,
+  standard error 1/sqrt(df − 1), back-transformed.
+- *Which row of which table answers which claim, fixed here so that no row is picked after seeing it.*
+  Cysteine (ref. 30): `aa_pgls.Mammalia.tsv`, method `pgls`, model `mass+composition`, aa `C`. Methionine
+  (ref. 31): the same with aa `M`. Threonine (ref. 33): the same with aa `T`. The rate (ref. 16):
+  `rates.tsv`, class `Mammalia` and class `Aves`, gene `CONCAT`, normalisation `dN_raw`, with
+  `includes_saturated` true, since the claim is about amino-acid replacement and saturation is a property of
+  the synonymous distances; the three other normalisations are printed beside it. Inverted repeats
+  (ref. 18): `motif_pgls.tsv`, class `Mammalia`, subset `all_records`, feature `inverted_repeats_total`,
+  with `inverted_repeats_major_arc` beside it. The `pgls`/`mass` rows and the `mixed` rows of the amino-acid
+  table are printed too, because the manuscript reports that the amino-acid answer depends on how ancestry
+  is modelled.
+- *How each outcome is read* (the plan's table, unchanged):
+
+| If | Then the retested relationship is |
+| --- | --- |
+| The published effect lies above the smallest detectable effect, and our interval excludes it | Not detected, with power: a negative result |
+| The published effect lies below the smallest detectable effect | Inconclusive: the test could not have seen it |
+| The test may be biased towards the null (H7's saturated dS) | Inconclusive whatever the power, unless D below is run |
+| The answer depends on the model of ancestry (H1: PGLS against random intercepts) | Inconclusive, with both answers given |
+
+- *A fifth outcome this entry adds, and why.* A claim whose published effect **we have not read** is
+  reported as "effect not read", with the reason, and gets no verdict. It is not "not comparable", which the
+  plan reserves for a paper that gives no effect in usable units — a paper we cannot open has not been shown
+  to lack one. As this entry is written, three of the five are in that state: Moosmann and Behl 2008
+  (cysteine) and Aledo et al. 2011 (methionine) answer 403 to this machine and have no PubMed Central copy,
+  and Galtier et al. 2009 (the rate) resolves to an empty publisher stub; their abstracts carry no number.
+  Their rows carry our own detectable effect, which does not depend on them, and the published column says
+  what is missing and why. **No number is taken from a later paper that quotes them**: the plan requires
+  each published effect to come from its own paper's text or table, and a second-hand figure is how a wrong
+  value enters a comparison nobody can check.
+- *The two that are read, with their passages*, recorded in the result folder's `sources.md`: inverted
+  repeats, Pearson r = −0.55 across 202 mammals and **−0.34 on their own contrasts** (Yang et al. 2013,
+  Table 1 and its note); threonine, R = 0.492 under phylogenetic generalised least squares in 20 primates,
+  0.439 over the hydrophobic sites alone (Kitazoe et al. 2008, Table 3).
+- *Known weaknesses, said in advance.* (1) The species sets differ, and in two cases wildly: theirs 202
+  mammals and 20 primates, ours 604 mammals. A correlation measured on a different set is not the same
+  quantity, so a verdict of "not detected, with power" says our test excludes an effect of that size **in
+  our species**, not that theirs was wrong in theirs. (2) Their contrasts are taken over a taxonomy with
+  equal branch lengths; ours over a dated tree, which is the paper's whole point and also a real difference
+  in what is being tested. (3) Their models do not hold body mass fixed and ours do, so our partial
+  correlation is the smaller quantity by construction wherever mass carries part of the signal; this is
+  stated for every row rather than adjusted for. (4) Threonine's published claim is about the transmembrane
+  regions of primates, and we have no primate-only test: that row compares a mammal-wide test against a
+  primate correlation, and is read as inconclusive on scope whatever the power says. (5) The power
+  calculation assumes the effect's sampling distribution is normal with the standard error the fitted model
+  reports, so a model whose standard errors are wrong gives a detectable effect that is wrong by the same
+  factor.
+
 ## H8. mtDNA motifs, repeats and the deletion contact zones follow lifespan
 
 **Hypothesis.** Non-B DNA motif counts per mitogenome were proposed as longevity features by the MitoAge
