@@ -839,6 +839,37 @@ of `docs/REVIEW_ANALYSES_PLAN.md` in the site repository, whose reading rules we
   reports, so a model whose standard errors are wrong gives a detectable effect that is wrong by the same
   factor.
 
+**Result** (`results/h51-retest-power/`, commit of this repository that wrote it; no model refitted, every
+number a restatement of a row the manuscript's own tables carry, and **identical on both builds**).
+
+| claim | n | smallest effect the test sees | what it measured | verdict |
+|---|---:|---:|---|---|
+| Cysteine | 604 | 0.114 | −0.079 [−0.158, +0.000] | effect not read; inconclusive anyway by the fourth rule |
+| Methionine | 604 | 0.114 | +0.003 [−0.077, +0.083] | effect not read |
+| Threonine | 604 | 0.114 | +0.089 [+0.009, +0.167] | inconclusive on scope |
+| Evolution rate | 168 | 0.213 | −0.092 [−0.239, +0.060] | inconclusive: the dS saturation rule |
+| Inverted repeats | 604 | 0.114 | +0.018 [−0.062, +0.097] | **not detected, with power** |
+
+**The inverted-repeat retest is a negative result, not an underpowered one.** Yang et al.'s own contrast
+correlation is −0.34 and our interval on 604 mammals excludes it, with sensitivity 0.114. The correlation
+across species is not in doubt — we reproduce one like it — and what does not survive is the dated tree.
+
+**Threonine is inconclusive on scope, and our test still sees something.** Their claim is the transmembrane
+sites of 20 primates; ours is mammal-wide over every site, +0.089, p = 0.030, q = 0.12. Had the quantities
+matched, 0.492 lies far outside our interval and the row would read as a negative result; they do not.
+
+**Cysteine is settled without its published number**, by the plan's fourth rule: the phylogenetic
+regression gives p = 0.051 and random intercepts of order and family p = 0.0003 on the same species.
+
+**The rate test is the weak one, and would stay inconclusive even with Galtier's number in hand**: 168
+sister-species pairs see only 0.213, and H7's synonymous distance exceeds 1 in 24.1 % of them, which is the
+plan's third rule.
+
+**Three of the five papers could not be read from this machine** (the two in Aging Cell answer 403 and have
+no PubMed Central copy; the Mitochondrion one resolves to an empty stub), so their rows say "effect not
+read" and carry no verdict. Nothing was taken from a paper that quotes them. `sources.md` in the result
+folder records what was tried and the passages the two readable effects came from.
+
 ## H8. mtDNA motifs, repeats and the deletion contact zones follow lifespan
 
 **Hypothesis.** Non-B DNA motif counts per mitogenome were proposed as longevity features by the MitoAge
