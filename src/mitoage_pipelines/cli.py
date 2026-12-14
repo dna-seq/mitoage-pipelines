@@ -695,6 +695,17 @@ def longevity_pgls_power(cls: Class = "Mammalia",
     power.main(table or paths.pgls_table(cls), out or paths.pgls_power_table(cls))
 
 
+@longevity_app.command("retest-power")
+def longevity_retest_power(
+    run: Annotated[Path, typer.Option("--run", help="the folder of manuscript tables to read, e.g. results/nd6-patch")],
+    out: Annotated[Path, typer.Option("--out", help="the table to write")],
+    also: Annotated[Optional[Path], typer.Option("--also", help="a second run's folder; each claim is said to agree with it or not")] = None,
+) -> None:
+    """H51 (plan B3): the smallest effect each retest could see at 80 % power, beside the published effect."""
+    from .longevity import retest_power
+    retest_power.main(run, out, also)
+
+
 @longevity_app.command("relax-prep")
 def longevity_relax_prep(
     data: Build = paths.BUILD, composition: Composition = COMPOSITION,
