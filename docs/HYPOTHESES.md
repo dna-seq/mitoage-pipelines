@@ -839,7 +839,7 @@ of `docs/REVIEW_ANALYSES_PLAN.md` in the site repository, whose reading rules we
   reports, so a model whose standard errors are wrong gives a detectable effect that is wrong by the same
   factor.
 
-**Result** (`results/h51-retest-power/`, commit of this repository that wrote it; no model refitted, every
+**Result** (`results/h51-retest-power/`, written by 7f3df83 of this repository; no model refitted, every
 number a restatement of a row the manuscript's own tables carry, and **identical on both builds**).
 
 | claim | n | smallest effect the test sees | what it measured | verdict |
