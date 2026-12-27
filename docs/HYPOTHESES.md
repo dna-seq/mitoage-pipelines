@@ -1888,6 +1888,11 @@ complex), which assumes the outcome does not depend on where it was measured. If
 pairing it may be wrong for the others, and the 30 points are fewer than they look rather than more. This is
 recorded, not acted on: no test is rerun until the harvest closes.
 
+**The harvest closed on 2026-12-27 as a null harvest.** It brought 2 points against the 10 its rules asked for,
+none outside complex I and no third host; nine papers could not be read. Both rows are in the table now, and
+because they disagree the pairing above is set aside, so 28 of the 30 pairings can be tested where 29 could.
+The results in this entry and the later cybrid entries were computed before that change and were not rerun.
+
 ## H17. The cybrids again, with scores that weigh substitutions: co-evolved pairs and ESM-2 (H16's open item)
 
 **Question.** H16's count of differing contact residues did about as well as divergence and could not say which

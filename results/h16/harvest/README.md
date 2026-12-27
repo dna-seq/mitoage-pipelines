@@ -1,7 +1,36 @@
 # The cybrid harvest (2026-11-27)
 
 The rules are in `docs/CYBRID_HARVEST.md` and were committed before any paper was read. This folder is the
-decision log that document requires, and it is **not finished**.
+decision log that document requires. **It closed on 2026-12-27, and it is a null harvest**: see "Closed" below.
+Everything between here and there is kept as it was written on 2026-11-27.
+
+## Closed (2026-12-27)
+
+The copies of the nine unread papers were asked for on 2026-11-27
+(https://github.com/longevity-genie/desk/issues/97). The question's thirty days ran out with no answer, so its
+stated default applies: the harvest is finished with what is readable.
+
+| What the document asked for in advance | What came | Met |
+|---|---|---|
+| at least 10 new points from at least 2 new papers | 2 points from 2 papers | no |
+| reduced points outside complex I | none | no |
+| a third host with a reduced and a not-reduced point | none | no |
+
+**The question stays open for want of access, not for want of papers.** Nine papers that may hold measurements
+could not be read. They stay `unread` in `candidates.tsv`, which is not a negative.
+
+The two rows of `new_points.tsv` are now in `cybrid_measurements.tsv`, unchanged. They leave the table with
+fewer points to test, not more. Both are complex I of the mouse with *Mus terricolor* mtDNA, and they disagree
+with each other, so the rule for a disagreement sets that pairing aside: 30 pairings as before, 2 of them in
+disagreement where there was 1, and 28 left to test where there were 29 (9 reduced, 19 not reduced).
+
+No test was rerun on the changed table. Every result published so far was computed on the table before this
+change, and its counts of 29 and 30 are right for that table. A rerun reads 28.
+
+A readable copy of any of the nine reopens this at any time. The hare cybrids
+(10.1016/j.yexcr.2025.114466) could bring a third and a fourth host, and the 2013 *Rattus* paper
+(10.1016/j.bbabio.2013.03.012) could settle the one older disagreement. The two rule questions below are
+still the maintainer's.
 
 ## Searched
 

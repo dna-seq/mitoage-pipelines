@@ -1,5 +1,9 @@
 # The cybrid harvest: rules fixed before anything is collected
 
+> **Closed on 2026-12-27 as a null harvest**: 2 new points against the 10 asked for below, none outside
+> complex I, and no new host. Nine papers could not be read. The outcome is in
+> `results/h16/harvest/README.md`; the rules below are unchanged.
+
 The maintainer chose this on 2026-11-26 as the first of four directions, and it is reading, not computing.
 Every structural and model-based attempt to say which nuclear gene limits cybrid compatibility (H16, H28,
 H29, H34, H35 part 1, H36 steps 1 to 3) has ended in the same place, and the limit named each time was the
