@@ -95,3 +95,12 @@ that failed.
 
 **Verdict: not assessed, both complexes — the design's positive control fails on this matrix, including for
 complex IV, which H41 passed.**
+
+## Which protein form each species contributed (recorded 2026-12-28)
+
+`slurm/h43-complexes-lifespan.sbatch` calls `mitoport select` without `--anchor`, so it used the default rule, `first`: each species gives the
+protein form closest in length to the first human RefSeq protein in NCBI's file order. That order is by accession and
+has no biological meaning, so for some genes the reference is a short form. The newer rule, `longest`, takes the
+longest human form. This run is later than the newer rule and did not use it; the question below named only the earlier analyses, and the same default is applied here. The analysis was not rerun under `longest`, so whether its numbers would move is unknown.
+It stays as it is because the question put to the maintainer (https://github.com/longevity-genie/desk/issues/100) ran out unanswered and this was its default.
+How the two rules differ is measured in `results/h37/partC/README.md`.

@@ -81,7 +81,8 @@ species contributes, and the count of species more than 20% from the anchor fall
 it in three genes (CARS2 161 to 5, RARS2 115 to 0, NARS2 92 to 2).
 
 Whether the earlier mitoport runs that used the old anchor should be done again under the new one is not part C's
-to decide and is not assumed either way: it is desk question #100.
+to decide. It was asked at https://github.com/longevity-genie/desk/issues/100 and ran out unanswered on 2026-12-28:
+they stay as they are, their folders name the rule they used, and a new analysis passes `--anchor longest`.
 
 ## A third amino acid is not assessed, and this was decided before any rate existed (2026-11-28)
 

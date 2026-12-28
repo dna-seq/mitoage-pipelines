@@ -135,6 +135,7 @@ uv run mitoage peptides catalogue && uv run mitoage peptides frames
 uv run mitoage peptides nulls --jobs 8 && uv run mitoage peptides tree && uv run mitoage peptides pgls
 
 # H5: mitochondrial and nuclear partners (MAFFT, IQ-TREE)
+# a new analysis adds `--anchor longest`; without it `select` keeps the older rule, so that published runs repeat
 uv run mitoage mitoport select
 uv run mitoage mitoport align
 uv run mitoage mitoport branch-lengths

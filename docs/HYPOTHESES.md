@@ -4167,7 +4167,9 @@ if the mispaired nulls here behave unlike H5's, the machinery is wrong before th
   canonical 564, with 161 of its 181 species then more than 20% from the anchor. `select` now takes an anchor, the
   old rule stays the default so that no published number moves, and part C uses `longest`: the same species per
   gene, a different isoform per species, and the count more than 20% from the anchor falls from 396 to 28. Whether
-  H19's and H12's earlier runs should be done again under it is desk #100; part C is not blocked by it. Second,
+  H19's and H12's earlier runs should be done again under it was desk #100 (https://github.com/longevity-genie/desk/issues/100), which ran
+  out unanswered on 2026-12-28: they stay as they are, their folders name the rule they used, and a new analysis
+  passes `--anchor longest`. Part C is not blocked by it. Second,
   **a third amino acid is not assessed**: the test runs on the 62 mammals of H5's run so that the coupling the bar
   compares against is measured on the same branches, and the alignment wants a complete matrix, but HARS2's
   ortholog set reaches only 38 of those 62 where every other synthetase reaches 60 to 62. Keeping it would set the
