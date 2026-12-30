@@ -1,0 +1,53 @@
+The rate-covariation table on the website against the rerun with the ortholog-folder fix of 2026-11-28.
+Made on 2026-12-30 by slurm/h5-ortholog-group-compare.py from tables that already existed; nothing was rerun.
+Website table: sha256 c525c8a7067e7a8dbbf4e2ad61e63f1eef745d2d1c642970fd988c4d753cc3bc, as pinned in dna-seq/mitoage, public/data/mitoport/mitoport.json.
+Rerun: job 6671678, the same table as in comparison.txt. That file used an exploratory run in place of the website's table.
+
+species: published 62, rerun 56, shared 54
+  only published: ['apodemus-sylvaticus', 'enhydra-lutris', 'martes-martes', 'micromys-minutus', 'neovison-vison', 'nycticebus-coucang', 'pteropus-vampyrus', 'rousettus-aegyptiacus']
+  only rerun:     ['canis-aureus', 'mustela-nivalis']
+  the two runs are not on the same matrix, so every difference below mixes that in
+proteins: published 54, rerun 54, shared 54
+
+108 of the 108 values both tables hold differ at all; largest first:
+  TXN        B_complex_III  +0.013 -> -0.249  (-0.262)   <- anchored on TXN2 before the fix
+  UQCRC2     B_complex_IV   +0.145 -> -0.035  (-0.180)
+  PFN1       B_complex_IV   +0.203 -> +0.036  (-0.167)
+  COX8A      B_complex_IV   +0.274 -> +0.110  (-0.164)
+  COX6B1     B_complex_IV   +0.259 -> +0.110  (-0.149)
+  PRDX2      B_complex_IV   +0.166 -> +0.021  (-0.145)
+  CYCS       B_complex_IV   +0.226 -> +0.083  (-0.143)
+  TXN        B_complex_IV   -0.127 -> +0.011  (+0.138)   <- anchored on TXN2 before the fix
+  PGAM1      B_complex_III  +0.022 -> +0.159  (+0.137)   <- folder also holds PGAM4
+  UQCR11     B_complex_IV   +0.232 -> +0.113  (-0.119)
+  HSPD1      B_complex_IV   -0.043 -> -0.153  (-0.110)
+  UQCR10     B_complex_III  -0.098 -> +0.009  (+0.107)
+  COX6B1     B_complex_III  -0.243 -> -0.136  (+0.107)
+  COX7B      B_complex_III  -0.175 -> -0.280  (-0.105)
+  SDHB       B_complex_IV   +0.111 -> +0.010  (-0.101)
+  UQCRC2     B_complex_III  -0.155 -> -0.060  (+0.095)
+  PPIA       B_complex_IV   -0.063 -> -0.158  (-0.095)
+  CFL1       B_complex_IV   +0.127 -> +0.032  (-0.095)
+  CRYAB      B_complex_IV   -0.046 -> -0.141  (-0.095)
+  UQCRQ      B_complex_IV   +0.015 -> -0.078  (-0.093)
+  COX5A      B_complex_IV   -0.021 -> -0.114  (-0.093)
+  TPT1       B_complex_III  -0.040 -> +0.047  (+0.087)
+  PPIA       B_complex_III  -0.060 -> +0.024  (+0.084)
+  CSTB       B_complex_III  -0.160 -> -0.077  (+0.083)
+  IDH2       B_complex_IV   +0.054 -> -0.028  (-0.082)
+  ... and 83 more, all smaller
+
+group medians, which is what the reading rests on:
+  group                           n column          published    rerun
+  complex II (no mt subunit)      3 B_complex_IV       -0.050   -0.053
+  complex II (no mt subunit)      3 B_complex_III      -0.173   -0.152
+  complex III nuclear             9 B_complex_IV       +0.034   -0.021
+  complex III nuclear             9 B_complex_III      -0.108   -0.060
+  complex IV nuclear             11 B_complex_IV       +0.139   +0.110
+  complex IV nuclear             11 B_complex_III      -0.175   -0.136
+  cytochrome c                    1 B_complex_IV       +0.226   +0.083
+  cytochrome c                    1 B_complex_III      +0.025   -0.007
+  cytosolic control              23 B_complex_IV       +0.009   -0.021
+  cytosolic control              23 B_complex_III      -0.056   -0.077
+  matrix, not respiratory         7 B_complex_IV       +0.061   +0.041
+  matrix, not respiratory         7 B_complex_III      -0.120   -0.132

@@ -53,15 +53,16 @@ def main(pub: Path, new: Path, pub_sp: Path, new_sp: Path) -> int:
         if missing:
             print(f"  {name}: {missing}")
 
-    moved = []
+    moved, compared = [], 0
     for g in sorted(set(a) & set(b)):
         for c in VALUES:
             if c in a[g] and c in b[g]:
+                compared += 1
                 d = b[g][c] - a[g][c]
                 if d:
                     moved.append((abs(d), g, c, a[g][c], b[g][c]))
     moved.sort(reverse=True)
-    print(f"\n{len(moved)} of {len(VALUES) * len(set(a) & set(b))} values differ at all; largest first:")
+    print(f"\n{len(moved)} of the {compared} values both tables hold differ at all; largest first:")
     for _, g, c, x, y in moved[:25]:
         mark = f"   <- {CONTAMINATED[g]}" if g in CONTAMINATED else ""
         print(f"  {g:10} {c:14} {x:+.3f} -> {y:+.3f}  ({y - x:+.3f}){mark}")

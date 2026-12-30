@@ -371,15 +371,19 @@ tree; NCBI's ortholog sets for CYC1, SDHC and SDHD held 21 to 48 sequences of an
 model, filtered by identity to human; a test of nuclear rate against overall mitochondrial rate with one
 shared denominator is invalid and is not reported.
 **Measured again after the ortholog-folder fix of 2026-11-28** (`slurm/h5-ortholog-group-check.sbatch`, job
-6671678, 13 min; the published anchor `first` and nothing changed but the fix, so the fix is the only variable).
+6671678, 13 min; the published anchor `first` and the same dated tree as the published table).
 Five of the 62 folders held a second gene, two of them under this anchor: RBP4 was anchored on POLR2D and TXN on
 TXN2, both cytosolic controls. **The reading holds and the per-protein numbers move.** Complex IV's eleven
-nuclear subunits against the COX genes: median +0.110 against −0.021 for the cytosolic controls, where the
-published run gave +0.14 against +0.01 — the same direction and very nearly the same gap. Complex III against
-cytochrome b stays null (−0.060 against −0.077 for the controls; published −0.073 against −0.032), so the fix
-neither rescues nor destroys it. But 108 of the 162 per-protein values differ, the largest being TXN's complex
-III correlation, +0.026 to **−0.249**, with RBP4 and PGAM1 also among the largest: **any statement about an
-individual protein's correlation in H5 or H14 is taken from the rerun, not from the published table.**
+nuclear subunits against the COX genes: median +0.110 against −0.021 for the 23 cytosolic controls (p = 0.002),
+where the published table gives +0.139 against +0.009 (p = 0.004). Complex III against cytochrome b stays null (−0.060
+against −0.077 for the controls; published −0.108 against −0.056). All 108 per-protein values that both tables hold
+differ, the largest being TXN's complex III correlation, +0.013 to **−0.249**: **any statement about an
+individual protein's correlation in H5 or H14 is taken from the rerun, not from the published table.** The
+maintainer was asked whether the rerun replaces the published table (https://github.com/longevity-genie/desk/issues/116); the
+question ran out unanswered on 2026-12-30, so the published table stays and this rule stands.
+**Corrected on 2026-12-30.** Until then this paragraph compared the rerun with an exploratory run of 2026-11-13, made on
+another tree, and called it the published table. It also said "108 of 162", which counted a column that the rerun does not
+have. The comparison with the published table is `results/h5-ortholog-group-check/comparison-website-table.txt`.
 The matrix moved too, and every part of the move is downstream of the fix: 62 species to 56, the eight lost
 being exactly the eight that clean TXN does not cover (TXN's own folder loses 44 species to the fix), the two
 gained being species whose isoform choice changed in a cleaned folder. The 54 proteins are the same on both
@@ -387,8 +391,7 @@ sides. The published alignments' identity filter had already removed much of the
 "traps met" records 21 to 48 foreign sequences dropped from CYC1, SDHC and SDHD — which is why the group medians
 move so much less than the individual proteins.
 **Open.** Contact maps for complexes I, III and V; the pairing against lifespan beyond complex IV's contact
-residues; whether H5's published table is replaced by this rerun's, which is the maintainer's call (the residue
-level and H6's embeddings are not recomputed here).
+residues.
 
 ## H6. Partners' protein-language-model embeddings move together across species (mitoport)
 
@@ -4490,7 +4493,8 @@ itself differs between long-lived and short-lived species. This entry asks that 
   implementation must assert this against `erc.tsv` and fail if it does not hold.
 - *The per-species score.* For a species s with a terminal branch, C_cx(s) is the **median** of c(p, s) over
   the nuclear subunits of complex cx. Median and not mean: H5's rerun after the ortholog-folder fix moved
-  108 of 162 per-protein correlations, one from +0.026 to −0.249, so single proteins have heavy tails.
+  108 of 162 per-protein correlations, one from +0.026 to −0.249, so single proteins have heavy tails. (Corrected on
+  2026-12-30: 108 of 108, that one from +0.013; see H5. The reason for the median is unchanged.)
 - *Species.* Those of H5's chain as rerun with the ortholog-folder fix of 2026-11-28 (anchor `first`,
   unchanged), that also have a lifespan of high or acceptable quality in H1's default dataset, an adult mass
   and a tip in the dated tree. Expected about 56; the number that actually results is reported, not this one.
