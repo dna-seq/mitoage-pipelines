@@ -77,3 +77,16 @@ Every `.log` kept here has its absolute paths replaced by `<clone>`, `<scratch>`
 Nothing else in them is changed.
 
 The arity-2 tables (`csubst_cb_2.tsv`, 26 MB each) are not kept here; they are rebuilt by rerunning the job.
+
+## The species of the foreground, checked against the curation review (2027-01-01)
+
+The run used build `0f4e970`. The review of December then marked some records as unreliable, and no correlation uses them
+now. Checked against `species.parquet` of dna-seq/mitoage at `c74d659`:
+
+| class | long-lived origins | now unreliable | matched relatives now unreliable |
+|---|---|---|---|
+| Mammalia | 25 | 0 | 0 |
+| Aves | 45 | 2: *Turdus merula* (another species' sequence), *Alcedo atthis* (a chimera) | 2: *Periparus ater* (another species' sequence), *Ceryle rudis* (a chimera) |
+
+The mammal foreground is unaffected. The bird result was not rerun without these records, so their effect on it is
+unknown. The other tips of the two trees were not checked.
